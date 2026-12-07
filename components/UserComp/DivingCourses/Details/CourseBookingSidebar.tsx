@@ -8,6 +8,7 @@ import { useCourseBookingSubmit } from "@/features/divingCourses/useCourseBookin
 import { LuWaves } from "react-icons/lu";
 import CourseGuestDetailsFields from "./CourseGuestDetailsFields";
 import { LuCalendar } from "react-icons/lu";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface CourseBookingSidebarProps {
   courseId: string;
@@ -18,9 +19,6 @@ interface CourseBookingSidebarProps {
   locale: string;
   t: Record<string, string>;
 }
-
-const FALLBACK_THUMB =
-  "/home/DivingCourses/f9ac485c9b51592a41c4e5df356b680e572f38b4.jpg";
 
 export default function CourseBookingSidebar({
   courseId,
@@ -45,12 +43,14 @@ export default function CourseBookingSidebar({
     code === "USD" ? "$" : code === "EUR" ? "€" : code === "GBP" ? "£" : "$";
   const totalPrice = unitPrice * participants;
 
-  const formattedDate = new Date(date).toLocaleDateString(locale, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const formattedDate = date
+    ? new Date(date).toLocaleDateString(locale, {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,14 +94,18 @@ export default function CourseBookingSidebar({
 
       {/* Mini Course Preview Box */}
       <div className="flex items-center gap-3 p-3 rounded-[16px] bg-[#F7F8FC] border border-[#DCE5F9] mb-4">
-        <div className="relative w-11 h-11 rounded-[10px] overflow-hidden shrink-0 bg-[#012533]">
-          <Image
-            src={courseImage || FALLBACK_THUMB}
-            alt={courseName}
-            fill
-            sizes="44px"
-            className="object-cover"
-          />
+        <div className="relative w-11 h-11 rounded-[10px] overflow-hidden shrink-0 bg-slate-100">
+          {courseImage ? (
+            <Image
+              src={courseImage}
+              alt={courseName}
+              fill
+              sizes="44px"
+              className="object-cover"
+            />
+          ) : (
+            <NoImagesPlaceholder compact />
+          )}
         </div>
         <div className="min-w-0">
           <p className="font-heading text-sm font-bold text-[#101C49] truncate">
@@ -176,7 +180,7 @@ export default function CourseBookingSidebar({
         </div>
 
         {/* Inline Guest Details Fields */}
-        {/* <CourseGuestDetailsFields
+        <CourseGuestDetailsFields
           fullName={fullName}
           onFullNameChange={setFullName}
           email={email}
@@ -188,7 +192,7 @@ export default function CourseBookingSidebar({
           roomNo={roomNo}
           onRoomNoChange={setRoomNo}
           labels={t}
-        /> */}
+        />
 
 
 

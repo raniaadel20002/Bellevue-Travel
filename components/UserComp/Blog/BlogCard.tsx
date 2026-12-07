@@ -12,13 +12,13 @@ import { buildBlogDetailsPath } from "@/shared/utils/slugify";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
+
 interface BlogCardProps {
   post: BlogApiItem;
   index?: number;
   onRead?: (post: BlogApiItem) => void;
 }
-
-const DEFAULT_IMAGE = "/Blog/hero.png";
 
 function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
   const text = `${post.title || ""} ${post.content || ""}`.toLowerCase();
@@ -62,7 +62,7 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
 
   const imageSrc = post.imageUrl
     ? resolveApiImageUrl(post.imageUrl)
-    : DEFAULT_IMAGE;
+    : "";
 
   const detailsPath = buildBlogDetailsPath(locale, post.id, post.title);
   const tag = getBlogTag(post, dictionary.blog.card.tags);
@@ -96,13 +96,17 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
       <div>
         {/* Cover Image */}
         <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
-          <Image
-            src={imageSrc}
-            alt={post.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={post.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
         </div>
 
         {/* Content Body */}
@@ -118,13 +122,13 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#101C49] leading-[1.25] mb-2.5 transition-colors line-clamp-2">
+            <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#101C49] leading-[1.25] mb-2.5 transition-colors line-clamp-3">
               {post.title}
             </h3>
           </Link>
 
           {/* Excerpt */}
-          <p className="font-sans text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2">
+          <p className="font-sans text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-3">
             {post.content}
           </p>
         </div>

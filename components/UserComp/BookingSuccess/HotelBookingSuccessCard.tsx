@@ -116,7 +116,7 @@ export default function HotelBookingSuccessCard({
       </div>
 
       {/* Package & Inclusions Highlight */}
-      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#FDE61A]/30 space-y-1.5">
+      <div className="p-4 rounded-2xl bg-[#F7F8FC]/40 border border-[#FDE61A]/30 space-y-1.5">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#101C49] block">
           {t.ratePlan}
         </span>

@@ -15,7 +15,7 @@ export default function TransferGridSection() {
   };
 
   return (
-    <section id="inquiry" className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24">
+    <section id="inquiry" className="w-full bg-[#F7F8FC] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
@@ -34,7 +34,7 @@ export default function TransferGridSection() {
           <button
             type="button"
             onClick={handleInquiryService}
-            className="self-start sm:self-auto border border-[#101C49] text-[#101C49] hover:bg-[#101C49] hover:text-[#F7EDE1] rounded-full px-7 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer group"
+            className="self-start sm:self-auto border border-[#101C49] text-[#101C49] hover:bg-[#101C49] hover:text-[#F7F8FC] rounded-full px-7 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer group"
           >
             {tg.inquiryButton}
           </button>

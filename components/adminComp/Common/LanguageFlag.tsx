@@ -13,11 +13,9 @@ export interface LanguageFlagProps {
 const FLAG_CONFIG: Record<string, { path: string; name: string; displayCode: string }> = {
   en: { path: "/flags/gb.svg", name: "United Kingdom", displayCode: "EN" },
   gb: { path: "/flags/gb.svg", name: "United Kingdom", displayCode: "EN" },
-  fr: { path: "/flags/fr.svg", name: "France", displayCode: "FR" },
-  ru: { path: "/flags/ru.svg", name: "Russia", displayCode: "RU" },
-  ro: { path: "/flags/ro.svg", name: "Romania", displayCode: "RO" },
-  it: { path: "/flags/it.svg", name: "Italy", displayCode: "IT" },
   de: { path: "/flags/de.svg", name: "Germany", displayCode: "DE" },
+  fr: { path: "/flags/fr.svg", name: "France", displayCode: "FR" },
+  nl: { path: "/flags/nl.svg", name: "Netherlands", displayCode: "NL" },
   ar: { path: "/flags/eg.svg", name: "Egypt", displayCode: "AR" },
   eg: { path: "/flags/eg.svg", name: "Egypt", displayCode: "AR" },
 };

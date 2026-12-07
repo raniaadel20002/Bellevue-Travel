@@ -13,7 +13,7 @@ import {
 } from "@/models/transferService";
 import { TransferLocationLocalizedName } from "@/models/transferLocation";
 
-const SUPPORTED_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const SUPPORTED_LANGS = ["en", "de", "fr", "nl"] as const;
 
 export async function getVehicleTypeTransfers(
   params?: TransferServiceQueryParams
@@ -73,17 +73,16 @@ export async function getVehicleTypeTransferAllLanguages(
   });
 
   const base =
-    langMap.en || langMap.fr || langMap.ru || langMap.ro || langMap.it;
+    langMap.en || langMap.de || langMap.fr || langMap.nl;
   if (!base) {
     throw new Error("Failed to load vehicle type translations from server.");
   }
 
   const name: TransferLocationLocalizedName = {
     en: langMap.en?.name || base.name || "",
+    de: langMap.de?.name || "",
     fr: langMap.fr?.name || "",
-    ru: langMap.ru?.name || "",
-    ro: langMap.ro?.name || "",
-    it: langMap.it?.name || "",
+    nl: langMap.nl?.name || "",
   };
 
   return {

@@ -47,10 +47,9 @@ export async function getHotelFaqAllTranslations(id: number): Promise<{
 }> {
   const langs: (keyof HotelFaqLocalizedField)[] = [
     "en",
+    "de",
     "fr",
-    "ru",
-    "ro",
-    "it",
+    "nl",
   ];
   const question: HotelFaqLocalizedField = emptyHotelFaqLocalizedField();
   const answer: HotelFaqLocalizedField = emptyHotelFaqLocalizedField();

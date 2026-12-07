@@ -5,6 +5,7 @@ import { useModalDismiss } from "@/shared/utils/useModalDismiss";
 import { useHotelsQuery } from "@/features/hotels/useHotels";
 import { getHotelById } from "@/clientApi/hotelsApi";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
+import { useHotelViewsQuery, useRoomPlansQuery } from "@/features/hotels/useRoomPlans";
 import { HotelRatePlanApiItem } from "@/models/hotel";
 import {
   CreateHotelBookingPayload,
@@ -12,9 +13,8 @@ import {
 } from "@/models/hotelBooking";
 import { getTomorrowDateString } from "./hotelBookingHelpers";
 import HotelBookingCustomerFields from "./HotelBookingCustomerFields";
-import HotelBookingRoomRow, {
-  HotelRoomFormState,
-} from "./HotelBookingRoomRow";
+import { HotelRoomFormState } from "./HotelBookingRoomRow";
+import HotelBookingRoomsSection from "./HotelBookingRoomsSection";
 
 interface HotelBookingCreateDrawerProps {
   isOpen: boolean;
@@ -37,6 +37,8 @@ export default function HotelBookingCreateDrawer({
   const [rooms, setRooms] = useState<HotelRoomFormState[]>([
     {
       ratePlanId: 0,
+      roomPlanId: 0,
+      roomViewId: 0,
       adults: 2,
       children: 0,
       infants: 0,
@@ -48,6 +50,8 @@ export default function HotelBookingCreateDrawer({
   >([]);
 
   const { data: hotels = [] } = useHotelsQuery({ PageSize: 100 });
+  const { data: roomPlans = [] } = useRoomPlansQuery("en", isOpen);
+  const { data: roomViews = [] } = useHotelViewsQuery(hotelId || undefined, "en", isOpen && Boolean(hotelId));
   const createMutation = useCreateHotelBookingMutation();
 
   useModalDismiss({ isOpen, onClose });
@@ -98,6 +102,8 @@ export default function HotelBookingCreateDrawer({
       ...prev,
       {
         ratePlanId: availableRatePlans[0]?.id || 0,
+        roomPlanId: roomPlans[0]?.id || 0,
+        roomViewId: roomViews[0]?.id || 0,
         adults: 1,
         children: 0,
         infants: 0,
@@ -148,9 +154,11 @@ export default function HotelBookingCreateDrawer({
       }
       validRooms.push({
         ratePlanId: Number(r.ratePlanId),
-        adults: Math.max(1, Number(r.adults) || 1),
-        children: Math.max(0, Number(r.children) || 0),
-        infants: Math.max(0, Number(r.infants) || 0),
+        roomPlanId: Number(r.roomPlanId) || roomPlans[0]?.id || 0,
+        roomViewId: Number(r.roomViewId) || roomViews[0]?.id || 0,
+        numberOfAdults: Math.max(1, Number(r.adults) || 1),
+        numberOfChildren: Math.max(0, Number(r.children) || 0),
+        numberOfInfants: Math.max(0, Number(r.infants) || 0),
       });
     }
 
@@ -230,37 +238,15 @@ export default function HotelBookingCreateDrawer({
               tomorrowStr={tomorrowStr}
             />
 
-            {/* Rooms Builder */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
-                  Reserved Rooms ({rooms.length})
-                </h3>
-                <button
-                  type="button"
-                  onClick={handleAddRoom}
-                  disabled={availableRatePlans.length === 0}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#101C49] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  <FiPlus className="w-3.5 h-3.5 text-[#FDE61A]" />
-                  <span>Add Room</span>
-                </button>
-              </div>
-
-              <div className="space-y-3">
-                {rooms.map((room, idx) => (
-                  <HotelBookingRoomRow
-                    key={idx}
-                    index={idx}
-                    room={room}
-                    ratePlans={availableRatePlans}
-                    canRemove={rooms.length > 1}
-                    onRemove={handleRemoveRoom}
-                    onChange={handleRoomChange}
-                  />
-                ))}
-              </div>
-            </div>
+            <HotelBookingRoomsSection
+              rooms={rooms}
+              ratePlans={availableRatePlans}
+              roomPlans={roomPlans}
+              roomViews={roomViews}
+              onAddRoom={handleAddRoom}
+              onRemoveRoom={handleRemoveRoom}
+              onChangeRoom={handleRoomChange}
+            />
 
             {/* Actions */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">

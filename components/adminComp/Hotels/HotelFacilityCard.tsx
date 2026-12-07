@@ -39,10 +39,9 @@ export default function HotelFacilityCard({
   const handleAddValue = () => {
     const newValue: HotelTranslationInput = {
       en: "",
+      de: "",
       fr: "",
-      ru: "",
-      ro: "",
-      it: "",
+      nl: "",
     };
     onChange({
       ...facility,

@@ -9,9 +9,16 @@ export interface HotelBookingRoomApiItem {
   id: number;
   ratePlanId: number;
   ratePlanName: string;
-  adults: number;
-  children: number;
-  infants: number;
+  roomPlanId?: number;
+  roomPlanName?: string;
+  roomViewId?: number;
+  roomViewName?: string;
+  numberOfAdults?: number;
+  numberOfChildren?: number;
+  numberOfInfants?: number;
+  adults?: number;
+  children?: number;
+  infants?: number;
 }
 
 export interface HotelBookingApiItem {
@@ -69,6 +76,27 @@ export interface HotelBookingsQueryParams {
   CreatedFrom?: string;
   CreatedTo?: string;
   Language?: string;
+}
+
+export interface UpdateHotelBookingRoomPayload {
+  ratePlanId: number;
+  roomPlanId: number;
+  roomViewId: number;
+  numberOfAdults: number;
+  numberOfChildren: number;
+  numberOfInfants: number;
+}
+
+export interface UpdateHotelBookingPayload {
+  id: number;
+  hotelId: number;
+  name: string;
+  email: string;
+  whatsApp: string;
+  nationality: string;
+  nightsCount: number;
+  bookingDate: string;
+  rooms: UpdateHotelBookingRoomPayload[];
 }
 
 export interface UpdateHotelBookingStatusPayload {

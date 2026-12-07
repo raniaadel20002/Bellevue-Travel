@@ -81,63 +81,84 @@ export default function TripPricingCard({
           </a>
         </div>
       ) : (
-        /* 3 Separate Pricing Cards */
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-          {/* Adults */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
-            <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
-              {dict.adults}
-            </span>
-            <div className="text-[#101C49] flex items-baseline justify-center gap-1">
-              <span className="text-xl sm:text-2xl font-extrabold">
-                {symbol}
-                {Number(adultPrice).toFixed(0)}
-              </span>
-              <span className="text-xs text-[#5B6580] font-medium">
-                {dict.person}
-              </span>
-            </div>
-            <span className="block text-[11px] text-[#5B6580]">
-              {pricingDict.adultsAge || "13+ years"}
-            </span>
-          </div>
+        /* Pricing Cards (hide items whose value is 0 or missing) */
+        (() => {
+          const hasAdult = Number(adultPrice) > 0;
+          const hasChild = Number(childPrice) > 0;
+          const hasInfant = Number(infPrice) > 0;
+          const visibleCount =
+            (hasAdult ? 1 : 0) + (hasChild ? 1 : 0) + (hasInfant ? 1 : 0);
+          const colsClass =
+            visibleCount === 1
+              ? "sm:grid-cols-1"
+              : visibleCount === 2
+              ? "sm:grid-cols-2"
+              : "sm:grid-cols-3";
 
-          {/* Child */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
-            <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
-              {dict.child}
-            </span>
-            <div className="text-[#101C49] flex items-baseline justify-center gap-1">
-              <span className="text-xl sm:text-2xl font-extrabold">
-                {symbol}
-                {Number(childPrice).toFixed(0)}
-              </span>
-              <span className="text-xs text-[#5B6580] font-medium">
-                {dict.person}
-              </span>
-            </div>
-            <span className="block text-[11px] text-[#5B6580]">
-              {pricingDict.childAge || "6 - 12 years"}
-            </span>
-          </div>
+          return (
+            <div className={`grid grid-cols-1 ${colsClass} gap-4 text-center`}>
+              {/* Adults */}
+              {hasAdult && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
+                  <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
+                    {dict.adults}
+                  </span>
+                  <div className="text-[#101C49] flex items-baseline justify-center gap-1">
+                    <span className="text-xl sm:text-2xl font-extrabold">
+                      {symbol}
+                      {Number(adultPrice).toFixed(0)}
+                    </span>
+                    <span className="text-xs text-[#5B6580] font-medium">
+                      {dict.person}
+                    </span>
+                  </div>
+                  <span className="block text-[11px] text-[#5B6580]">
+                    {pricingDict.adultsAge || "13+ years"}
+                  </span>
+                </div>
+              )}
 
-          {/* Infant */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
-            <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
-              {dict.infant}
-            </span>
-            <div className="text-[#101C49]">
-              <span className="text-xl sm:text-2xl font-extrabold">
-                {Number(infPrice) > 0
-                  ? `${symbol}${Number(infPrice).toFixed(0)}`
-                  : dict.free}
-              </span>
+              {/* Child */}
+              {hasChild && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
+                  <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
+                    {dict.child}
+                  </span>
+                  <div className="text-[#101C49] flex items-baseline justify-center gap-1">
+                    <span className="text-xl sm:text-2xl font-extrabold">
+                      {symbol}
+                      {Number(childPrice).toFixed(0)}
+                    </span>
+                    <span className="text-xs text-[#5B6580] font-medium">
+                      {dict.person}
+                    </span>
+                  </div>
+                  <span className="block text-[11px] text-[#5B6580]">
+                    {pricingDict.childAge || "6 - 12 years"}
+                  </span>
+                </div>
+              )}
+
+              {/* Infant */}
+              {hasInfant && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FC] border border-slate-200/80 space-y-1">
+                  <span className="text-[12px] font-bold text-[#101C49] tracking-wider uppercase block">
+                    {dict.infant}
+                  </span>
+                  <div className="text-[#101C49]">
+                    <span className="text-xl sm:text-2xl font-extrabold">
+                      {symbol}
+                      {Number(infPrice).toFixed(0)}
+                    </span>
+                  </div>
+                  <span className="block text-[11px] text-[#5B6580]">
+                    {pricingDict.infantAge || "0 - 5 years"}
+                  </span>
+                </div>
+              )}
             </div>
-            <span className="block text-[11px] text-[#5B6580]">
-              {pricingDict.infantAge || "0 - 5 years"}
-            </span>
-          </div>
-        </div>
+          );
+        })()
       )}
     </div>
   );

@@ -1,28 +1,25 @@
 import enDict from "@/translations/en.json";
+import deDict from "@/translations/de.json";
 import frDict from "@/translations/fr.json";
-import ruDict from "@/translations/ru.json";
-import roDict from "@/translations/ro.json";
-import itDict from "@/translations/it.json";
+import nlDict from "@/translations/nl.json";
 
-export type SupportedLocale = "en" | "fr" | "ru" | "ro" | "it";
+export type SupportedLocale = "en" | "de" | "fr" | "nl";
 
 export const DEFAULT_LOCALE: SupportedLocale = "en";
 export const SUPPORTED_LOCALES: SupportedLocale[] = [
   "en",
+  "de",
   "fr",
-  "ru",
-  "ro",
-  "it",
+  "nl",
 ];
 
 export type Dictionary = typeof enDict;
 
 const DICTIONARIES: Record<SupportedLocale, Dictionary> = {
   en: enDict,
+  de: deDict,
   fr: frDict,
-  ru: ruDict,
-  ro: roDict,
-  it: itDict,
+  nl: nlDict,
 };
 
 export function isValidLocale(locale: string): locale is SupportedLocale {

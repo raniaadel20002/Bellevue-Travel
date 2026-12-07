@@ -7,6 +7,7 @@ import { FiCheck, FiImage, FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface TripServicesSelectorProps {
   services: ServiceApiItem[];
@@ -15,8 +16,6 @@ interface TripServicesSelectorProps {
   currencyName?: string;
   dict: Dictionary["tripDetails"];
 }
-
-const FALLBACK_IMAGE = "/Trips/hero.jpg";
 
 function formatSymbol(currencyName?: string): string {
   const c = (currencyName || "EUR").toUpperCase();
@@ -58,9 +57,7 @@ export default function TripServicesSelector({
           const isSelected = selectedServiceIds.includes(service.id);
           const isExpanded = expandedServiceId === service.id;
           const firstImg = service.images?.[0]?.imageUrl;
-          const imageSrc = firstImg
-            ? resolveApiImageUrl(firstImg)
-            : FALLBACK_IMAGE;
+          const imageSrc = firstImg ? resolveApiImageUrl(firstImg) : "";
           const validImages =
             service.images && service.images.length > 0 ? service.images : [];
 
@@ -88,17 +85,9 @@ export default function TripServicesSelector({
                           fill
                           sizes="96px"
                           className="object-cover"
-                          onError={(e) => {
-                            const target = e.currentTarget;
-                            if (!target.src.includes("/Trips/hero.jpg")) {
-                              target.src = FALLBACK_IMAGE;
-                            }
-                          }}
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-slate-50">
-                          <FiImage className="w-5 h-5 text-slate-300" />
-                        </div>
+                        <NoImagesPlaceholder compact />
                       )}
                     </div>
                     <button
@@ -125,7 +114,7 @@ export default function TripServicesSelector({
                       {service.name}
                     </h3>
                     <p
-                      className={`text-[13px] text-[#5B6580] leading-relaxed ${isExpanded ? "" : "line-clamp-2"
+                      className={`text-[13px] text-[#5B6580] leading-relaxed ${isExpanded ? "" : "line-clamp-3"
                         }`}
                     >
                       {service.description}
@@ -135,10 +124,12 @@ export default function TripServicesSelector({
 
                 {/* Price & Checkbox */}
                 <div className="flex items-center justify-end sm:justify-start gap-3.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                  <span className="font-bold text-base sm:text-lg text-[#101C49]">
-                    {symbol}
-                    {Number(service.adultPrice || 0).toFixed(0)}
-                  </span>
+                  {Number(service.adultPrice) > 0 && (
+                    <span className="font-bold text-base sm:text-lg text-[#101C49]">
+                      {symbol}
+                      {Number(service.adultPrice).toFixed(0)}
+                    </span>
+                  )}
 
                   <div
                     className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-colors ${isSelected

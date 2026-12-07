@@ -48,10 +48,9 @@ export async function getFlightFaqAllTranslations(
 }> {
   const langs: (keyof FlightFaqLocalizedField)[] = [
     "en",
+    "de",
     "fr",
-    "ru",
-    "ro",
-    "it",
+    "nl",
   ];
   const question: FlightFaqLocalizedField = emptyFlightFaqLocalizedField();
   const answer: FlightFaqLocalizedField = emptyFlightFaqLocalizedField();

@@ -48,10 +48,9 @@ export async function getTransferFaqAllTranslations(
 }> {
   const langs: (keyof TransferFaqLocalizedField)[] = [
     "en",
+    "de",
     "fr",
-    "ru",
-    "ro",
-    "it",
+    "nl",
   ];
   const question: TransferFaqLocalizedField = emptyTransferFaqLocalizedField();
   const answer: TransferFaqLocalizedField = emptyTransferFaqLocalizedField();

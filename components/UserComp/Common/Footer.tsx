@@ -50,7 +50,7 @@ export default function Footer() {
   const exploreLinks = [
     { label: dict.footer.links.home, href: `/${locale}` },
     { label: dict.footer.links.trips, href: `/${locale}/trips` },
-    { label: dict.footer.links.tripTypes, href: `/${locale}/trip-types` },
+    { label: dict.footer.links.tripTypes, href: `/${locale}/categories` },
     { label: dict.footer.links.destinations, href: `/${locale}/destinations` },
     { label: dict.footer.links.divingCourses, href: `/${locale}/diving-courses` },
   ];

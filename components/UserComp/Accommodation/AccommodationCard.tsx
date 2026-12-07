@@ -12,14 +12,16 @@ import { buildAccommodationDetailsPath } from "@/shared/utils/slugify";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+
+
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
+
+
 interface AccommodationCardProps {
   hotel: HotelApiItem;
   index?: number;
   onInquire?: (hotel: HotelApiItem) => void;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/cdc73b8e70e27fc2fb61c0373e91c02759913728.jpg";
 
 export default function AccommodationCard({
   hotel,
@@ -40,7 +42,7 @@ export default function AccommodationCard({
   const primaryImg =
     hotel.images?.find((img) => img.isPrimary)?.imageUrl ||
     hotel.images?.[0]?.imageUrl;
-  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : FALLBACK_IMAGE;
+  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : "";
 
   const starCount = Math.max(1, Math.min(5, hotel.rate || 5));
   const locationCity = hotel.location?.split(",")[0]?.trim() || "Egypt";
@@ -72,13 +74,17 @@ export default function AccommodationCard({
       <div>
         {/* Inset Cover Image */}
         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[10px] bg-slate-100 mb-4 sm:mb-5">
-          <Image
-            src={imageSrc}
-            alt={hotel.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={hotel.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
         </div>
 
         {/* Stars Rating Row */}
@@ -100,7 +106,7 @@ export default function AccommodationCard({
           onClick={(e) => e.stopPropagation()}
           className="block"
         >
-          <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] transition-colors leading-tight mb-2 line-clamp-1">
+          <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] transition-colors leading-tight mb-2 line-clamp-3">
             {hotel.name}
           </h3>
         </Link>

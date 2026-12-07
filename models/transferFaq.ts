@@ -8,10 +8,9 @@ export interface TransferFaqItem {
 
 export interface TransferFaqLocalizedField {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CreateTransferFaqDto {
@@ -26,5 +25,5 @@ export interface UpdateTransferFaqDto {
 }
 
 export function emptyTransferFaqLocalizedField(): TransferFaqLocalizedField {
-  return { en: "", fr: "", ru: "", ro: "", it: "" };
+  return { en: "", de: "", fr: "", nl: "" };
 }

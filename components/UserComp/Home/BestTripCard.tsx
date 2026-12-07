@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,8 +12,7 @@ import { TripApiItem } from "@/models/trip";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { useTripReviewSummary } from "@/features/trips/useTripReviewSummary";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
-
-const DEFAULT_IMAGE = "/Trips/heroTrips.png";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -52,6 +51,7 @@ export default function BestTripCard({
   const t = dict?.homePage?.bestTrips;
   const router = useRouter();
   const addTrip = useCartStore((state) => state.addTrip);
+  const [imgError, setImgError] = useState(false);
   const detailsPath = buildTripDetailsPath(locale, trip.id, trip.name);
   const { rating, count, isLoading: isReviewsLoading } = useTripReviewSummary(
     trip.id
@@ -103,31 +103,30 @@ export default function BestTripCard({
             {badgeLabel}
           </span>
 
-          <Image
-            src={trip.imageUrl || DEFAULT_IMAGE}
-            alt={trip.name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-106"
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (!target.src.includes("heroTrips")) {
-                target.src = DEFAULT_IMAGE;
-              }
-            }}
-          />
+          {trip.imageUrl && !imgError ? (
+            <Image
+              src={trip.imageUrl}
+              alt={trip.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-106"
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
         </Link>
 
         {/* Card Body */}
         <div className="p-4 sm:p-5">
           {/* Category / Trip Type Name */}
-          <span className="text-xs font-sans font-medium text-[#5B6580] line-clamp-1 block mb-0.5">
+          <span className="text-xs font-sans font-medium text-[#5B6580] line-clamp-3 block mb-0.5">
             {trip.tripTypeName || "Trip"}
           </span>
 
           {/* Trip Title */}
           <Link href={detailsPath} className="block group/title">
-            <h3 className="font-sans font-bold text-base sm:text-[18px] text-[#101C49] leading-snug line-clamp-1 group-hover/title:text-[#1A3399] transition-colors">
+            <h3 className="font-sans font-bold text-base sm:text-[18px] text-[#101C49] leading-snug line-clamp-3 group-hover/title:text-[#1A3399] transition-colors">
               {trip.name}
             </h3>
           </Link>
@@ -135,7 +134,7 @@ export default function BestTripCard({
           {/* Location */}
           <div className="flex items-center gap-1.5 mt-1.5 text-[#5B6580] text-xs font-sans font-medium">
             <FaMapMarkerAlt className="w-3 h-3 text-[#5B6580] shrink-0" />
-            <span className="line-clamp-1">{trip.location}</span>
+            <span className="line-clamp-3">{trip.location}</span>
           </div>
 
           {/* Rating & Price Row */}

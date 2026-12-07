@@ -6,10 +6,9 @@ export interface QuestionItem {
 
 export interface QuestionLocalizedField {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CreateQuestionDto {
@@ -29,5 +28,5 @@ export interface QuestionsQueryParams {
 }
 
 export function emptyLocalizedField(): QuestionLocalizedField {
-  return { en: "", fr: "", ru: "", ro: "", it: "" };
+  return { en: "", de: "", fr: "", nl: "" };
 }

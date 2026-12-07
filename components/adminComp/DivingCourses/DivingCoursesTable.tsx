@@ -110,8 +110,15 @@ export default function DivingCoursesTable({
                         </span>
                       </div>
                       <div className="min-w-0 max-w-xs sm:max-w-sm">
-                        <div className="font-bold text-[#101C49] truncate text-xs sm:text-sm">
-                          {course.name}
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-[#101C49] truncate text-xs sm:text-sm">
+                            {course.name}
+                          </span>
+                          {course.divingCourseTypeName && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#101C49]/8 text-[#101C49] text-[10px] font-semibold shrink-0">
+                              {course.divingCourseTypeName}
+                            </span>
+                          )}
                         </div>
                         <p className="text-[11px] text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">
                           {course.description || "No description"}

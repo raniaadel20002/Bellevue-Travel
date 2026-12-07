@@ -12,14 +12,15 @@ import { buildAccommodationDetailsPath } from "@/shared/utils/slugify";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
+
+
 interface HomeAccommodationCardProps {
   hotel: HotelApiItem;
   index?: number;
   onInquire?: (hotel: HotelApiItem) => void;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 export default function HomeAccommodationCard({
   hotel,
@@ -39,7 +40,7 @@ export default function HomeAccommodationCard({
   const primaryImg =
     hotel.images?.find((img) => img.isPrimary)?.imageUrl ||
     hotel.images?.[0]?.imageUrl;
-  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : FALLBACK_IMAGE;
+  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : "";
 
   const starCount = Math.max(1, Math.min(5, hotel.rate || 5));
   const locationText = hotel.location || "Egypt";
@@ -85,13 +86,17 @@ export default function HomeAccommodationCard({
           href={detailsPath}
           className="relative block w-full aspect-[16/10] rounded-[20px] sm:rounded-[22px] overflow-hidden bg-slate-100"
         >
-          <Image
-            src={imageSrc}
-            alt={hotel.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={hotel.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
         </Link>
 
         {/* Content Body */}
@@ -110,13 +115,13 @@ export default function HomeAccommodationCard({
 
           {/* Hotel Title */}
           <Link href={detailsPath} className="block group/title">
-            <h3 className="font-[family-name:var(--font-heading)] text-xl sm:text-[22px] font-bold text-[#101C49] group-hover/title:text-[#1A3399] transition-colors line-clamp-1 leading-snug mb-1.5">
+            <h3 className="font-[family-name:var(--font-heading)] text-xl sm:text-[22px] font-bold text-[#101C49] group-hover/title:text-[#1A3399] transition-colors line-clamp-3 leading-snug mb-1.5">
               {hotel.name}
             </h3>
           </Link>
 
           {/* Location & Highlight */}
-          <p className="font-sans text-xs sm:text-sm text-[#5B6580] line-clamp-1 mb-6">
+          <p className="font-sans text-xs sm:text-sm text-[#5B6580] line-clamp-3 mb-6">
             <span>{locationText}</span>
             {highlight && (
               <>

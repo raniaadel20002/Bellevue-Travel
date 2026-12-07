@@ -1,10 +1,3 @@
-export type DivingCourseCategory =
-  | "all"
-  | "first-time"
-  | "core"
-  | "advanced"
-  | "specialty";
-
 export interface DivingCourseItem {
   id: string;
   badge: string;
@@ -16,7 +9,6 @@ export interface DivingCourseItem {
   price: number;
   priceUnit: string;
   image: string;
-  category: DivingCourseCategory;
   detailsHref: string;
   bookingHref: string;
 }
@@ -40,10 +32,9 @@ export enum DivingCourseReviewStatus {
 
 export interface DivingCourseLocalizedText {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface DivingCourseFacilityApiItem {
@@ -76,6 +67,8 @@ export interface DivingCourseApiItem {
   description: string;
   price: number;
   currency: string;
+  divingCourseTypeId?: string | null;
+  divingCourseTypeName?: string;
   prices?: DivingCoursePriceReadItem[];
   rating?: number;
   reviewsCount?: number;
@@ -96,6 +89,7 @@ export interface PaginatedDivingCoursesData {
 export interface DivingCoursesQueryParams {
   pageNumber?: number;
   pageSize?: number;
+  divingCourseTypeId?: string;
   language?: string;
 }
 
@@ -112,6 +106,7 @@ export interface UpdateDivingCourseFacilityInput extends CreateDivingCourseFacil
 
 export interface CreateDivingCoursePayload {
   price: number;
+  divingCourseTypeId?: string | null;
   prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
@@ -121,6 +116,7 @@ export interface CreateDivingCoursePayload {
 export interface UpdateDivingCoursePayload {
   id: string;
   price: number;
+  divingCourseTypeId?: string | null;
   prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
@@ -176,6 +172,8 @@ export interface DivingCourseMultiLangDetails {
   id: string;
   price: number;
   currency: string;
+  divingCourseTypeId?: string | null;
+  divingCourseTypeName?: string;
   prices?: DivingCoursePriceReadItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
@@ -198,10 +196,9 @@ export const DIVING_COURSE_HIGHLIGHT_PRESETS: DivingCourseHighlightPreset[] = [
     placeholderValue: "2-3 Days",
     name: {
       en: "Duration",
+      de: "Dauer",
       fr: "Durée",
-      ru: "Продолжительность",
-      ro: "Durată",
-      it: "Durata",
+      nl: "Duur",
     },
   },
   {
@@ -211,10 +208,9 @@ export const DIVING_COURSE_HIGHLIGHT_PRESETS: DivingCourseHighlightPreset[] = [
     placeholderValue: "30 meters (100 feet)",
     name: {
       en: "Max Depth",
+      de: "Maximale Tiefe",
       fr: "Profondeur Max",
-      ru: "Максимальная глубина",
-      ro: "Adâncime Maximă",
-      it: "Profondità Max",
+      nl: "Max. diepte",
     },
   },
   {
@@ -224,10 +220,9 @@ export const DIVING_COURSE_HIGHLIGHT_PRESETS: DivingCourseHighlightPreset[] = [
     placeholderValue: "PADI Advanced Open Water Card",
     name: {
       en: "Certification",
+      de: "Zertifizierung",
       fr: "Certification",
-      ru: "Сертификация",
-      ro: "Certificare",
-      it: "Certificazione",
+      nl: "Certificering",
     },
   },
   {
@@ -237,10 +232,9 @@ export const DIVING_COURSE_HIGHLIGHT_PRESETS: DivingCourseHighlightPreset[] = [
     placeholderValue: "5 Adventure Dives",
     name: {
       en: "Required Dives",
+      de: "Erforderliche Tauchgänge",
       fr: "Plongées Requises",
-      ru: "Обязательные погружения",
-      ro: "Scufundări Necesare",
-      it: "Immersioni Richieste",
+      nl: "Vereiste duiken",
     },
   },
 ];
@@ -250,7 +244,7 @@ export function createDefaultDivingCourseFacilities(): CreateDivingCourseFacilit
     icon: preset.icon,
     order: index + 1,
     name: { ...preset.name },
-    values: { en: "", fr: "", ru: "", ro: "", it: "" },
+    values: { en: "", de: "", fr: "", nl: "" },
   }));
 }
 

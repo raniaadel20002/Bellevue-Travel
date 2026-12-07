@@ -22,14 +22,13 @@ export interface DestinationApiItem {
 }
 
 /**
- * Localized destination names across 5 supported languages
+ * Localized destination names across 4 supported languages
  */
 export interface DestinationLocalizedNames {
   En: string;
+  De: string;
   Fr: string;
-  Ru: string;
-  Ro: string;
-  It: string;
+  Nl: string;
 }
 
 /**

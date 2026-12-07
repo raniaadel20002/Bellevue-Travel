@@ -25,10 +25,9 @@ interface CountryTransferFormDrawerProps {
 
 const emptyNames = (): CountryTransferLocalizedName => ({
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 });
 
 export default function CountryTransferFormDrawer({
@@ -79,10 +78,9 @@ export default function CountryTransferFormDrawer({
     }
     setNames((prev) => ({
       en: enVal,
+      de: prev.de?.trim() || enVal,
       fr: prev.fr?.trim() || enVal,
-      ru: prev.ru?.trim() || enVal,
-      ro: prev.ro?.trim() || enVal,
-      it: prev.it?.trim() || enVal,
+      nl: prev.nl?.trim() || enVal,
     }));
     toast.success("Filled empty languages from English.");
   };
@@ -104,10 +102,9 @@ export default function CountryTransferFormDrawer({
 
     const cleanedNames: CountryTransferLocalizedName = {
       en: enVal,
+      de: names.de?.trim() || enVal,
       fr: names.fr?.trim() || enVal,
-      ru: names.ru?.trim() || enVal,
-      ro: names.ro?.trim() || enVal,
-      it: names.it?.trim() || enVal,
+      nl: names.nl?.trim() || enVal,
     };
 
     if (isEdit && item) {

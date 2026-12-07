@@ -43,7 +43,7 @@ export default function TransferHeroBanner() {
               {t.title}
             </h1>
 
-            <p className="font-sans text-[15px] sm:text-[17px] text-[#F7EDE1D9] leading-relaxed max-w-xl mx-auto sm:mx-0">
+            <p className="font-sans text-[15px] sm:text-[17px] text-[#F7F8FCD9] leading-relaxed max-w-xl mx-auto sm:mx-0">
               {t.description}
             </p>
           </div>

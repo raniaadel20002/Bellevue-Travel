@@ -30,8 +30,8 @@ export default function DivingCourseFacilitiesEditor({
     const newFacility: CreateDivingCourseFacilityInput = {
       icon: "scuba-diving",
       order: facilities.length,
-      name: { en: "", fr: "", ru: "", ro: "", it: "" },
-      values: { en: "", fr: "", ru: "", ro: "", it: "" },
+      name: { en: "", de: "", fr: "", nl: "" },
+      values: { en: "", de: "", fr: "", nl: "" },
     };
     onChange([...facilities, newFacility]);
   };
@@ -41,7 +41,7 @@ export default function DivingCourseFacilitiesEditor({
       icon: preset.icon,
       order: facilities.length,
       name: { ...preset.name },
-      values: { en: "", fr: "", ru: "", ro: "", it: "" },
+      values: { en: "", de: "", fr: "", nl: "" },
     };
     onChange([...facilities, newFacility]);
   };

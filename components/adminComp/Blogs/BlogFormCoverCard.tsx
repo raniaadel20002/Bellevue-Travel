@@ -43,17 +43,15 @@ export default function BlogFormCoverCard({
     if (!enTitle && !enContent) return;
     setTitle({
       en: title.en,
+      de: title.de?.trim() || enTitle,
       fr: title.fr?.trim() || enTitle,
-      ru: title.ru?.trim() || enTitle,
-      ro: title.ro?.trim() || enTitle,
-      it: title.it?.trim() || enTitle,
+      nl: title.nl?.trim() || enTitle,
     });
     setContent({
       en: content.en,
+      de: content.de?.trim() || enContent,
       fr: content.fr?.trim() || enContent,
-      ru: content.ru?.trim() || enContent,
-      ro: content.ro?.trim() || enContent,
-      it: content.it?.trim() || enContent,
+      nl: content.nl?.trim() || enContent,
     });
   };
 

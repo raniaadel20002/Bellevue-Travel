@@ -42,7 +42,10 @@ export default function HotelBookingEngine({
   const te = dictionary.accommodation.detail.errors;
   const intlFallback = dictionary.accommodation.bookingCard.internationalFallback;
 
-  const ratePlansQuery = useRatePlansQuery({ HotelId: hotel.id });
+  const ratePlansQuery = useRatePlansQuery(
+    { HotelId: hotel.id, Language: locale },
+    Boolean(hotel.id)
+  );
   const roomPlansQuery = useRoomPlansQuery(locale);
   const hotelViewsQuery = useHotelViewsQuery(hotel.id, locale);
 
@@ -112,6 +115,14 @@ export default function HotelBookingEngine({
         toast.error(te.selectRoomType.replace("{num}", String(i + 1)));
         return;
       }
+      if (availableRatePlans.length > 0 && !r.ratePlanId) {
+        toast.error(te.selectRoomType.replace("{num}", String(i + 1)));
+        return;
+      }
+      if (availableViews.length > 0 && !r.roomViewId) {
+        toast.error(te.selectRoomType.replace("{num}", String(i + 1)));
+        return;
+      }
       if (r.adults < 1 || r.adults > Math.max(1, r.maxAdultPerson || 1)) {
         toast.error(
           te.adultCapacity
@@ -162,9 +173,9 @@ export default function HotelBookingEngine({
           ? new Date(guestDetails.checkInDate).toISOString()
           : new Date().toISOString(),
         rooms: selectedRooms.map((r) => ({
-          ratePlanId: r.ratePlanId,
-          roomPlanId: r.roomPlanId,
-          roomViewId: r.roomViewId,
+          ratePlanId: Number(r.ratePlanId),
+          roomPlanId: Number(r.roomPlanId),
+          roomViewId: Number(r.roomViewId),
           numberOfAdults: Math.max(1, r.adults),
           numberOfChildren: Math.max(0, r.children),
           numberOfInfants: Math.max(0, r.infants),

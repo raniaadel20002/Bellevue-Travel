@@ -47,10 +47,9 @@ export async function getDivingCourseFaqAllTranslations(id: number): Promise<{
 }> {
   const langs: (keyof DivingCourseFaqLocalizedField)[] = [
     "en",
+    "de",
     "fr",
-    "ru",
-    "ro",
-    "it",
+    "nl",
   ];
   const question: DivingCourseFaqLocalizedField =
     emptyDivingCourseFaqLocalizedField();

@@ -18,12 +18,12 @@ function buildSelectedRoom(
   const maxAdults = Math.max(1, roomPlan.maxAdultPerson || 1);
   return {
     id,
-    roomPlanId: roomPlan.id,
+    roomPlanId: Number(roomPlan.id),
     roomPlanName: roomPlan.name,
     maxAdultPerson: maxAdults,
-    ratePlanId: ratePlan?.id || 0,
+    ratePlanId: Number(ratePlan?.id) || 0,
     ratePlanName: ratePlan?.name || "",
-    roomViewId: view?.id || 0,
+    roomViewId: Number(view?.id) || 0,
     roomViewName: view?.name || "",
     adults: Math.min(2, maxAdults),
     children: 0,
@@ -57,22 +57,23 @@ export function useHotelRoomSelection(
       }
       return prev.map((r) => {
         const validRoomPlan =
-          availableRoomPlans.find((p) => p.id === r.roomPlanId) ||
+          availableRoomPlans.find((p) => Number(p.id) === Number(r.roomPlanId)) ||
           defaultRoomPlan;
         const validRatePlan =
-          availableRatePlans.find((p) => p.id === r.ratePlanId) ||
+          availableRatePlans.find((p) => Number(p.id) === Number(r.ratePlanId)) ||
           defaultRatePlan;
         const validView =
-          availableViews.find((v) => v.id === r.roomViewId) || defaultView;
+          availableViews.find((v) => Number(v.id) === Number(r.roomViewId)) ||
+          defaultView;
         const maxAdults = Math.max(1, validRoomPlan.maxAdultPerson || 1);
         return {
           ...r,
-          roomPlanId: validRoomPlan.id,
+          roomPlanId: Number(validRoomPlan.id),
           roomPlanName: validRoomPlan.name,
           maxAdultPerson: maxAdults,
-          ratePlanId: validRatePlan?.id || 0,
+          ratePlanId: Number(validRatePlan?.id) || 0,
           ratePlanName: validRatePlan?.name || "",
-          roomViewId: validView?.id || 0,
+          roomViewId: Number(validView?.id) || 0,
           roomViewName: validView?.name || "",
           adults: Math.max(1, Math.min(r.adults, maxAdults)),
         };
@@ -114,7 +115,9 @@ export function useHotelRoomSelection(
   };
 
   const handleUpdateRoomPlan = (roomId: string, newRoomPlanId: number) => {
-    const found = availableRoomPlans.find((p) => p.id === newRoomPlanId);
+    const found = availableRoomPlans.find(
+      (p) => Number(p.id) === Number(newRoomPlanId)
+    );
     if (!found) return;
     const maxAdults = Math.max(1, found.maxAdultPerson || 1);
     setSelectedRooms((prev) =>
@@ -122,7 +125,7 @@ export function useHotelRoomSelection(
         r.id === roomId
           ? {
               ...r,
-              roomPlanId: found.id,
+              roomPlanId: Number(found.id),
               roomPlanName: found.name,
               maxAdultPerson: maxAdults,
               adults: Math.max(1, Math.min(r.adults, maxAdults)),
@@ -133,24 +136,28 @@ export function useHotelRoomSelection(
   };
 
   const handleUpdateRatePlan = (roomId: string, newPlanId: number) => {
-    const found = availableRatePlans.find((p) => p.id === newPlanId);
+    const found = availableRatePlans.find(
+      (p) => Number(p.id) === Number(newPlanId)
+    );
     if (!found) return;
     setSelectedRooms((prev) =>
       prev.map((r) =>
         r.id === roomId
-          ? { ...r, ratePlanId: found.id, ratePlanName: found.name }
+          ? { ...r, ratePlanId: Number(found.id), ratePlanName: found.name }
           : r
       )
     );
   };
 
   const handleUpdateRoomView = (roomId: string, newViewId: number) => {
-    const found = availableViews.find((v) => v.id === newViewId);
+    const found = availableViews.find(
+      (v) => Number(v.id) === Number(newViewId)
+    );
     if (!found) return;
     setSelectedRooms((prev) =>
       prev.map((r) =>
         r.id === roomId
-          ? { ...r, roomViewId: found.id, roomViewName: found.name }
+          ? { ...r, roomViewId: Number(found.id), roomViewName: found.name }
           : r
       )
     );

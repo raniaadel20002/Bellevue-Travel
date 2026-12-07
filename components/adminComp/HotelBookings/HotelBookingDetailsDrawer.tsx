@@ -169,7 +169,9 @@ export default function HotelBookingDetailsDrawer({
                 <div>
                   <span className="text-gray-400 block">Total Guests</span>
                   <span className="font-bold text-[#101C49]">
-                    {b.adults} Adults, {b.children} Children, {b.infants} Infants
+                    {b.adults ?? (b.rooms || []).reduce((s, r) => s + (r.numberOfAdults ?? r.adults ?? 0), 0)} Adults,{" "}
+                    {b.children ?? (b.rooms || []).reduce((s, r) => s + (r.numberOfChildren ?? r.children ?? 0), 0)} Children,{" "}
+                    {b.infants ?? (b.rooms || []).reduce((s, r) => s + (r.numberOfInfants ?? r.infants ?? 0), 0)} Infants
                   </span>
                 </div>
               </div>
@@ -190,8 +192,13 @@ export default function HotelBookingDetailsDrawer({
                     <div className="flex items-center justify-between font-bold text-[#101C49]">
                       <span>Room #{idx + 1}: {room.ratePlanName || `Plan #${room.ratePlanId}`}</span>
                     </div>
+                    {(room.roomPlanName || room.roomViewName) && (
+                      <div className="text-gray-600 text-[11px]">
+                        {[room.roomPlanName, room.roomViewName].filter(Boolean).join(" • ")}
+                      </div>
+                    )}
                     <div className="text-gray-500 text-[11px]">
-                      Guests: {room.adults} Adults, {room.children} Children, {room.infants} Infants
+                      Guests: {room.numberOfAdults ?? room.adults ?? 0} Adults, {room.numberOfChildren ?? room.children ?? 0} Children, {room.numberOfInfants ?? room.infants ?? 0} Infants
                     </div>
                   </div>
                 ))}

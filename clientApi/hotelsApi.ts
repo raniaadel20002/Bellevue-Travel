@@ -102,26 +102,23 @@ export async function getHotelAllLanguages(
 
   const nameTranslations: HotelTranslationInput = {
     en: results.find((r) => r.langKey === "en")?.data?.name || "",
+    de: results.find((r) => r.langKey === "de")?.data?.name || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.name || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.name || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.name || "",
-    it: results.find((r) => r.langKey === "it")?.data?.name || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.name || "",
   };
 
   const locationTranslations: HotelTranslationInput = {
     en: results.find((r) => r.langKey === "en")?.data?.location || "",
+    de: results.find((r) => r.langKey === "de")?.data?.location || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.location || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.location || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.location || "",
-    it: results.find((r) => r.langKey === "it")?.data?.location || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.location || "",
   };
 
   const descTranslations: HotelTranslationInput = {
     en: results.find((r) => r.langKey === "en")?.data?.description || "",
+    de: results.find((r) => r.langKey === "de")?.data?.description || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.description || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.description || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.description || "",
-    it: results.find((r) => r.langKey === "it")?.data?.description || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.description || "",
   };
 
   const baseFacilities = baseItem?.facilities || [];
@@ -129,10 +126,9 @@ export async function getHotelAllLanguages(
     (baseFac, index) => {
       const facName: HotelTranslationInput = {
         en: "",
+        de: "",
         fr: "",
-        ru: "",
-        ro: "",
-        it: "",
+        nl: "",
       };
 
       const maxValuesCount = Math.max(
@@ -149,10 +145,9 @@ export async function getHotelAllLanguages(
         { length: maxValuesCount },
         () => ({
           en: "",
+          de: "",
           fr: "",
-          ru: "",
-          ro: "",
-          it: "",
+          nl: "",
         })
       );
 

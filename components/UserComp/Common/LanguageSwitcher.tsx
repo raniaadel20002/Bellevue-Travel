@@ -23,28 +23,22 @@ export const CLIENT_LANGUAGES: LanguageItem[] = [
     flagPath: "/flags/gb.svg",
   },
   {
+    locale: "de",
+    code: "DE",
+    name: "Deutsch",
+    flagPath: "/flags/de.svg",
+  },
+  {
     locale: "fr",
     code: "FR",
     name: "Français",
     flagPath: "/flags/fr.svg",
   },
   {
-    locale: "ru",
-    code: "RU",
-    name: "Русский",
-    flagPath: "/flags/ru.svg",
-  },
-  {
-    locale: "ro",
-    code: "RO",
-    name: "Română",
-    flagPath: "/flags/ro.svg",
-  },
-  {
-    locale: "it",
-    code: "IT",
-    name: "Italiano",
-    flagPath: "/flags/it.svg",
+    locale: "nl",
+    code: "NL",
+    name: "Nederlands",
+    flagPath: "/flags/nl.svg",
   },
 ];
 

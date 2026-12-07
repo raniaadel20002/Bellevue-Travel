@@ -4,6 +4,7 @@ import {
   CreateHotelBookingPayload,
   HotelBookingApiItem,
   HotelBookingsQueryParams,
+  UpdateHotelBookingPayload,
   UpdateHotelBookingStatusPayload,
 } from "@/models/hotelBooking";
 
@@ -52,6 +53,19 @@ export async function createHotelBooking(
   );
   if (response.data && !response.data.success) {
     throw new Error(response.data.message || "Failed to create hotel booking");
+  }
+  return response.data.data;
+}
+
+export async function updateHotelBooking(
+  payload: UpdateHotelBookingPayload
+): Promise<HotelBookingApiItem> {
+  const response = await apiClient.put<ApiResponse<HotelBookingApiItem>>(
+    `/api/HotelBookings/${payload.id}`,
+    payload
+  );
+  if (response.data && !response.data.success) {
+    throw new Error(response.data.message || "Failed to update hotel booking");
   }
   return response.data.data;
 }

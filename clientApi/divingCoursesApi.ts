@@ -19,7 +19,7 @@ import {
   UpdateDivingCoursePayload,
 } from "@/models/divingCourse";
 
-const SUPPORTED_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const SUPPORTED_LANGS = ["en", "de", "fr", "nl"] as const;
 
 export async function getDivingCourses(
   params?: DivingCoursesQueryParams
@@ -27,6 +27,9 @@ export async function getDivingCourses(
   const queryParams: Record<string, unknown> = {};
   if (params?.pageNumber) queryParams.pageNumber = params.pageNumber;
   if (params?.pageSize) queryParams.pageSize = params.pageSize;
+  if (params?.divingCourseTypeId) {
+    queryParams.divingCourseTypeId = params.divingCourseTypeId;
+  }
 
   const requestHeaders: Record<string, string> = {};
   const resolvedLang = params?.language
@@ -81,7 +84,7 @@ export async function getDivingCourseAllLanguages(
     langMap[lang] = res.status === "fulfilled" ? res.value : null;
   });
 
-  const base = langMap.en || langMap.fr || langMap.ru || langMap.ro || langMap.it;
+  const base = langMap.en || langMap.de || langMap.fr || langMap.nl;
   if (!base) {
     throw new Error("Failed to load diving course details");
   }
@@ -92,8 +95,8 @@ export async function getDivingCourseAllLanguages(
       id: fac.id,
       icon: fac.icon || "star",
       order: fac.order ?? idx + 1,
-      name: { en: "", fr: "", ru: "", ro: "", it: "" },
-      values: { en: "", fr: "", ru: "", ro: "", it: "" },
+      name: { en: "", de: "", fr: "", nl: "" },
+      values: { en: "", de: "", fr: "", nl: "" },
     });
   });
 
@@ -114,20 +117,20 @@ export async function getDivingCourseAllLanguages(
     id: base.id,
     price: base.price,
     currency: base.currency,
+    divingCourseTypeId: base.divingCourseTypeId ?? null,
+    divingCourseTypeName: base.divingCourseTypeName || "",
     prices: base.prices || [],
     name: {
       en: langMap.en?.name || "",
+      de: langMap.de?.name || "",
       fr: langMap.fr?.name || "",
-      ru: langMap.ru?.name || "",
-      ro: langMap.ro?.name || "",
-      it: langMap.it?.name || "",
+      nl: langMap.nl?.name || "",
     },
     description: {
       en: langMap.en?.description || "",
+      de: langMap.de?.description || "",
       fr: langMap.fr?.description || "",
-      ru: langMap.ru?.description || "",
-      ro: langMap.ro?.description || "",
-      it: langMap.it?.description || "",
+      nl: langMap.nl?.description || "",
     },
     facilities: Array.from(facilityMap.values()).sort(
       (a, b) => a.order - b.order

@@ -7,17 +7,17 @@ import { FiX, FiCalendar, FiUsers, FiCheck } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
+import { useRatePlansQuery } from "@/features/hotels/useRatePlans";
+import { useHotelViewsQuery, useRoomPlansQuery } from "@/features/hotels/useRoomPlans";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface HotelInquiryModalProps {
   hotel: HotelApiItem | null;
   isOpen: boolean;
   onClose: () => void;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 export default function HotelInquiryModal({
   hotel,
@@ -37,6 +37,9 @@ export default function HotelInquiryModal({
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
 
+  const ratePlansQuery = useRatePlansQuery({ HotelId: hotel?.id, Language: locale }, Boolean(isOpen && hotel?.id));
+  const roomPlansQuery = useRoomPlansQuery(locale, Boolean(isOpen));
+  const hotelViewsQuery = useHotelViewsQuery(hotel?.id, locale, Boolean(isOpen && hotel?.id));
   const createBookingMutation = useCreateHotelBookingMutation();
 
   useEffect(() => {
@@ -54,7 +57,11 @@ export default function HotelInquiryModal({
   const primaryImg =
     hotel.images?.find((img) => img.isPrimary)?.imageUrl ||
     hotel.images?.[0]?.imageUrl;
-  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : FALLBACK_IMAGE;
+  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : "";
+
+  const resolvedRatePlanId = Number(ratePlansQuery.data?.[0]?.id ?? hotel.ratePlans?.[0]?.id) || 0;
+  const resolvedRoomPlanId = Number(roomPlansQuery.data?.[0]?.id) || 0;
+  const resolvedRoomViewId = Number(hotelViewsQuery.data?.[0]?.id ?? hotel.hotelViews?.[0]?.id) || 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,10 +87,12 @@ export default function HotelInquiryModal({
           : new Date().toISOString(),
         rooms: [
           {
-            ratePlanId: hotel.ratePlans?.[0]?.id || 0,
-            adults: Math.max(1, adults),
-            children: Math.max(0, children),
-            infants: 0,
+            ratePlanId: resolvedRatePlanId,
+            roomPlanId: resolvedRoomPlanId,
+            roomViewId: resolvedRoomViewId,
+            numberOfAdults: Math.max(1, adults),
+            numberOfChildren: Math.max(0, children),
+            numberOfInfants: 0,
           },
         ],
       });
@@ -117,12 +126,16 @@ export default function HotelInquiryModal({
       >
         {/* Header Preview */}
         <div className="relative w-full h-36 bg-slate-100 overflow-hidden">
-          <Image
-            src={imageSrc}
-            alt={hotel.name}
-            fill
-            className="object-cover"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={hotel.name}
+              fill
+              className="object-cover"
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#101C49] via-[#101C49]/60 to-transparent" />
           <button
             type="button"

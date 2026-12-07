@@ -6,9 +6,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { DestinationApiItem } from "@/models/destination";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const DEFAULT_IMAGE = "/Trips/hero.jpg";
 
 interface DestinationCardProps {
   destination: DestinationApiItem;
@@ -24,7 +24,7 @@ export default function DestinationCard({
 
   const imageSrc = destination.imageUrl
     ? resolveApiImageUrl(destination.imageUrl)
-    : DEFAULT_IMAGE;
+    : "";
 
   return (
     <motion.div
@@ -53,7 +53,7 @@ export default function DestinationCard({
             className="object-cover object-center transition-transform duration-600 ease-out group-hover:scale-106"
           />
         ) : (
-          <div className="w-full h-full bg-slate-200" />
+          <NoImagesPlaceholder />
         )}
 
         {/* Smooth Bottom Gradient Overlay matching Figma Destinations.png */}

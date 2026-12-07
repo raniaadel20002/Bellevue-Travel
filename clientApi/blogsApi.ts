@@ -11,7 +11,7 @@ import {
   UpdateBlogPayload,
 } from "@/models/blog";
 
-const SUPPORTED_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const SUPPORTED_LANGS = ["en", "de", "fr", "nl"] as const;
 
 export function normalizeBlogLocalizedText(
   text: BlogLocalizedText
@@ -19,10 +19,9 @@ export function normalizeBlogLocalizedText(
   const enVal = (text.en || "").trim();
   return {
     en: enVal,
+    de: (text.de || "").trim() || enVal,
     fr: (text.fr || "").trim() || enVal,
-    ru: (text.ru || "").trim() || enVal,
-    ro: (text.ro || "").trim() || enVal,
-    it: (text.it || "").trim() || enVal,
+    nl: (text.nl || "").trim() || enVal,
   };
 }
 
@@ -91,7 +90,7 @@ export async function getBlogAllLanguages(
   });
 
   const base =
-    langMap.en || langMap.fr || langMap.ru || langMap.ro || langMap.it;
+    langMap.en || langMap.de || langMap.fr || langMap.nl;
   if (!base) {
     throw new Error("Failed to load blog article details across languages");
   }
@@ -103,8 +102,8 @@ export async function getBlogAllLanguages(
       id: sec.id || 0,
       sectionNumber: sec.sectionNumber ?? idx + 1,
       imageUrl: sec.imageUrl,
-      title: { en: "", fr: "", ru: "", ro: "", it: "" },
-      content: { en: "", fr: "", ru: "", ro: "", it: "" },
+      title: { en: "", de: "", fr: "", nl: "" },
+      content: { en: "", de: "", fr: "", nl: "" },
     });
   });
 
@@ -135,17 +134,15 @@ export async function getBlogAllLanguages(
     imageUrl: base.imageUrl,
     title: {
       en: langMap.en?.title || "",
+      de: langMap.de?.title || "",
       fr: langMap.fr?.title || "",
-      ru: langMap.ru?.title || "",
-      ro: langMap.ro?.title || "",
-      it: langMap.it?.title || "",
+      nl: langMap.nl?.title || "",
     },
     content: {
       en: langMap.en?.content || "",
+      de: langMap.de?.content || "",
       fr: langMap.fr?.content || "",
-      ru: langMap.ru?.content || "",
-      ro: langMap.ro?.content || "",
-      it: langMap.it?.content || "",
+      nl: langMap.nl?.content || "",
     },
     blogSections: Array.from(sectionMap.values()).sort(
       (a, b) => a.sectionNumber - b.sectionNumber

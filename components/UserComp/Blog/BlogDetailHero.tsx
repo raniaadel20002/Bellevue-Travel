@@ -8,13 +8,13 @@ import { BlogApiItem } from "@/models/blog";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
+
 interface BlogDetailHeroProps {
   blog: BlogApiItem;
   tag: string;
   backHref: string;
 }
-
-const FALLBACK_IMAGE = "/Blog/hero.png";
 
 function formatPublishDate(dateStr?: string | null, locale = "en"): string | null {
   if (!dateStr) return null;
@@ -37,7 +37,7 @@ export default function BlogDetailHero({
 
   const imageSrc = blog.imageUrl
     ? resolveApiImageUrl(blog.imageUrl)
-    : FALLBACK_IMAGE;
+    : "";
 
   const formattedDate = formatPublishDate(blog.createdAt, locale);
 
@@ -79,7 +79,7 @@ export default function BlogDetailHero({
           {detailDict.breadcrumbBlog || "Blog"}
         </Link>
         <span className="text-slate-400">&rsaquo;</span>
-        <span className="text-[#1A3399] font-semibold line-clamp-1">
+        <span className="text-[#1A3399] font-semibold line-clamp-3">
           {blog.title}
         </span>
       </nav>
@@ -120,15 +120,19 @@ export default function BlogDetailHero({
       </div>
 
       {/* Contained Featured Cover Image */}
-      <div className="relative w-full aspect-[16/8] sm:aspect-[16/7.5] min-h-[240px] sm:min-h-[380px] lg:min-h-[440px] rounded-[24px] overflow-hidden">
-        <Image
-          src={imageSrc}
-          alt={blog.title}
-          fill
-          priority
-          sizes="(max-width: 1160px) 100vw, 1160px"
-          className="object-cover object-center"
-        />
+      <div className="relative w-full aspect-[16/8] sm:aspect-[16/7.5] min-h-[240px] sm:min-h-[380px] lg:min-h-[440px] rounded-[24px] overflow-hidden bg-slate-100">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={blog.title}
+            fill
+            priority
+            sizes="(max-width: 1160px) 100vw, 1160px"
+            className="object-cover object-center"
+          />
+        ) : (
+          <NoImagesPlaceholder />
+        )}
       </div>
     </header>
   );

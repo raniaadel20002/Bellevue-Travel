@@ -60,7 +60,7 @@ export async function getQuestionById(
 export async function getQuestionAllTranslations(
   id: number
 ): Promise<{ text: QuestionLocalizedField; answer: QuestionLocalizedField }> {
-  const langs: (keyof QuestionLocalizedField)[] = ["en", "fr", "ru", "ro", "it"];
+  const langs: (keyof QuestionLocalizedField)[] = ["en", "de", "fr", "nl"];
   const text: QuestionLocalizedField = emptyLocalizedField();
   const answer: QuestionLocalizedField = emptyLocalizedField();
 

@@ -10,9 +10,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-
-const DEFAULT_IMAGE =
-  "/home/destnation/5b4d6afe2ce17f5d0136422bb6f1990407152f95.jpg";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -164,7 +162,7 @@ export default function TopDestinationsSection() {
               {displayDestinations.map((dest, index) => {
                 const imageSrc = dest.imageUrl
                   ? resolveApiImageUrl(dest.imageUrl)
-                  : DEFAULT_IMAGE;
+                  : "";
 
                 return (
                   <motion.div
@@ -180,15 +178,19 @@ export default function TopDestinationsSection() {
                   >
                     <Link
                       href={`/${locale}/trips?dest=${dest.id}`}
-                      className="group relative block aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[28px] overflow-hidden shadow-[0px_14px_32px_0px_#013E5124] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-[#101C49]"
+                      className="group relative block w-full scale-[0.92] sm:scale-[0.96] lg:scale-100 aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[28px] overflow-hidden shadow-[0px_14px_32px_0px_#013E5124] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-[#101C49]"
                     >
-                      <Image
-                        src={imageSrc}
-                        alt={dest.name}
-                        fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      {imageSrc ? (
+                        <Image
+                          src={imageSrc}
+                          alt={dest.name}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <NoImagesPlaceholder />
+                      )}
 
                       {/* Bottom Gradient Overlay */}
                       <div
@@ -203,7 +205,7 @@ export default function TopDestinationsSection() {
                             {dest.name}
                           </h3>
                           {dest.tripsCount !== undefined && (
-                            <p className="font-sans text-[11px] sm:text-xs lg:text-sm text-white/85 font-normal leading-snug line-clamp-2">
+                            <p className="font-sans text-[11px] sm:text-xs lg:text-sm text-white/85 font-normal leading-snug">
                               {dest.tripsCount}{" "}
                               {dest.tripsCount === 1
                                 ? (dict.homePage?.topDestinations?.trip || "Trip")

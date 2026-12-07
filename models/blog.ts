@@ -1,9 +1,8 @@
 export interface BlogLocalizedText {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface BlogSectionApiItem {

@@ -86,7 +86,7 @@ export default function DivingBookingSuccessCard({
           {items.map((item, index) => (
             <div
               key={index}
-              className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#FDE61A]/30 space-y-2"
+              className="p-4 rounded-2xl bg-[#F7F8FC]/40 border border-[#FDE61A]/30 space-y-2"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
@@ -228,7 +228,7 @@ export default function DivingBookingSuccessCard({
       </div>
 
       {/* Note */}
-      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#FDE61A]/30">
+      <div className="p-4 rounded-2xl bg-[#F7F8FC]/40 border border-[#FDE61A]/30">
         <p className="text-xs text-gray-600 leading-relaxed">
           {t.note}
         </p>

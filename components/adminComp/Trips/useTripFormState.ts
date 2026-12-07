@@ -15,10 +15,9 @@ import {
 
 const emptyTranslation = (): TripTranslationInput => ({
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 });
 
 export function normalizeTranslation(
@@ -27,10 +26,9 @@ export function normalizeTranslation(
   const en = trans.en.trim();
   return {
     en,
+    de: trans.de?.trim() || en,
     fr: trans.fr?.trim() || en,
-    ru: trans.ru?.trim() || en,
-    ro: trans.ro?.trim() || en,
-    it: trans.it?.trim() || en,
+    nl: trans.nl?.trim() || en,
   };
 }
 

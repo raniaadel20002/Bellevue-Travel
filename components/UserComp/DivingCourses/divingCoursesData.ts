@@ -1,17 +1,4 @@
-import { DivingCourseCategory, DivingCourseItem, RoadmapStep } from "@/models/divingCourse";
-
-export interface FilterTabOption {
-  key: DivingCourseCategory;
-  label: string;
-}
-
-export const DIVING_FILTER_TABS: FilterTabOption[] = [
-  { key: "all", label: "All Courses" },
-  { key: "first-time", label: "First-Time & Beginner" },
-  { key: "core", label: "Core Certifications" },
-  { key: "advanced", label: "Advanced & Rescue" },
-  { key: "specialty", label: "Specialty & Pro" },
-];
+import { DivingCourseItem, RoadmapStep } from "@/models/divingCourse";
 
 export const DIVING_COURSES_LIST: DivingCourseItem[] = [
   {
@@ -25,7 +12,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 55,
     priceUnit: "/ diver",
     image: "/DivingCourses/18beb5ba1af65cd74f209d6618df941bc4a19eac.jpg",
-    category: "first-time",
     detailsHref: "/diving-courses/discover-scuba",
     bookingHref: "/bookings?course=discover-scuba",
   },
@@ -40,7 +26,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 390,
     priceUnit: "/ diver",
     image: "/DivingCourses/dfc6b17a4bf77886765b45cb670f0e28ea86f6be.jpg",
-    category: "core",
     detailsHref: "/diving-courses/padi-open-water",
     bookingHref: "/bookings?course=padi-open-water",
   },
@@ -55,7 +40,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 330,
     priceUnit: "/ diver",
     image: "/DivingCourses/419d1fbd0b3e0d7a741bbf5103f5a2b26eaa616b.jpg",
-    category: "advanced",
     detailsHref: "/diving-courses/advanced-open-water",
     bookingHref: "/bookings?course=advanced-open-water",
   },
@@ -70,7 +54,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 55,
     priceUnit: "/ diver",
     image: "/DivingCourses/18beb5ba1af65cd74f209d6618df941bc4a19eac.jpg",
-    category: "first-time",
     detailsHref: "/diving-courses/discover-scuba",
     bookingHref: "/bookings?course=discover-scuba",
   },
@@ -85,7 +68,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 390,
     priceUnit: "/ diver",
     image: "/DivingCourses/dfc6b17a4bf77886765b45cb670f0e28ea86f6be.jpg",
-    category: "core",
     detailsHref: "/diving-courses/padi-open-water",
     bookingHref: "/bookings?course=padi-open-water",
   },
@@ -100,7 +82,6 @@ export const DIVING_COURSES_LIST: DivingCourseItem[] = [
     price: 330,
     priceUnit: "/ diver",
     image: "/DivingCourses/419d1fbd0b3e0d7a741bbf5103f5a2b26eaa616b.jpg",
-    category: "advanced",
     detailsHref: "/diving-courses/advanced-open-water",
     bookingHref: "/bookings?course=advanced-open-water",
   },

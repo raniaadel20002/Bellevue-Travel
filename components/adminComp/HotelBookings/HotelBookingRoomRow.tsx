@@ -1,8 +1,14 @@
 import { FiTrash2 } from "react-icons/fi";
-import { HotelRatePlanApiItem } from "@/models/hotel";
+import {
+  HotelRatePlanApiItem,
+  HotelViewSimpleItem,
+  RoomPlanApiItem,
+} from "@/models/hotel";
 
 export interface HotelRoomFormState {
   ratePlanId: number;
+  roomPlanId: number;
+  roomViewId: number;
   adults: number;
   children: number;
   infants: number;
@@ -12,6 +18,8 @@ interface HotelBookingRoomRowProps {
   index: number;
   room: HotelRoomFormState;
   ratePlans: HotelRatePlanApiItem[];
+  roomPlans?: RoomPlanApiItem[];
+  roomViews?: HotelViewSimpleItem[];
   canRemove: boolean;
   onRemove: (index: number) => void;
   onChange: (
@@ -25,6 +33,8 @@ export default function HotelBookingRoomRow({
   index,
   room,
   ratePlans,
+  roomPlans = [],
+  roomViews = [],
   canRemove,
   onRemove,
   onChange,
@@ -67,6 +77,58 @@ export default function HotelBookingRoomRow({
             </option>
           ))}
         </select>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label className="block text-xs text-gray-500 mb-1">
+            Room Plan *
+          </label>
+          <select
+            required={roomPlans.length > 0}
+            value={room.roomPlanId || ""}
+            onChange={(e) =>
+              onChange(index, "roomPlanId", Number(e.target.value))
+            }
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
+          >
+            <option value="">
+              {roomPlans.length > 0
+                ? "Choose a room plan..."
+                : "No room plans available"}
+            </option>
+            {roomPlans.map((rp) => (
+              <option key={rp.id} value={rp.id}>
+                {rp.name} (Max {rp.maxAdultPerson})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs text-gray-500 mb-1">
+            Room View *
+          </label>
+          <select
+            required={roomViews.length > 0}
+            value={room.roomViewId || ""}
+            onChange={(e) =>
+              onChange(index, "roomViewId", Number(e.target.value))
+            }
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
+          >
+            <option value="">
+              {roomViews.length > 0
+                ? "Choose a room view..."
+                : "No room views available"}
+            </option>
+            {roomViews.map((rv) => (
+              <option key={rv.id} value={rv.id}>
+                {rv.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">

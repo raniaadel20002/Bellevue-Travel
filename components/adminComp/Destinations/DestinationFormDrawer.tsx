@@ -30,16 +30,15 @@ interface DestinationFormDrawerProps {
 
 const emptyNames: DestinationLocalizedNames = {
   En: "",
+  De: "",
   Fr: "",
-  Ru: "",
-  Ro: "",
-  It: "",
+  Nl: "",
 };
 
 const DRAWER_COPY = {
   create: {
     title: "Create Destination",
-    subtitle: "Add a tourist hub or city guide across all 5 supported languages.",
+    subtitle: "Add a tourist hub or city guide across all 4 supported languages.",
   },
   "edit-image": {
     title: "Update Destination Photo",
@@ -162,10 +161,9 @@ export default function DestinationFormDrawer({
 
     const normalizedNames: DestinationLocalizedNames = {
       En: names.En.trim(),
+      De: (names.De || names.En).trim(),
       Fr: (names.Fr || names.En).trim(),
-      Ru: (names.Ru || names.En).trim(),
-      Ro: (names.Ro || names.En).trim(),
-      It: (names.It || names.En).trim(),
+      Nl: (names.Nl || names.En).trim(),
     };
 
     try {

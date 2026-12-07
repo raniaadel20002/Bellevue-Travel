@@ -28,10 +28,9 @@ interface ServiceFormDrawerProps {
 
 const emptyTranslations: ServiceTranslationInput = {
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 };
 
 export default function ServiceFormDrawer({
@@ -85,17 +84,15 @@ export default function ServiceFormDrawer({
     } else if (isEdit && item) {
       setName({
         en: item.name || "",
+        de: "",
         fr: "",
-        ru: "",
-        ro: "",
-        it: "",
+        nl: "",
       });
       setDescription({
         en: item.description || "",
+        de: "",
         fr: "",
-        ru: "",
-        ro: "",
-        it: "",
+        nl: "",
       });
       setAdultPrice(item.adultPrice || 0);
       setChildPrice(item.childPrice || 0);
@@ -134,17 +131,15 @@ export default function ServiceFormDrawer({
     const payload: CreateServicePayload = {
       name: {
         en: name.en.trim(),
+        de: (name.de || name.en).trim(),
         fr: (name.fr || name.en).trim(),
-        ru: (name.ru || name.en).trim(),
-        ro: (name.ro || name.en).trim(),
-        it: (name.it || name.en).trim(),
+        nl: (name.nl || name.en).trim(),
       },
       description: {
         en: description.en.trim(),
+        de: (description.de || description.en).trim(),
         fr: (description.fr || description.en).trim(),
-        ru: (description.ru || description.en).trim(),
-        ro: (description.ro || description.en).trim(),
-        it: (description.it || description.en).trim(),
+        nl: (description.nl || description.en).trim(),
       },
       adultPrice: Number(adultPrice) || 0,
       childPrice: Number(childPrice) || 0,

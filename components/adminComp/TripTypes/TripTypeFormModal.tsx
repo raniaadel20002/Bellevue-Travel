@@ -27,24 +27,23 @@ interface TripTypeFormModalProps {
 
 const emptyNames: TripTypeLocalizedNames = {
   En: "",
+  De: "",
   Fr: "",
-  Ru: "",
-  Ro: "",
-  It: "",
+  Nl: "",
 };
 
 const DRAWER_COPY = {
   create: {
     title: "Create Trip Type",
-    subtitle: "Add a new trip classification across all 5 supported languages.",
+    subtitle: "Add a new trip classification across all 4 supported languages.",
   },
   "edit-image": {
     title: "Update Trip Type Image",
-    subtitle: "Upload a new cover image while preserving existing 5-language translations.",
+    subtitle: "Upload a new cover image while preserving existing 4-language translations.",
   },
   "edit-full": {
     title: "Edit Trip Type",
-    subtitle: "Modify translations across all 5 languages or replace the cover photo.",
+    subtitle: "Modify translations across all 4 languages or replace the cover photo.",
   },
 } as const;
 
@@ -102,10 +101,9 @@ export default function TripTypeFormModal({
           ? names
           : {
             En: item.name,
+            De: item.name,
             Fr: item.name,
-            Ru: item.name,
-            Ro: item.name,
-            It: item.name,
+            Nl: item.name,
           };
         await updateMutation.mutateAsync({
           id: item.id,
@@ -143,10 +141,9 @@ export default function TripTypeFormModal({
 
     const normalizedNames: TripTypeLocalizedNames = {
       En: names.En.trim(),
+      De: (names.De || names.En).trim(),
       Fr: (names.Fr || names.En).trim(),
-      Ru: (names.Ru || names.En).trim(),
-      Ro: (names.Ro || names.En).trim(),
-      It: (names.It || names.En).trim(),
+      Nl: (names.Nl || names.En).trim(),
     };
 
     try {

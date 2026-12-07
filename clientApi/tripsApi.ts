@@ -90,10 +90,9 @@ function zipTranslationLists(
     const enVal = rawListsByLang.en?.[i] || "";
     result.push({
       en: enVal,
+      de: rawListsByLang.de?.[i] || enVal,
       fr: rawListsByLang.fr?.[i] || enVal,
-      ru: rawListsByLang.ru?.[i] || enVal,
-      ro: rawListsByLang.ro?.[i] || enVal,
-      it: rawListsByLang.it?.[i] || enVal,
+      nl: rawListsByLang.nl?.[i] || enVal,
     });
   }
   return result;
@@ -129,18 +128,16 @@ export async function getTripAllLanguages(
 
   const nameTranslations: TripTranslationInput = {
     en: results.find((r) => r.langKey === "en")?.data?.name || "",
+    de: results.find((r) => r.langKey === "de")?.data?.name || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.name || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.name || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.name || "",
-    it: results.find((r) => r.langKey === "it")?.data?.name || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.name || "",
   };
 
   const descTranslations: TripTranslationInput = {
     en: results.find((r) => r.langKey === "en")?.data?.description || "",
+    de: results.find((r) => r.langKey === "de")?.data?.description || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.description || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.description || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.description || "",
-    it: results.find((r) => r.langKey === "it")?.data?.description || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.description || "",
   };
 
   const buildListMap = (field: "highlights" | "includes" | "excludes" | "whatToBring") => {

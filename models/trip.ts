@@ -66,10 +66,9 @@ export const TRIP_DAYS_OF_WEEK: DayOfWeekOption[] = [
 
 export interface TripTranslationInput {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface TripDestinationInfo {

@@ -8,10 +8,9 @@ export interface DivingCourseFaqItem {
 
 export interface DivingCourseFaqLocalizedField {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CreateDivingCourseFaqDto {
@@ -26,5 +25,5 @@ export interface UpdateDivingCourseFaqDto {
 }
 
 export function emptyDivingCourseFaqLocalizedField(): DivingCourseFaqLocalizedField {
-  return { en: "", fr: "", ru: "", ro: "", it: "" };
+  return { en: "", de: "", fr: "", nl: "" };
 }

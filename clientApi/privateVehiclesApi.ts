@@ -78,10 +78,9 @@ export async function getPrivateVehicleAllLanguages(
 
   const nameTranslations: PrivateVehicleLocalizedName = {
     en: results.find((r) => r.langKey === "en")?.data?.name || "",
+    de: results.find((r) => r.langKey === "de")?.data?.name || "",
     fr: results.find((r) => r.langKey === "fr")?.data?.name || "",
-    ru: results.find((r) => r.langKey === "ru")?.data?.name || "",
-    ro: results.find((r) => r.langKey === "ro")?.data?.name || "",
-    it: results.find((r) => r.langKey === "it")?.data?.name || "",
+    nl: results.find((r) => r.langKey === "nl")?.data?.name || "",
   };
 
   return {

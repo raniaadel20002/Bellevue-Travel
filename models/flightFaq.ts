@@ -8,10 +8,9 @@ export interface FlightFaqItem {
 
 export interface FlightFaqLocalizedField {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CreateFlightFaqDto {
@@ -26,5 +25,5 @@ export interface UpdateFlightFaqDto {
 }
 
 export function emptyFlightFaqLocalizedField(): FlightFaqLocalizedField {
-  return { en: "", fr: "", ru: "", ro: "", it: "" };
+  return { en: "", de: "", fr: "", nl: "" };
 }

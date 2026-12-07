@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 import Link from "next/link";
 import {
   FiMapPin,
@@ -43,7 +44,7 @@ export default function CartItemCard({
   const { locale, dictionary } = useLocale();
   const t = dictionary.cartPage;
   const updateTransferPricing = useCartStore((s) => s.updateTransferPricing);
-  const [imgSrc, setImgSrc] = useState(item.imageUrl || "/Trips/hero.jpg");
+  const [imgSrc, setImgSrc] = useState(item.imageUrl || "");
 
   const isOnContact = (item.adultPrice || 0) <= 0;
   const isPrivate = item.categoryLabel === "Private";
@@ -98,14 +99,18 @@ export default function CartItemCard({
           {item.tripTypeName}
         </span>
 
-        <Image
-          src={imgSrc}
-          alt={item.name}
-          fill
-          sizes="(max-width: 768px) 100vw, 220px"
-          className="object-cover"
-          onError={() => setImgSrc("/Trips/hero.jpg")}
-        />
+        {imgSrc ? (
+          <Image
+            src={imgSrc}
+            alt={item.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 220px"
+            className="object-cover"
+            onError={() => setImgSrc("")}
+          />
+        ) : (
+          <NoImagesPlaceholder />
+        )}
       </div>
 
       {/* Main Details */}

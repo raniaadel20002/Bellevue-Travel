@@ -4,11 +4,13 @@ import {
   deleteHotelBooking,
   getHotelBookingById,
   getHotelBookings,
+  updateHotelBooking,
   updateHotelBookingStatus,
 } from "@/clientApi/hotelBookingsApi";
 import {
   CreateHotelBookingPayload,
   HotelBookingsQueryParams,
+  UpdateHotelBookingPayload,
   UpdateHotelBookingStatusPayload,
 } from "@/models/hotelBooking";
 
@@ -34,6 +36,19 @@ export function useCreateHotelBookingMutation() {
   return useMutation({
     mutationFn: (payload: CreateHotelBookingPayload) =>
       createHotelBooking(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: HOTEL_BOOKINGS_QUERY_KEY,
+      });
+    },
+  });
+}
+
+export function useUpdateHotelBookingMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: UpdateHotelBookingPayload) =>
+      updateHotelBooking(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: HOTEL_BOOKINGS_QUERY_KEY,

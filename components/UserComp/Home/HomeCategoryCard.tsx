@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { TripTypeItem } from "@/models/tripType";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface HomeCategoryCardProps {
   type: TripTypeItem;
@@ -12,7 +13,6 @@ interface HomeCategoryCardProps {
   locale: string;
 }
 
-const DEFAULT_IMAGE = "/Trips/hero.jpg";
 const EASING = [0.22, 1, 0.36, 1] as const;
 
 export default function HomeCategoryCard({
@@ -21,9 +21,7 @@ export default function HomeCategoryCard({
   locale,
 }: HomeCategoryCardProps) {
   const shouldReduceMotion = useReducedMotion();
-  const imageSrc = type.imageUrl
-    ? resolveApiImageUrl(type.imageUrl)
-    : DEFAULT_IMAGE;
+  const imageSrc = type.imageUrl ? resolveApiImageUrl(type.imageUrl) : "";
 
   return (
     <motion.div
@@ -41,13 +39,17 @@ export default function HomeCategoryCard({
         href={`/${locale}/trips?type=${type.id}`}
         className="group block relative w-full h-full rounded-full overflow-hidden border-[6px] sm:border-[8px] border-white shadow-[0px_16px_40px_0px_#101C4929] hover:shadow-[0px_22px_45px_rgba(16,28,73,0.22)] transition-all duration-300"
       >
-        <Image
-          src={imageSrc}
-          alt={type.name}
-          fill
-          sizes="(max-width: 640px) 210px, (max-width: 1024px) 240px, 250px"
-          className="object-cover transition-transform duration-600 ease-out group-hover:scale-110"
-        />
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={type.name}
+            fill
+            sizes="(max-width: 640px) 210px, (max-width: 1024px) 240px, 250px"
+            className="object-cover transition-transform duration-600 ease-out group-hover:scale-110"
+          />
+        ) : (
+          <NoImagesPlaceholder />
+        )}
 
         <div
           className="absolute inset-0 flex flex-col justify-end items-center px-4 pb-7 sm:pb-8 lg:pb-9 text-center pointer-events-none"

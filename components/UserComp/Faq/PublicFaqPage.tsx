@@ -10,7 +10,7 @@ import FaqAccordion from "./FaqAccordion";
 import FaqSupportCard from "./FaqSupportCard";
 import { LoadingState, ErrorState, EmptyState } from "./FaqStates";
 
-const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const VALID_API_LANGS = ["en", "de", "fr", "nl"] as const;
 type ApiLang = (typeof VALID_API_LANGS)[number];
 
 function getValidApiLang(locale: string): ApiLang {

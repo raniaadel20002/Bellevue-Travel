@@ -20,7 +20,7 @@ export async function getTripFaqs(
 }
 
 export async function getTripFaqTranslations(id: number) {
-  const questions: TripContentTranslations = { en: "", fr: "", ru: "", ro: "", it: "" };
+  const questions: TripContentTranslations = { en: "", de: "", fr: "", nl: "" };
   const answers: TripContentTranslations = { ...questions };
   await Promise.all(TRIP_TYPE_LANGUAGES.map(async ({ code }) => {
     const lang = code.toLowerCase() as keyof TripContentTranslations;

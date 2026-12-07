@@ -91,7 +91,7 @@ export async function getCountryById(
 export async function getCountryAllLanguages(
   id: number
 ): Promise<LocalizedLocationName> {
-  const langs: (keyof LocalizedLocationName)[] = ["en", "fr", "ru", "ro", "it"];
+  const langs: (keyof LocalizedLocationName)[] = ["en", "de", "fr", "nl"];
   const results = await Promise.all(
     langs.map((l) =>
       getCountryById(id, l)
@@ -102,10 +102,9 @@ export async function getCountryAllLanguages(
 
   const localized: LocalizedLocationName = {
     en: "",
+    de: "",
     fr: "",
-    ru: "",
-    ro: "",
-    it: "",
+    nl: "",
   };
   results.forEach((r) => {
     localized[r.lang] = r.name;
@@ -222,7 +221,7 @@ export async function getCityById(
 export async function getCityAllLanguages(
   id: number
 ): Promise<LocalizedLocationName> {
-  const langs: (keyof LocalizedLocationName)[] = ["en", "fr", "ru", "ro", "it"];
+  const langs: (keyof LocalizedLocationName)[] = ["en", "de", "fr", "nl"];
   const results = await Promise.all(
     langs.map((l) =>
       getCityById(id, l)
@@ -233,10 +232,9 @@ export async function getCityAllLanguages(
 
   const localized: LocalizedLocationName = {
     en: "",
+    de: "",
     fr: "",
-    ru: "",
-    ro: "",
-    it: "",
+    nl: "",
   };
   results.forEach((r) => {
     localized[r.lang] = r.name;

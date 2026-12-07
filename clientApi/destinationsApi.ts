@@ -84,10 +84,9 @@ export async function getDestinationAllLanguages(
 
   const names = {
     En: results.find((r) => r.code === "En")?.name || "",
+    De: results.find((r) => r.code === "De")?.name || "",
     Fr: results.find((r) => r.code === "Fr")?.name || "",
-    Ru: results.find((r) => r.code === "Ru")?.name || "",
-    Ro: results.find((r) => r.code === "Ro")?.name || "",
-    It: results.find((r) => r.code === "It")?.name || "",
+    Nl: results.find((r) => r.code === "Nl")?.name || "",
   };
 
   return {
@@ -104,10 +103,9 @@ export async function createDestination(
 ): Promise<DestinationApiItem> {
   const formData = new FormData();
   formData.append("Name.En", payload.names.En.trim());
+  formData.append("Name.De", payload.names.De.trim());
   formData.append("Name.Fr", payload.names.Fr.trim());
-  formData.append("Name.Ru", payload.names.Ru.trim());
-  formData.append("Name.Ro", payload.names.Ro.trim());
-  formData.append("Name.It", payload.names.It.trim());
+  formData.append("Name.Nl", payload.names.Nl.trim());
   formData.append("IsFeatured", String(payload.isFeatured));
   formData.append("imageFile", payload.imageFile);
 
@@ -130,10 +128,9 @@ export async function updateDestination(
   const formData = new FormData();
   formData.append("Id", String(payload.id));
   formData.append("Name.En", payload.names.En.trim());
+  formData.append("Name.De", payload.names.De.trim());
   formData.append("Name.Fr", payload.names.Fr.trim());
-  formData.append("Name.Ru", payload.names.Ru.trim());
-  formData.append("Name.Ro", payload.names.Ro.trim());
-  formData.append("Name.It", payload.names.It.trim());
+  formData.append("Name.Nl", payload.names.Nl.trim());
   formData.append("IsFeatured", String(payload.isFeatured));
 
   if (payload.imageFile) {

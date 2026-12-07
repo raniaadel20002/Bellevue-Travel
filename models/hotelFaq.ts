@@ -8,10 +8,9 @@ export interface HotelFaqItem {
 
 export interface HotelFaqLocalizedField {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CreateHotelFaqDto {
@@ -26,5 +25,5 @@ export interface UpdateHotelFaqDto {
 }
 
 export function emptyHotelFaqLocalizedField(): HotelFaqLocalizedField {
-  return { en: "", fr: "", ru: "", ro: "", it: "" };
+  return { en: "", de: "", fr: "", nl: "" };
 }

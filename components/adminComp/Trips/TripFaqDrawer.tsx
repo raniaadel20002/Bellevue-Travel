@@ -15,7 +15,7 @@ import {
 } from "@/features/trips/useTripFaqs";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
-const emptyTranslations = (): TripContentTranslations => ({ en: "", fr: "", ru: "", ro: "", it: "" });
+const emptyTranslations = (): TripContentTranslations => ({ en: "", de: "", fr: "", nl: "" });
 
 export default function TripFaqDrawer({ trip, onClose }: { trip: TripApiItem | null; onClose: () => void }) {
   const tripId = trip?.id || 0;

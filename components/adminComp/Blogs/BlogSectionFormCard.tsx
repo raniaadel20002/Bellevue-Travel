@@ -54,17 +54,15 @@ export default function BlogSectionFormCard({
       ...section,
       title: {
         en: section.title.en,
+        de: section.title.de?.trim() || enTitle,
         fr: section.title.fr?.trim() || enTitle,
-        ru: section.title.ru?.trim() || enTitle,
-        ro: section.title.ro?.trim() || enTitle,
-        it: section.title.it?.trim() || enTitle,
+        nl: section.title.nl?.trim() || enTitle,
       },
       content: {
         en: section.content.en,
+        de: section.content.de?.trim() || enContent,
         fr: section.content.fr?.trim() || enContent,
-        ru: section.content.ru?.trim() || enContent,
-        ro: section.content.ro?.trim() || enContent,
-        it: section.content.it?.trim() || enContent,
+        nl: section.content.nl?.trim() || enContent,
       },
     });
   };

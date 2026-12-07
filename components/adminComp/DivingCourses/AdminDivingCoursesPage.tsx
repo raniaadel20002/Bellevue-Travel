@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiHelpCircle, FiPlus, FiSearch } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiHelpCircle, FiPlus, FiSearch, FiTag } from "react-icons/fi";
 import { toast } from "sonner";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
 import { DivingCourseApiItem } from "@/models/divingCourse";
@@ -15,6 +15,7 @@ import DivingCourseImagesDrawer from "./DivingCourseImagesDrawer";
 import DivingCourseFacilitiesReorderDrawer from "./DivingCourseFacilitiesReorderDrawer";
 import DivingCourseReviewsDrawer from "./DivingCourseReviewsDrawer";
 import DivingCourseFaqDrawer from "./DivingCourseFaqDrawer";
+import DivingCourseTypesDrawer from "./DivingCourseTypesDrawer";
 import DivingCourseDeleteModal from "./DivingCourseDeleteModal";
 
 export default function AdminDivingCoursesPage() {
@@ -33,6 +34,7 @@ export default function AdminDivingCoursesPage() {
     useState<DivingCourseApiItem | null>(null);
   const [selectedCourseForFaqs, setSelectedCourseForFaqs] =
     useState<DivingCourseApiItem | null>(null);
+  const [typesDrawerOpen, setTypesDrawerOpen] = useState(false);
   const [deletingCourse, setDeletingCourse] =
     useState<DivingCourseApiItem | null>(null);
 
@@ -81,6 +83,14 @@ export default function AdminDivingCoursesPage() {
       subtitle="Manage scuba diving certifications, features, gallery photos, and reviews"
       action={
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setTypesDrawerOpen(true)}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#101C49] border border-[#101C49]/15 px-4 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+          >
+            <FiTag className="w-4 h-4 text-[#101C49]" />
+            <span>Diving Types</span>
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -202,6 +212,13 @@ export default function AdminDivingCoursesPage() {
           courses={allCourses}
           onSelectCourse={setSelectedCourseForFaqs}
           onClose={() => setSelectedCourseForFaqs(null)}
+        />
+      )}
+
+      {typesDrawerOpen && (
+        <DivingCourseTypesDrawer
+          isOpen={typesDrawerOpen}
+          onClose={() => setTypesDrawerOpen(false)}
         />
       )}
 

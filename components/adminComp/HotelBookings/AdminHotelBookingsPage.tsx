@@ -18,6 +18,7 @@ import HotelBookingsFiltersBar from "./HotelBookingsFiltersBar";
 import HotelBookingsTable from "./HotelBookingsTable";
 import HotelBookingDetailsDrawer from "./HotelBookingDetailsDrawer";
 import HotelBookingCreateDrawer from "./HotelBookingCreateDrawer";
+import HotelBookingEditDrawer from "./HotelBookingEditDrawer";
 import HotelBookingDeleteModal from "./HotelBookingDeleteModal";
 import HotelBookingsMetricsGrid from "./HotelBookingsMetricsGrid";
 import { parseHotelBookingStatus } from "./hotelBookingHelpers";
@@ -35,6 +36,9 @@ export default function AdminHotelBookingsPage() {
   const [selectedBooking, setSelectedBooking] =
     useState<HotelBookingApiItem | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [editingBooking, setEditingBooking] =
+    useState<HotelBookingApiItem | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [deletingBooking, setDeletingBooking] =
     useState<HotelBookingApiItem | null>(null);
@@ -187,6 +191,10 @@ export default function AdminHotelBookingsPage() {
             setSelectedBooking(item);
             setIsDetailsOpen(true);
           }}
+          onEditClick={(item) => {
+            setEditingBooking(item);
+            setIsEditOpen(true);
+          }}
           onStatusChange={handleStatusChange}
           onDeleteClick={(item) => {
             setDeletingBooking(item);
@@ -235,6 +243,16 @@ export default function AdminHotelBookingsPage() {
       <HotelBookingCreateDrawer
         isOpen={isCreateOpen}
         onClose={() => setIsCreateOpen(false)}
+      />
+
+      {/* Edit Drawer */}
+      <HotelBookingEditDrawer
+        booking={editingBooking}
+        isOpen={isEditOpen}
+        onClose={() => {
+          setIsEditOpen(false);
+          setEditingBooking(null);
+        }}
       />
 
       {/* Delete Modal */}

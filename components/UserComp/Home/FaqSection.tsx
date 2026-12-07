@@ -8,7 +8,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
 
-const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const VALID_API_LANGS = ["en", "de", "fr", "nl"] as const;
 type ApiLang = (typeof VALID_API_LANGS)[number];
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];

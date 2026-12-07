@@ -33,14 +33,14 @@ export default function CheckoutPaymentPage() {
 
   if (!hydrated) {
     return (
-      <div className="w-full bg-[#F7EDE1] min-h-screen py-16 flex items-center justify-center">
+      <div className="w-full bg-[#F7F8FC] min-h-screen py-16 flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-[#101C49] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-sans">
+    <div className="w-full bg-[#F7F8FC] min-h-screen py-10 sm:py-14 lg:py-16 font-sans">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
         <div>
           <nav

@@ -10,14 +10,12 @@ import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import HotelImageViewerModal from "./HotelImageViewerModal";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface HotelDetailHeroCardProps {
   hotel: HotelApiItem;
   backHref: string;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 export default function HotelDetailHeroCard({
   hotel,
@@ -27,20 +25,19 @@ export default function HotelDetailHeroCard({
   const shouldReduce = useReducedMotion();
   const t = dictionary.accommodation.detail;
 
-  const rawImages = (hotel.images || []).map((img) =>
-    resolveApiImageUrl(img.imageUrl)
-  );
-  const images = rawImages.length > 0 ? rawImages : [FALLBACK_IMAGE];
+  const images = (hotel.images || [])
+    .map((img) => resolveApiImageUrl(img.imageUrl))
+    .filter(Boolean);
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState(0);
 
   const starCount = Math.max(1, Math.min(5, hotel.rate || 5));
-  const activeImage = images[heroIndex] || images[0];
+  const activeImage = images[heroIndex] || images[0] || "";
 
-  const secondaryImageTop = images.length > 1 ? images[(heroIndex + 1) % images.length] : activeImage;
-  const secondaryImageBottom = images.length > 2 ? images[(heroIndex + 2) % images.length] : activeImage;
+  const secondaryImageTop = images.length > 1 ? images[(heroIndex + 1) % images.length] : "";
+  const secondaryImageBottom = images.length > 2 ? images[(heroIndex + 2) % images.length] : "";
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -123,28 +120,32 @@ export default function HotelDetailHeroCard({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[340px] sm:h-[440px] lg:h-[480px]">
             {/* Main Featured Photo */}
             <div
-              onClick={() => openViewerAt(heroIndex)}
-              className="lg:col-span-8 relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
+              onClick={() => images.length > 0 && openViewerAt(heroIndex)}
+              className={`lg:col-span-8 relative rounded-2xl overflow-hidden bg-slate-100 group shadow-xs ${images.length > 0 ? "cursor-pointer" : ""}`}
             >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={heroIndex}
-                  initial={shouldReduce ? undefined : { opacity: 0.8 }}
-                  animate={shouldReduce ? undefined : { opacity: 1 }}
-                  exit={shouldReduce ? undefined : { opacity: 0.8 }}
-                  transition={{ duration: 0.25 }}
-                  className="relative w-full h-full"
-                >
-                  <Image
-                    src={activeImage}
-                    alt={`${hotel.name} featured image`}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                  />
-                </motion.div>
-              </AnimatePresence>
+              {activeImage ? (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={heroIndex}
+                    initial={shouldReduce ? undefined : { opacity: 0.8 }}
+                    animate={shouldReduce ? undefined : { opacity: 1 }}
+                    exit={shouldReduce ? undefined : { opacity: 0.8 }}
+                    transition={{ duration: 0.25 }}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={activeImage}
+                      alt={`${hotel.name} featured image`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              ) : (
+                <NoImagesPlaceholder />
+              )}
 
               {/* Prev / Next Arrows */}
               {images.length > 1 && (
@@ -172,7 +173,7 @@ export default function HotelDetailHeroCard({
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-semibold">
                 <FaCamera className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>
-                  {heroIndex + 1}/{images.length}
+                  {images.length > 0 ? `${heroIndex + 1}/${images.length}` : "0/0"}
                 </span>
               </div>
             </div>
@@ -180,28 +181,36 @@ export default function HotelDetailHeroCard({
             {/* Stacked Secondary Photos */}
             <div className="hidden lg:grid lg:col-span-4 grid-rows-2 gap-4">
               <div
-                onClick={() => openViewerAt((heroIndex + 1) % images.length)}
-                className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
+                onClick={() => secondaryImageTop && openViewerAt((heroIndex + 1) % images.length)}
+                className={`relative rounded-2xl overflow-hidden bg-slate-100 group shadow-xs ${secondaryImageTop ? "cursor-pointer" : ""}`}
               >
-                <Image
-                  src={secondaryImageTop}
-                  alt={`${hotel.name} preview top`}
-                  fill
-                  sizes="33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                />
+                {secondaryImageTop ? (
+                  <Image
+                    src={secondaryImageTop}
+                    alt={`${hotel.name} preview top`}
+                    fill
+                    sizes="33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                  />
+                ) : (
+                  <NoImagesPlaceholder />
+                )}
               </div>
               <div
-                onClick={() => openViewerAt((heroIndex + 2) % images.length)}
-                className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
+                onClick={() => secondaryImageBottom && openViewerAt((heroIndex + 2) % images.length)}
+                className={`relative rounded-2xl overflow-hidden bg-slate-100 group shadow-xs ${secondaryImageBottom ? "cursor-pointer" : ""}`}
               >
-                <Image
-                  src={secondaryImageBottom}
-                  alt={`${hotel.name} preview bottom`}
-                  fill
-                  sizes="33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                />
+                {secondaryImageBottom ? (
+                  <Image
+                    src={secondaryImageBottom}
+                    alt={`${hotel.name} preview bottom`}
+                    fill
+                    sizes="33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                  />
+                ) : (
+                  <NoImagesPlaceholder />
+                )}
               </div>
             </div>
           </div>

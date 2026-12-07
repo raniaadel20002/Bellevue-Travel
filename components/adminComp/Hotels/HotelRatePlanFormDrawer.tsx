@@ -65,17 +65,15 @@ export default function HotelRatePlanFormDrawer({
     if (multiLangQuery.data) {
       setName({
         en: multiLangQuery.data.name.en || "",
+        de: multiLangQuery.data.name.de || "",
         fr: multiLangQuery.data.name.fr || "",
-        ru: multiLangQuery.data.name.ru || "",
-        ro: multiLangQuery.data.name.ro || "",
-        it: multiLangQuery.data.name.it || "",
+        nl: multiLangQuery.data.name.nl || "",
       });
       setDescription({
         en: multiLangQuery.data.description.en || "",
+        de: multiLangQuery.data.description.de || "",
         fr: multiLangQuery.data.description.fr || "",
-        ru: multiLangQuery.data.description.ru || "",
-        ro: multiLangQuery.data.description.ro || "",
-        it: multiLangQuery.data.description.it || "",
+        nl: multiLangQuery.data.description.nl || "",
       });
     }
   }, [isOpen, isEdit, multiLangQuery.data]);
@@ -104,18 +102,16 @@ export default function HotelRatePlanFormDrawer({
 
     const payloadName: RatePlanTranslationInput = {
       en: name.en.trim(),
+      de: name.de.trim() || name.en.trim(),
       fr: name.fr.trim() || name.en.trim(),
-      ru: name.ru.trim() || name.en.trim(),
-      ro: name.ro.trim() || name.en.trim(),
-      it: name.it.trim() || name.en.trim(),
+      nl: name.nl.trim() || name.en.trim(),
     };
 
     const payloadDesc: RatePlanTranslationInput = {
       en: description.en.trim(),
+      de: description.de.trim() || description.en.trim(),
       fr: description.fr.trim() || description.en.trim(),
-      ru: description.ru.trim() || description.en.trim(),
-      ro: description.ro.trim() || description.en.trim(),
-      it: description.it.trim() || description.en.trim(),
+      nl: description.nl.trim() || description.en.trim(),
     };
 
     try {

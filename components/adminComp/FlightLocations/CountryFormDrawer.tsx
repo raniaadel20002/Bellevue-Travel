@@ -25,10 +25,9 @@ interface CountryFormDrawerProps {
 
 const emptyNames: LocalizedLocationName = {
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 };
 
 export default function CountryFormDrawer({
@@ -79,10 +78,9 @@ export default function CountryFormDrawer({
     }
     setNames({
       en: enVal,
+      de: names.de.trim() || enVal,
       fr: names.fr.trim() || enVal,
-      ru: names.ru.trim() || enVal,
-      ro: names.ro.trim() || enVal,
-      it: names.it.trim() || enVal,
+      nl: names.nl.trim() || enVal,
     });
     toast.success("Applied English name to untranslated fields.");
   };
@@ -98,10 +96,9 @@ export default function CountryFormDrawer({
 
     const payloadName: LocalizedLocationName = {
       en: enName,
+      de: names.de.trim() || enName,
       fr: names.fr.trim() || enName,
-      ru: names.ru.trim() || enName,
-      ro: names.ro.trim() || enName,
-      it: names.it.trim() || enName,
+      nl: names.nl.trim() || enName,
     };
 
     try {

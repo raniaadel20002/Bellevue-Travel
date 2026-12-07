@@ -1,9 +1,8 @@
 export interface HeroImageLocalizedText {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface HeroImageApiItem {

@@ -6,6 +6,11 @@ import { FiCalendar, FiUsers, FiCheck } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
+import { useRatePlansQuery } from "@/features/hotels/useRatePlans";
+import {
+  useHotelViewsQuery,
+  useRoomPlansQuery,
+} from "@/features/hotels/useRoomPlans";
 import { HotelApiItem } from "@/models/hotel";
 
 interface AccommodationBookingCardProps {
@@ -34,7 +39,19 @@ export default function AccommodationBookingCard({
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
 
+  const ratePlansQuery = useRatePlansQuery(
+    { HotelId: hotel.id, Language: locale },
+    Boolean(hotel.id)
+  );
+  const roomPlansQuery = useRoomPlansQuery(locale);
+  const hotelViewsQuery = useHotelViewsQuery(hotel.id, locale);
   const createBookingMutation = useCreateHotelBookingMutation();
+
+  const resolvedRatePlanId =
+    Number(ratePlansQuery.data?.[0]?.id ?? hotel.ratePlans?.[0]?.id) || 0;
+  const resolvedRoomPlanId = Number(roomPlansQuery.data?.[0]?.id) || 0;
+  const resolvedRoomViewId =
+    Number(hotelViewsQuery.data?.[0]?.id ?? hotel.hotelViews?.[0]?.id) || 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,10 +77,12 @@ export default function AccommodationBookingCard({
           : new Date().toISOString(),
         rooms: [
           {
-            ratePlanId: hotel.ratePlans?.[0]?.id || 0,
-            adults: Math.max(1, adults),
-            children: Math.max(0, children),
-            infants: 0,
+            ratePlanId: resolvedRatePlanId,
+            roomPlanId: resolvedRoomPlanId,
+            roomViewId: resolvedRoomViewId,
+            numberOfAdults: Math.max(1, adults),
+            numberOfChildren: Math.max(0, children),
+            numberOfInfants: 0,
           },
         ],
       });

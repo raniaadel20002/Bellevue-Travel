@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -40,9 +41,9 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
     trip.destinationInfo?.imageUrl ||
-    "/Trips/hero.jpg";
+    "";
 
-  const imageUrl = resolveApiImageUrl(primaryImageRaw);
+  const imageUrl = primaryImageRaw ? resolveApiImageUrl(primaryImageRaw) : "";
 
   const destinationName =
     trip.destination || trip.destinationInfo?.name || "Egypt";
@@ -117,19 +118,17 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
             {categoryBadge}
           </span>
 
-          <Image
-            src={imageUrl || "/Trips/hero.jpg"}
-            alt={trip.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (!target.src.includes("hero")) {
-                target.src = "/Trips/hero.jpg";
-              }
-            }}
-          />
+          {imageUrl ? (
+            <Image
+              src={imageUrl}
+              alt={trip.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          ) : (
+            <NoImagesPlaceholder />
+          )}
         </Link>
 
         {/* Card Body */}
@@ -142,7 +141,7 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
           {/* Trip Title */}
           <Link
             href={detailsPath}
-            className="block mt-1 font-heading font-bold text-base sm:text-lg text-[#20283A] hover:text-[#1A3399] transition-colors line-clamp-1"
+            className="block mt-1 font-heading font-bold text-base sm:text-lg text-[#20283A] hover:text-[#1A3399] transition-colors line-clamp-3"
           >
             {trip.name}
           </Link>

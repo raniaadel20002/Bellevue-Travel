@@ -47,7 +47,14 @@ export function useCourseBookingSubmit() {
       errorMessage,
     } = input;
 
-    if (!fullName.trim() || !email.trim() || !phone.trim()) {
+    if (
+      !date ||
+      !fullName.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      !phone.trim() ||
+      phone.trim().length < 6 ||
+      participants < 1
+    ) {
       toast.error(errorMessage);
       return;
     }

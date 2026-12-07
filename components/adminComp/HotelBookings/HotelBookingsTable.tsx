@@ -1,4 +1,4 @@
-import { FiEye, FiTrash2, FiUser, FiPhone, FiMail, FiMapPin, FiCalendar, FiMoon } from "react-icons/fi";
+import { FiEye, FiEdit2, FiTrash2, FiUser, FiPhone, FiMail, FiMapPin, FiCalendar, FiMoon } from "react-icons/fi";
 import {
   HotelBookingApiItem,
   HotelBookingStatusEnum,
@@ -10,6 +10,7 @@ interface HotelBookingsTableProps {
   bookings: HotelBookingApiItem[];
   isLoading: boolean;
   onViewDetails: (item: HotelBookingApiItem) => void;
+  onEditClick: (item: HotelBookingApiItem) => void;
   onStatusChange: (id: number, newStatus: HotelBookingStatusEnum) => void;
   onDeleteClick: (item: HotelBookingApiItem) => void;
 }
@@ -18,6 +19,7 @@ export default function HotelBookingsTable({
   bookings,
   isLoading,
   onViewDetails,
+  onEditClick,
   onStatusChange,
   onDeleteClick,
 }: HotelBookingsTableProps) {
@@ -131,12 +133,36 @@ export default function HotelBookingsTable({
 
                   {/* Guests */}
                   <td className="py-3.5 px-4 text-xs font-semibold text-[#101C49]">
-                    <div>{booking.adults} Adults</div>
-                    {(booking.children > 0 || booking.infants > 0) && (
-                      <div className="text-[11px] text-gray-500 font-normal">
-                        {booking.children} Child, {booking.infants} Inf
-                      </div>
-                    )}
+                    {(() => {
+                      const adults =
+                        booking.adults ??
+                        (booking.rooms || []).reduce(
+                          (s, r) => s + (r.numberOfAdults ?? r.adults ?? 0),
+                          0
+                        );
+                      const children =
+                        booking.children ??
+                        (booking.rooms || []).reduce(
+                          (s, r) => s + (r.numberOfChildren ?? r.children ?? 0),
+                          0
+                        );
+                      const infants =
+                        booking.infants ??
+                        (booking.rooms || []).reduce(
+                          (s, r) => s + (r.numberOfInfants ?? r.infants ?? 0),
+                          0
+                        );
+                      return (
+                        <>
+                          <div>{adults} Adults</div>
+                          {(children > 0 || infants > 0) && (
+                            <div className="text-[11px] text-gray-500 font-normal">
+                              {children} Child, {infants} Inf
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </td>
 
                   {/* Status */}
@@ -154,6 +180,15 @@ export default function HotelBookingsTable({
                         className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onEditClick(booking)}
+                        title="Edit Booking"
+                        className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <FiEdit2 className="w-4 h-4" />
                       </button>
 
                       {/* Quick Status Selector */}

@@ -33,10 +33,12 @@ export default function TripSidebarSelectedServices({
           >
             <span className="truncate pr-2">{srv.name}</span>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="font-extrabold text-[#101C49]">
-                {currencySymbol}
-                {srv.adultPrice}
-              </span>
+              {Number(srv.adultPrice) > 0 && (
+                <span className="font-extrabold text-[#101C49]">
+                  {currencySymbol}
+                  {srv.adultPrice}
+                </span>
+              )}
               <button
                 type="button"
                 onClick={() => onRemoveService(srv.id)}

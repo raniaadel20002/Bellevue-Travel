@@ -164,7 +164,7 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
                     </div>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-[#5B6580] leading-relaxed line-clamp-4">
+                <p className="text-xs sm:text-sm text-[#5B6580] leading-relaxed break-words [overflow-wrap:anywhere]">
                   {rev.comment}
                 </p>
               </div>

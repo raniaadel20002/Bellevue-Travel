@@ -28,7 +28,7 @@ export default function NotFoundPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7EDE1] flex flex-col justify-between text-[#101C49] font-sans">
+    <div className="min-h-screen bg-[#F7F8FC] flex flex-col justify-between text-[#101C49] font-sans">
       {/* Brand Header */}
       <header className="w-full bg-white border-b border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.05)]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
@@ -106,7 +106,7 @@ export default function NotFoundPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-4 py-1.5 rounded-full bg-[#F7EDE1]/80 hover:bg-[#F7EDE1] text-[#101C49] text-xs font-semibold transition-colors border border-[#888888]/15"
+                  className="px-4 py-1.5 rounded-full bg-[#F7F8FC]/80 hover:bg-[#F7F8FC] text-[#101C49] text-xs font-semibold transition-colors border border-[#888888]/15"
                 >
                   {item.label}
                 </Link>

@@ -8,14 +8,12 @@ export function localeToBackendLanguage(
   const normalized = locale.toLowerCase().trim();
 
   switch (normalized) {
+    case "de":
+      return "DE";
     case "fr":
       return "FR";
-    case "ru":
-      return "RU";
-    case "ro":
-      return "RO";
-    case "it":
-      return "IT";
+    case "nl":
+      return "NL";
     case "en":
     default:
       return "EN";

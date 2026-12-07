@@ -60,7 +60,7 @@ export default function ReviewCard({ review, index = 0 }: ReviewCardProps) {
         </div>
 
         {/* Comment Text */}
-        <p className="font-sans text-sm text-[#101C49] leading-relaxed line-clamp-4">
+        <p className="font-sans text-sm text-[#101C49] leading-relaxed break-words [overflow-wrap:anywhere]">
           {review.comment}
         </p>
       </div>

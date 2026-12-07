@@ -9,13 +9,12 @@ import { DivingCourseApiItem } from "@/models/divingCourse";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildDivingCourseDetailsPath } from "@/shared/utils/slugify";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface CourseCardProps {
   course: DivingCourseApiItem;
   index?: number;
 }
-
-const FALLBACK_IMAGE = "/DivingCourses/hero.jpg";
 
 function formatCurrencyPrice(price: number, currency: string) {
   const code = (currency || "EUR").toUpperCase();
@@ -39,7 +38,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
   const bookingPath = `/${locale}/bookings?courseId=${course.id}`;
 
   const firstImage = course.images?.[0]?.imageUrl || course.images?.[0]?.url;
-  const imageSrc = firstImage ? resolveApiImageUrl(firstImage) : FALLBACK_IMAGE;
+  const imageSrc = firstImage ? resolveApiImageUrl(firstImage) : "";
 
   const ratingValue =
     typeof course.averageRating === "number" && course.averageRating > 0
@@ -75,13 +74,17 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
     >
       {/* Course Image & Rating Badge */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-        <Image
-          src={imageSrc}
-          alt={course.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={course.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <NoImagesPlaceholder />
+        )}
       </div>
 
       {/* Card Body */}
@@ -93,7 +96,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
           </h3>
 
           {/* Description */}
-          <p className="font-sans text-xs sm:text-sm text-[#101C49] leading-relaxed line-clamp-2">
+          <p className="font-sans text-xs sm:text-sm text-[#101C49] leading-relaxed line-clamp-3">
             {course.description}
           </p>
         </div>

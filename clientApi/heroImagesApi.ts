@@ -10,7 +10,7 @@ import {
 } from "@/models/heroImage";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 
-const SUPPORTED_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
+const SUPPORTED_LANGS = ["en", "de", "fr", "nl"] as const;
 
 export async function getHeroImages(
   params?: HeroImagesQueryParams
@@ -65,7 +65,7 @@ export async function getHeroImageAllLanguages(
     langMap[lang] = res.status === "fulfilled" ? res.value : null;
   });
 
-  const base = langMap.en || langMap.fr || langMap.ru || langMap.ro || langMap.it;
+  const base = langMap.en || langMap.de || langMap.fr || langMap.nl;
   if (!base) {
     throw new Error("Failed to load hero image details");
   }
@@ -77,17 +77,15 @@ export async function getHeroImageAllLanguages(
     createdAt: base.createdAt,
     title: {
       en: langMap.en?.title || "",
+      de: langMap.de?.title || "",
       fr: langMap.fr?.title || "",
-      ru: langMap.ru?.title || "",
-      ro: langMap.ro?.title || "",
-      it: langMap.it?.title || "",
+      nl: langMap.nl?.title || "",
     },
     description: {
       en: langMap.en?.description || "",
+      de: langMap.de?.description || "",
       fr: langMap.fr?.description || "",
-      ru: langMap.ru?.description || "",
-      ro: langMap.ro?.description || "",
-      it: langMap.it?.description || "",
+      nl: langMap.nl?.description || "",
     },
   };
 }
@@ -97,27 +95,22 @@ function appendLocalizedFields(
   payload: Pick<CreateHeroImagePayload, "title" | "description" | "displayOrder">
 ) {
   formData.append("Title.En", payload.title.en.trim());
+  formData.append("Title.De", (payload.title.de || payload.title.en).trim());
   formData.append("Title.Fr", (payload.title.fr || payload.title.en).trim());
-  formData.append("Title.Ru", (payload.title.ru || payload.title.en).trim());
-  formData.append("Title.Ro", (payload.title.ro || payload.title.en).trim());
-  formData.append("Title.It", (payload.title.it || payload.title.en).trim());
+  formData.append("Title.Nl", (payload.title.nl || payload.title.en).trim());
 
   formData.append("Description.En", payload.description.en.trim());
+  formData.append(
+    "Description.De",
+    (payload.description.de || payload.description.en).trim()
+  );
   formData.append(
     "Description.Fr",
     (payload.description.fr || payload.description.en).trim()
   );
   formData.append(
-    "Description.Ru",
-    (payload.description.ru || payload.description.en).trim()
-  );
-  formData.append(
-    "Description.Ro",
-    (payload.description.ro || payload.description.en).trim()
-  );
-  formData.append(
-    "Description.It",
-    (payload.description.it || payload.description.en).trim()
+    "Description.Nl",
+    (payload.description.nl || payload.description.en).trim()
   );
 
   formData.append("DisplayOrder", String(payload.displayOrder));

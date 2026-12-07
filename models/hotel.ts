@@ -3,19 +3,17 @@ import { APP_ICON_CATALOG } from "@/shared/utils/iconRegistry";
 
 export interface HotelTranslationInput {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export function createEmptyHotelTranslation(): HotelTranslationInput {
   return {
     en: "",
+    de: "",
     fr: "",
-    ru: "",
-    ro: "",
-    it: "",
+    nl: "",
   };
 }
 
@@ -64,19 +62,17 @@ export interface HotelImageApiItem {
 
 export interface RatePlanTranslationInput {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export function createEmptyRatePlanTranslation(): RatePlanTranslationInput {
   return {
     en: "",
+    de: "",
     fr: "",
-    ru: "",
-    ro: "",
-    it: "",
+    nl: "",
   };
 }
 

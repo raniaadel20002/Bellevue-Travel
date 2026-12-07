@@ -24,6 +24,7 @@ import TripOnContactNotice from "./TripOnContactNotice";
 import TripPriceBreakdownRows from "./TripPriceBreakdownRows";
 import TripSidebarSelectedServices from "./TripSidebarSelectedServices";
 import { toast } from "sonner";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface TripBookingSidebarProps {
   trip: TripApiItem;
@@ -98,8 +99,8 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   const primaryImage =
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
-    "/Trips/hero.jpg";
-  const imageSrc = resolveApiImageUrl(primaryImage) || "/Trips/hero.jpg";
+    "";
+  const imageSrc = primaryImage ? resolveApiImageUrl(primaryImage) : "";
 
   const whatsappUrl = useMemo(() => {
     const lines = [
@@ -173,8 +174,12 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
 
       {/* Trip Thumbnail & Name */}
       <div className="flex items-center justify-between gap-3 p-2 bg-[#F7F8FC] w-full min-h-20 rounded-[16px]">
-        <div className="relative w-12 h-12  shrink-0">
-          <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover rounded-[8px]" />
+        <div className="relative w-12 h-12 shrink-0 rounded-[8px] overflow-hidden bg-slate-100">
+          {imageSrc ? (
+            <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover rounded-[8px]" />
+          ) : (
+            <NoImagesPlaceholder compact />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-sans text-[12px]  font-extrabold text-[#101C49] line-clamp-3">
@@ -204,7 +209,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
           <span>{d.freeCancellationShort || "Free cancellation available"}</span>
         </div>
         {!isDateValid && (
-          <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 line-clamp-3">
+          <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900">
             <FiAlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
             <span>
               {td.notOperatingOn} {selectedDayName}. {td.operatingDaysLabel}{" "}
@@ -262,15 +267,17 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
           />
 
           {/* Total Price Box */}
-          <div className="rounded-2xl bg-[#F7F8FC] px-4 py-3.5  flex items-center justify-between border border-[#E3E8F5]">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#101C49]">
-              {dict.totalPrice}
-            </span>
-            <span className="text-2xl sm:text-3xl font-extrabold text-[#101C49]">
-              {currencySymbol}
-              {grandTotal.toFixed(0)}
-            </span>
-          </div>
+          {grandTotal > 0 && (
+            <div className="rounded-2xl bg-[#F7F8FC] px-4 py-3.5  flex items-center justify-between border border-[#E3E8F5]">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#101C49]">
+                {dict.totalPrice}
+              </span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#101C49]">
+                {currencySymbol}
+                {grandTotal.toFixed(0)}
+              </span>
+            </div>
+          )}
 
           {/* Proceed to Book CTA */}
           <motion.button

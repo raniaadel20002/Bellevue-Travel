@@ -33,7 +33,7 @@ export default function TransferCard({
     >
       <div>
         {/* Vehicle Icon / Illustration Container */}
-        <div className="relative w-full h-48 sm:h-52 rounded-[22px] sm:rounded-[26px] overflow-hidden mb-5 bg-[#F7EDE1]/40 border border-[#888888]/15 flex items-center justify-center p-6 group-hover:bg-[#F7EDE1]/70 transition-colors duration-300">
+        <div className="relative w-full h-48 sm:h-52 rounded-[22px] sm:rounded-[26px] overflow-hidden mb-5 bg-[#F7F8FC]/40 border border-[#888888]/15 flex items-center justify-center p-6 group-hover:bg-[#F7F8FC]/70 transition-colors duration-300">
           <Image
             src={vehicle.icon || "/Transfers/car.svg"}
             alt={vehicle.name}
@@ -77,7 +77,7 @@ export default function TransferCard({
           e.stopPropagation();
           handleClick();
         }}
-        className="w-full bg-[#F7EDE1] hover:bg-[#ebd9c7] text-[#101C49] font-sans font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 sm:py-4 rounded-2xl transition-colors text-center cursor-pointer shadow-xs"
+        className="w-full bg-[#F7F8FC] hover:bg-[#ebd9c7] text-[#101C49] font-sans font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 sm:py-4 rounded-2xl transition-colors text-center cursor-pointer shadow-xs"
       >
         {dictionary.transfers.card.inquireNow}
       </button>

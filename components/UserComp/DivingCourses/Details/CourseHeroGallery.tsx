@@ -19,6 +19,7 @@ import {
 } from "@/models/divingCourse";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import CourseImageViewerModal from "./CourseImageViewerModal";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface CourseHeroGalleryProps {
   name: string;
@@ -33,9 +34,6 @@ interface CourseHeroGalleryProps {
   facilities?: DivingCourseFacilityApiItem[];
   onEnrollClick?: () => void;
 }
-
-const FALLBACK_MAIN_IMAGE =
-  "/home/DivingCourses/Gemini_Generated_Image_fdmthjfdmthjfdmt 1.png";
 
 const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
   const norm = (icon || "").toLowerCase();
@@ -76,18 +74,19 @@ export default function CourseHeroGallery({
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
 
-  const imageList = images && images.length > 0 ? images : [];
-  const totalImages = imageList.length > 0 ? imageList.length : 1;
+  const imageList = (images || []).filter((img) =>
+    Boolean(img.imageUrl || img.url)
+  );
+  const totalImages = imageList.length;
   const activeImageRaw =
     imageList[selectedIdx]?.imageUrl || imageList[selectedIdx]?.url;
   const activeImageSrc = activeImageRaw
     ? resolveApiImageUrl(activeImageRaw)
-    : FALLBACK_MAIN_IMAGE;
+    : "";
 
-  const allImageUrls =
-    imageList.length > 0
-      ? imageList.map((img) => resolveApiImageUrl(img.imageUrl || img.url))
-      : [FALLBACK_MAIN_IMAGE];
+  const allImageUrls = imageList
+    .map((img) => resolveApiImageUrl(img.imageUrl || img.url))
+    .filter(Boolean);
 
   const code = (currency || "EUR").toUpperCase();
   const symbol =
@@ -179,22 +178,21 @@ export default function CourseHeroGallery({
           <div className="lg:col-span-6 flex flex-col">
             {/* Main Photo Card (Click to open fullscreen modal) */}
             <div
-              onClick={() => setIsViewerOpen(true)}
-              className="group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[11.88px] overflow-hidden bg-[#012533] cursor-pointer"
+              onClick={() => totalImages > 0 && setIsViewerOpen(true)}
+              className={`group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[11.88px] overflow-hidden bg-slate-100 ${totalImages > 0 ? "cursor-pointer" : ""}`}
             >
-              <Image
-                src={activeImageSrc}
-                alt={name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-
-              {/* Top Right Fullscreen Icon Pill */}
-              {/* <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                <FiMaximize2 className="w-4 h-4 text-[#FDE61A]" />
-              </div> */}
+              {activeImageSrc ? (
+                <Image
+                  src={activeImageSrc}
+                  alt={name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-103"
+                />
+              ) : (
+                <NoImagesPlaceholder />
+              )}
 
               {/* Bottom Controls Overlay */}
               <div className="absolute inset-x-0 bottom-3 px-4 flex items-center justify-between pointer-events-none z-10 ">
@@ -214,7 +212,7 @@ export default function CourseHeroGallery({
                 <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101C49CC] text-white text-xs font-medium backdrop-blur-xs shadow-[0px_1.58px_7.92px_2.38px_#FFFFFF40]">
                   <FiCamera className="w-3.5 h-3.5 text-[#FDE61A]" />
                   <span>
-                    {selectedIdx + 1} / {totalImages}
+                    {totalImages > 0 ? `${selectedIdx + 1} / ${totalImages}` : "0 / 0"}
                   </span>
                 </div>
 
@@ -237,9 +235,8 @@ export default function CourseHeroGallery({
               <div className="flex items-center gap-2.5 mt-3.5 overflow-x-auto pb-1 scrollbar-none">
                 {imageList.map((img, idx) => {
                   const rawUrl = img.imageUrl || img.url;
-                  const src = rawUrl
-                    ? resolveApiImageUrl(rawUrl)
-                    : FALLBACK_MAIN_IMAGE;
+                  const src = rawUrl ? resolveApiImageUrl(rawUrl) : "";
+                  if (!src) return null;
                   const isSelected = idx === selectedIdx;
 
                   return (

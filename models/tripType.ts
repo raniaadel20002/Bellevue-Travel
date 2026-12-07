@@ -1,8 +1,8 @@
-export type BackendLanguageCode = "EN" | "FR" | "RU" | "RO" | "IT";
+export type BackendLanguageCode = "EN" | "DE" | "FR" | "NL";
 
 export interface LanguageOption {
   code: BackendLanguageCode;
-  formKey: "En" | "Fr" | "Ru" | "Ro" | "It";
+  formKey: "En" | "De" | "Fr" | "Nl";
   label: string;
   flagCode: string;
   flagPath: string;
@@ -19,6 +19,14 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
     countryName: "United Kingdom",
   },
   {
+    code: "DE",
+    formKey: "De",
+    label: "German (DE)",
+    flagCode: "de",
+    flagPath: "/flags/de.svg",
+    countryName: "Germany",
+  },
+  {
     code: "FR",
     formKey: "Fr",
     label: "French (FR)",
@@ -27,28 +35,12 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
     countryName: "France",
   },
   {
-    code: "RU",
-    formKey: "Ru",
-    label: "Russian (RU)",
-    flagCode: "ru",
-    flagPath: "/flags/ru.svg",
-    countryName: "Russia",
-  },
-  {
-    code: "RO",
-    formKey: "Ro",
-    label: "Romanian (RO)",
-    flagCode: "ro",
-    flagPath: "/flags/ro.svg",
-    countryName: "Romania",
-  },
-  {
-    code: "IT",
-    formKey: "It",
-    label: "Italian (IT)",
-    flagCode: "it",
-    flagPath: "/flags/it.svg",
-    countryName: "Italy",
+    code: "NL",
+    formKey: "Nl",
+    label: "Dutch (NL)",
+    flagCode: "nl",
+    flagPath: "/flags/nl.svg",
+    countryName: "Netherlands",
   },
 ];
 
@@ -60,10 +52,9 @@ export interface TripTypeItem {
 
 export interface TripTypeLocalizedNames {
   En: string;
+  De: string;
   Fr: string;
-  Ru: string;
-  Ro: string;
-  It: string;
+  Nl: string;
 }
 
 export interface TripTypeMultiLangDetails {

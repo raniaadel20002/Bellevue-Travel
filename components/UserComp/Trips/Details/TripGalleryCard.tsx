@@ -7,14 +7,13 @@ import { TripImageApiItem } from "@/models/trip";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { TripApiItem } from "@/models/trip";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface TripGalleryCardProps {
   images: TripImageApiItem[];
   tripName: string;
   trip: TripApiItem;
 }
-
-const FALLBACK_IMAGE = "/Trips/hero.jpg";
 
 export default function TripGalleryCard({
   images = [],
@@ -24,12 +23,12 @@ export default function TripGalleryCard({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const hasImages = images.length > 0;
-  const validImages = hasImages
-    ? images
-    : [{ id: 0, imageUrl: FALLBACK_IMAGE, isPrimary: true }];
+  const validImages = (images || []).filter((img) => Boolean(img.imageUrl));
+  const hasImages = validImages.length > 0;
   const activeImage = validImages[selectedIndex] || validImages[0];
-  const activeSrc = resolveApiImageUrl(activeImage?.imageUrl) || FALLBACK_IMAGE;
+  const activeSrc = activeImage?.imageUrl
+    ? resolveApiImageUrl(activeImage.imageUrl)
+    : "";
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -54,23 +53,21 @@ export default function TripGalleryCard({
     <div className="bg-white rounded-[20px] p-3 sm:p-4 border border-[#FDE61A8C]  space-y-3 font-sans">
       {/* Featured Main Image */}
       <div
-        onClick={() => setIsLightboxOpen(true)}
-        className="group relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-[15px] overflow-hidden bg-slate-900 cursor-pointer select-none"
+        onClick={() => hasImages && setIsLightboxOpen(true)}
+        className={`group relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-[15px] overflow-hidden bg-slate-100 select-none ${hasImages ? "cursor-pointer" : ""}`}
       >
-        <Image
-          src={activeSrc}
-          alt={tripName}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 65vw"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-          onError={(e) => {
-            const target = e.currentTarget;
-            if (!target.src.includes("/Trips/hero.jpg")) {
-              target.src = FALLBACK_IMAGE;
-            }
-          }}
-        />
+        {activeSrc ? (
+          <Image
+            src={activeSrc}
+            alt={tripName}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 65vw"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+          />
+        ) : (
+          <NoImagesPlaceholder />
+        )}
 
         {/* Featured Ribbon */}
         <div className="absolute top-4 left-4 z-10">
@@ -85,7 +82,7 @@ export default function TripGalleryCard({
           <span>
             {hasImages
               ? `${selectedIndex + 1}/${validImages.length}`
-              : "1/1"}
+              : "0/0"}
           </span>
         </div>
 
@@ -116,7 +113,8 @@ export default function TripGalleryCard({
       {validImages.length > 1 && (
         <div className="grid grid-cols-6 gap-2 sm:gap-2.5 overflow-x-auto pb-0.5">
           {validImages.map((img, idx) => {
-            const thumbUrl = resolveApiImageUrl(img.imageUrl) || FALLBACK_IMAGE;
+            const thumbUrl = resolveApiImageUrl(img.imageUrl);
+            if (!thumbUrl) return null;
             const isSelected = idx === selectedIndex;
             return (
               <button

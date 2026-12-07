@@ -7,13 +7,12 @@ import { BlogApiItem, BlogSectionApiItem } from "@/models/blog";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildBlogDetailsPath } from "@/shared/utils/slugify";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface BlogDetailSidebarProps {
   sections: BlogSectionApiItem[];
   relatedBlogs: BlogApiItem[];
 }
-
-const FALLBACK_IMAGE = "/Blog/hero.png";
 
 export default function BlogDetailSidebar({
   sections,
@@ -73,7 +72,7 @@ export default function BlogDetailSidebar({
                   >
                     {item.number}
                   </span>
-                  <span className="line-clamp-1">{item.title}</span>
+                  <span className="line-clamp-3">{item.title}</span>
                 </button>
               </li>
             );
@@ -92,7 +91,7 @@ export default function BlogDetailSidebar({
             {relatedBlogs.map((post) => {
               const thumb = post.imageUrl
                 ? resolveApiImageUrl(post.imageUrl)
-                : FALLBACK_IMAGE;
+                : "";
               const href = buildBlogDetailsPath(locale, post.id, post.title);
 
 
@@ -103,16 +102,20 @@ export default function BlogDetailSidebar({
                   className="flex items-center gap-3.5 group"
                 >
                   <div className="relative w-16 h-16 rounded-[12px] overflow-hidden shrink-0 bg-slate-100">
-                    <Image
-                      src={thumb}
-                      alt={post.title}
-                      fill
-                      sizes="64px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                    />
+                    {thumb ? (
+                      <Image
+                        src={thumb}
+                        alt={post.title}
+                        fill
+                        sizes="64px"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <NoImagesPlaceholder compact />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-heading text-sm font-bold text-[#101C49] group-hover:text-[#1A3399] transition-colors line-clamp-2 leading-snug">
+                    <h3 className="font-heading text-sm font-bold text-[#101C49] group-hover:text-[#1A3399] transition-colors line-clamp-3 leading-snug">
                       {post.title}
                     </h3>
                   </div>

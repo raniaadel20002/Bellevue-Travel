@@ -10,15 +10,13 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { SelectedRoomItem } from "./HotelRoomSelectionStep";
 import { GuestDetailsState } from "./HotelGuestDetailsStep";
 import { LuKey } from "react-icons/lu";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 
 interface HotelReservationSummarySidebarProps {
   hotel: HotelApiItem;
   selectedRooms: SelectedRoomItem[];
   guestDetails: GuestDetailsState;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 function formatDisplayDate(dateStr: string, locale: string, fallbackText: string): string {
   if (!dateStr) return fallbackText;
@@ -47,7 +45,7 @@ export default function HotelReservationSummarySidebar({
   const primaryImg =
     hotel.images && hotel.images.length > 0
       ? resolveApiImageUrl(hotel.images[0].imageUrl)
-      : FALLBACK_IMAGE;
+      : "";
 
   const totalAdults = selectedRooms.reduce((acc, r) => acc + r.adults, 0);
   const totalChildren = selectedRooms.reduce((acc, r) => acc + r.children, 0);
@@ -84,13 +82,17 @@ export default function HotelReservationSummarySidebar({
               className="flex items-center gap-3 p-3 rounded-2xl bg-[#F7F8FC] border border-[#DCE5F9]"
             >
               <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-slate-200">
-                <Image
-                  src={primaryImg}
-                  alt={room.roomPlanName || hotel.name}
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
+                {primaryImg ? (
+                  <Image
+                    src={primaryImg}
+                    alt={room.roomPlanName || hotel.name}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <NoImagesPlaceholder compact />
+                )}
               </div>
               <div className="min-w-0">
                 <h4 className="font-heading text-sm font-bold text-[#101C49] truncate">

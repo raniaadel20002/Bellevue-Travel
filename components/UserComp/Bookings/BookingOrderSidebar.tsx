@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import NoImagesPlaceholder from "@/components/UserComp/Common/NoImagesPlaceholder";
 import {
   FiArrowLeft,
   FiCalendar,
@@ -48,12 +49,16 @@ export default function BookingOrderSidebar({
             className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200/70"
           >
             <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-100">
-              <Image
-                src={it.imageUrl || "/Trips/hero.jpg"}
-                alt={it.name}
-                fill
-                className="object-cover"
-              />
+              {it.imageUrl ? (
+                <Image
+                  src={it.imageUrl}
+                  alt={it.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <NoImagesPlaceholder compact />
+              )}
             </div>
             <div className="min-w-0 flex-1 text-xs">
               <h4 className="font-heading font-bold text-[#101C49] truncate">

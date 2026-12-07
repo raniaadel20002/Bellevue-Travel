@@ -17,6 +17,7 @@ import {
   useDivingCourseMultiLangQuery,
   useUpdateDivingCourseMutation,
 } from "@/features/divingCourses/useDivingCourses";
+import { useDivingCourseTypesQuery } from "@/features/divingCourses/useDivingCourseTypes";
 import DivingCourseFacilitiesEditor from "./DivingCourseFacilitiesEditor";
 import DivingCoursePricesEditor from "./DivingCoursePricesEditor";
 import DivingCourseTranslationsSection from "./DivingCourseTranslationsSection";
@@ -29,10 +30,9 @@ interface DivingCourseFormDrawerProps {
 
 const emptyLocalized = (): DivingCourseLocalizedText => ({
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 });
 
 export default function DivingCourseFormDrawer({
@@ -42,6 +42,7 @@ export default function DivingCourseFormDrawer({
 }: DivingCourseFormDrawerProps) {
   const isEdit = Boolean(courseId);
   const [price, setPrice] = useState<number>(0);
+  const [divingCourseTypeId, setDivingCourseTypeId] = useState<string>("");
   const [prices, setPrices] = useState<DivingCoursePriceItem[]>([]);
   const [name, setName] = useState<DivingCourseLocalizedText>(emptyLocalized());
   const [description, setDescription] = useState<DivingCourseLocalizedText>(emptyLocalized());
@@ -49,6 +50,12 @@ export default function DivingCourseFormDrawer({
 
   const { data: multiLangData, isLoading: isLoadingMultiLang } =
     useDivingCourseMultiLangQuery(courseId || undefined, isOpen && isEdit);
+  const { data: typesData } = useDivingCourseTypesQuery({
+    pageNumber: 1,
+    pageSize: 100,
+    language: "en",
+  });
+  const divingTypes = typesData?.data || [];
 
   const createMutation = useCreateDivingCourseMutation();
   const updateMutation = useUpdateDivingCourseMutation();
@@ -59,6 +66,7 @@ export default function DivingCourseFormDrawer({
   useEffect(() => {
     if (isEdit && multiLangData) {
       setPrice(multiLangData.price || 0);
+      setDivingCourseTypeId(multiLangData.divingCourseTypeId || "");
       setPrices(
         (multiLangData.prices || []).map((item) => ({
           key: item.key || "",
@@ -70,6 +78,7 @@ export default function DivingCourseFormDrawer({
       setFacilities(multiLangData.facilities || []);
     } else if (!isEdit && isOpen) {
       setPrice(0);
+      setDivingCourseTypeId("");
       setPrices([]);
       setName(emptyLocalized());
       setDescription(emptyLocalized());
@@ -125,6 +134,7 @@ export default function DivingCourseFormDrawer({
       const payload: UpdateDivingCoursePayload = {
         id: courseId,
         price,
+        divingCourseTypeId: divingCourseTypeId || null,
         prices: pricesPayload,
         name,
         description,
@@ -134,6 +144,7 @@ export default function DivingCourseFormDrawer({
     } else {
       const payload: CreateDivingCoursePayload = {
         price,
+        divingCourseTypeId: divingCourseTypeId || null,
         prices: pricesPayload,
         name,
         description,
@@ -186,20 +197,40 @@ export default function DivingCourseFormDrawer({
         ) : (
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto p-5 space-y-5">
-              <div>
-                <label className="text-xs font-bold text-[#101C49] block mb-1.5">
-                  Course Price (USD) <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  required
-                  value={price || ""}
-                  onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
-                  placeholder="e.g. 290"
-                  className="w-full sm:w-48 px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#101C49] font-semibold"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-bold text-[#101C49] block mb-1.5">
+                    Course Price (USD) <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                    value={price || ""}
+                    onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
+                    placeholder="e.g. 290"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#101C49] font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-[#101C49] block mb-1.5">
+                    Diving Type
+                  </label>
+                  <select
+                    value={divingCourseTypeId}
+                    onChange={(e) => setDivingCourseTypeId(e.target.value)}
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#101C49] font-semibold"
+                  >
+                    <option value="">No Diving Type</option>
+                    {divingTypes.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <DivingCoursePricesEditor prices={prices} onChange={setPrices} />

@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiAlertCircle, FiRefreshCw } from "react-icons/fi";
-import { DivingCourseApiItem, DivingCourseCategory } from "@/models/divingCourse";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { useDivingCoursesQuery } from "@/features/divingCourses/useDivingCourses";
+import { useDivingCourseTypesQuery } from "@/features/divingCourses/useDivingCourseTypes";
 import DivingHeroBanner from "./DivingHeroBanner";
 import CourseFilterBar from "./CourseFilterBar";
 import CourseCard from "./CourseCard";
@@ -15,63 +15,30 @@ import DivingBottomBanner from "./DivingBottomBanner";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function matchCourseCategory(
-  course: DivingCourseApiItem,
-  category: DivingCourseCategory
-): boolean {
-  if (category === "all") return true;
-  const name = (course.name || "").toLowerCase();
-  const desc = (course.description || "").toLowerCase();
-
-  if (category === "first-time") {
-    return (
-      name.includes("discover") ||
-      name.includes("beginner") ||
-      name.includes("try") ||
-      desc.includes("first-time") ||
-      desc.includes("beginner")
-    );
-  }
-  if (category === "core") {
-    return (
-      (name.includes("open water") && !name.includes("advanced")) ||
-      name.includes("scuba diver") ||
-      desc.includes("lifetime")
-    );
-  }
-  if (category === "advanced") {
-    return name.includes("advanced") || name.includes("rescue");
-  }
-  if (category === "specialty") {
-    return (
-      name.includes("specialty") ||
-      name.includes("master") ||
-      name.includes("nitrox") ||
-      name.includes("pro")
-    );
-  }
-  return true;
-}
-
 export default function DivingCoursesPage() {
   const { locale, dictionary } = useLocale();
   const shouldReduce = useReducedMotion();
-  const [activeCategory, setActiveCategory] = useState<DivingCourseCategory>("all");
+  const [activeTypeId, setActiveTypeId] = useState<string | null>(null);
   const g = dictionary.divingCourses.grid;
 
   const backendLanguage = localeToBackendLanguage(locale);
+
+  const { data: typesData, isLoading: isTypesLoading } =
+    useDivingCourseTypesQuery({
+      pageNumber: 1,
+      pageSize: 100,
+      language: backendLanguage,
+    });
 
   const { data, isLoading, isError, refetch, isFetching } =
     useDivingCoursesQuery({
       pageNumber: 1,
       pageSize: 50,
+      divingCourseTypeId: activeTypeId || undefined,
       language: backendLanguage,
     });
 
-  const filteredCourses = useMemo(() => {
-    const list = data?.data || [];
-    return list.filter((course) => matchCourseCategory(course, activeCategory));
-  }, [data, activeCategory]);
+  const courses = data?.data || [];
 
   return (
     <div className="w-full min-h-screen bg-white text-[#101C49] font-sans">
@@ -85,8 +52,10 @@ export default function DivingCoursesPage() {
       <section className="w-full pt-4 pb-16 sm:pb-20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
           <CourseFilterBar
-            activeCategory={activeCategory}
-            onSelectCategory={setActiveCategory}
+            types={typesData?.data || []}
+            activeTypeId={activeTypeId}
+            onSelectType={setActiveTypeId}
+            isLoading={isTypesLoading}
           />
           {/* Loading Skeleton State */}
           {isLoading ? (
@@ -124,10 +93,10 @@ export default function DivingCoursesPage() {
                 <span>{isFetching ? g.retrying : g.retry}</span>
               </button>
             </motion.div>
-          ) : filteredCourses.length > 0 ? (
+          ) : courses.length > 0 ? (
             /* Success Grid */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {filteredCourses.map((course, idx) => (
+              {courses.map((course, idx) => (
                 <CourseCard key={course.id} course={course} index={idx} />
               ))}
             </div>

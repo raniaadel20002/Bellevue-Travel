@@ -2,10 +2,9 @@ import { BackendLanguageCode } from "@/models/tripType";
 
 export interface CountryTransferLocalizedName {
   en: string;
+  de: string;
   fr: string;
-  ru: string;
-  ro: string;
-  it: string;
+  nl: string;
 }
 
 export interface CountryTransferItem {
@@ -26,7 +25,7 @@ export interface CountryTransfersQueryParams {
   PageNumber?: number;
   PageSize?: number;
   searchTerm?: string;
-  language?: BackendLanguageCode | "en" | "fr" | "ru" | "ro" | "it";
+  language?: BackendLanguageCode | "en" | "de" | "fr" | "nl";
 }
 
 export interface CreateCountryTransferPayload {

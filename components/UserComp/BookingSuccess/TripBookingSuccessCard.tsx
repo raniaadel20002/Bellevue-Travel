@@ -162,7 +162,7 @@ export default function TripBookingSuccessCard({
       )}
 
       {/* Day of Trip Instructions */}
-      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#FDE61A]/30 space-y-2">
+      <div className="p-4 rounded-2xl bg-[#F7F8FC]/40 border border-[#FDE61A]/30 space-y-2">
         <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101C49]">
           <FaShieldAlt className="w-3.5 h-3.5 text-[#FDE61A]" />
           <span>{t.hotelPickup}</span>

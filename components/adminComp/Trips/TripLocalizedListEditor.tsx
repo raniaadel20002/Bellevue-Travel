@@ -21,10 +21,9 @@ export default function TripLocalizedListEditor({
   const handleAddItem = () => {
     const newItem: TripTranslationInput = {
       en: "",
+      de: "",
       fr: "",
-      ru: "",
-      ro: "",
-      it: "",
+      nl: "",
     };
     onChange([...items, newItem]);
   };

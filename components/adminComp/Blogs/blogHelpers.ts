@@ -13,14 +13,13 @@ export const BLOG_LANGUAGES: Array<{
   label: string;
 }> = [
   { key: "en", code: "EN", label: "English" },
+  { key: "de", code: "DE", label: "German" },
   { key: "fr", code: "FR", label: "French" },
-  { key: "ru", code: "RU", label: "Russian" },
-  { key: "ro", code: "RO", label: "Romanian" },
-  { key: "it", code: "IT", label: "Italian" },
+  { key: "nl", code: "NL", label: "Dutch" },
 ];
 
 export function emptyBlogLocalizedText(initialEn = ""): BlogLocalizedText {
-  return { en: initialEn, fr: "", ru: "", ro: "", it: "" };
+  return { en: initialEn, de: "", fr: "", nl: "" };
 }
 
 export function buildBlogDraftState(

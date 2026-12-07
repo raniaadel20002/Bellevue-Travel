@@ -189,7 +189,7 @@ export default function CourseReviewsSection({
                             )}
                           </div>
                         </div>
-                        <p className="font-sans text-xs text-[#5B6580] leading-relaxed line-clamp-4">
+                        <p className="font-sans text-xs text-[#5B6580] leading-relaxed break-words [overflow-wrap:anywhere]">
                           {rev!.comment}
                         </p>
                       </div>

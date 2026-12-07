@@ -29,10 +29,9 @@ interface PrivateVehicleFormDrawerProps {
 
 const emptyNames = (): PrivateVehicleLocalizedName => ({
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 });
 
 export default function PrivateVehicleFormDrawer({
@@ -72,10 +71,9 @@ export default function PrivateVehicleFormDrawer({
     }
     setNames((prev) => ({
       en: enVal,
+      de: prev.de?.trim() || enVal,
       fr: prev.fr?.trim() || enVal,
-      ru: prev.ru?.trim() || enVal,
-      ro: prev.ro?.trim() || enVal,
-      it: prev.it?.trim() || enVal,
+      nl: prev.nl?.trim() || enVal,
     }));
     toast.success("Filled empty languages from English.");
   };
@@ -90,10 +88,9 @@ export default function PrivateVehicleFormDrawer({
 
     const cleanedNames: PrivateVehicleLocalizedName = {
       en: enVal,
+      de: names.de?.trim() || enVal,
       fr: names.fr?.trim() || enVal,
-      ru: names.ru?.trim() || enVal,
-      ro: names.ro?.trim() || enVal,
-      it: names.it?.trim() || enVal,
+      nl: names.nl?.trim() || enVal,
     };
 
     if (isEdit && item) {

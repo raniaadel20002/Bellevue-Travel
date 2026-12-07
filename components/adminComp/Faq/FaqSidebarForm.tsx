@@ -23,10 +23,9 @@ export const FAQ_LANG_CONFIG: {
   isRequired?: boolean;
 }[] = [
     { key: "en", label: "English", nativeLabel: "English", isRequired: true },
+    { key: "de", label: "German", nativeLabel: "Deutsch" },
     { key: "fr", label: "French", nativeLabel: "Français" },
-    { key: "ru", label: "Russian", nativeLabel: "Русский" },
-    { key: "ro", label: "Romanian", nativeLabel: "Română" },
-    { key: "it", label: "Italian", nativeLabel: "Italiano" },
+    { key: "nl", label: "Dutch", nativeLabel: "Nederlands" },
   ];
 
 interface FaqSidebarFormProps {
@@ -57,8 +56,8 @@ export default function FaqSidebarForm({
   // Initialize form when editTarget changes
   useEffect(() => {
     if (editTarget) {
-      setText({ en: editTarget.text || "", fr: "", ru: "", ro: "", it: "" });
-      setAnswer({ en: editTarget.answer || "", fr: "", ru: "", ro: "", it: "" });
+      setText({ en: editTarget.text || "", de: "", fr: "", nl: "" });
+      setAnswer({ en: editTarget.answer || "", de: "", fr: "", nl: "" });
     } else {
       setText(emptyLocalizedField());
       setAnswer(emptyLocalizedField());
@@ -99,8 +98,8 @@ export default function FaqSidebarForm({
       setText(translationsQuery.data.text);
       setAnswer(translationsQuery.data.answer);
     } else if (editTarget) {
-      setText({ en: editTarget.text || "", fr: "", ru: "", ro: "", it: "" });
-      setAnswer({ en: editTarget.answer || "", fr: "", ru: "", ro: "", it: "" });
+      setText({ en: editTarget.text || "", de: "", fr: "", nl: "" });
+      setAnswer({ en: editTarget.answer || "", de: "", fr: "", nl: "" });
     } else {
       setText(emptyLocalizedField());
       setAnswer(emptyLocalizedField());
@@ -121,17 +120,15 @@ export default function FaqSidebarForm({
     const payload = {
       text: {
         en: enText,
+        de: text.de.trim(),
         fr: text.fr.trim(),
-        ru: text.ru.trim(),
-        ro: text.ro.trim(),
-        it: text.it.trim(),
+        nl: text.nl.trim(),
       },
       answer: {
         en: enAnswer,
+        de: answer.de.trim(),
         fr: answer.fr.trim(),
-        ru: answer.ru.trim(),
-        ro: answer.ro.trim(),
-        it: answer.it.trim(),
+        nl: answer.nl.trim(),
       },
     };
 

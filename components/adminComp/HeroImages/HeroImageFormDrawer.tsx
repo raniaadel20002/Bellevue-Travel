@@ -28,10 +28,9 @@ interface HeroImageFormDrawerProps {
 
 const emptyText = (): HeroImageLocalizedText => ({
   en: "",
+  de: "",
   fr: "",
-  ru: "",
-  ro: "",
-  it: "",
+  nl: "",
 });
 
 export default function HeroImageFormDrawer({
@@ -73,8 +72,8 @@ export default function HeroImageFormDrawer({
       setFile(null);
       setPreviewUrl(resolveApiImageUrl(multiLangQuery.data.imageUrl) || "");
     } else if (isEdit && item) {
-      setTitle({ en: item.title || "", fr: "", ru: "", ro: "", it: "" });
-      setDescription({ en: item.description || "", fr: "", ru: "", ro: "", it: "" });
+      setTitle({ en: item.title || "", de: "", fr: "", nl: "" });
+      setDescription({ en: item.description || "", de: "", fr: "", nl: "" });
       setDisplayOrder(item.displayOrder ?? 1);
       setFile(null);
       setPreviewUrl(resolveApiImageUrl(item.imageUrl) || "");
