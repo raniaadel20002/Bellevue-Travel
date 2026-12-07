@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 import {
   isDateAvailableForTrip,
   getAvailableDaysText,
@@ -19,23 +20,6 @@ interface TripDatePickerProps {
   placeholder?: string;
 }
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-const WEEKDAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
 function formatIso(year: number, monthIndex: number, day: number): string {
   const m = String(monthIndex + 1).padStart(2, "0");
   const d = String(day).padStart(2, "0");
@@ -48,8 +32,13 @@ export default function TripDatePicker({
   availableDays,
   minDate,
   className = "",
-  placeholder = "Select operating date",
+  placeholder,
 }: TripDatePickerProps) {
+  const { dictionary } = useLocale();
+  const dp = dictionary.common.datePicker;
+  const monthNames = dictionary.common.months;
+  const weekdayNames = dictionary.common.weekdaysShort;
+  const resolvedPlaceholder = placeholder || dp.selectOperatingDate;
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -167,20 +156,20 @@ export default function TripDatePicker({
               type="button"
               disabled={isPrevMonthDisabled}
               onClick={handlePrevMonth}
-              aria-label="Previous month"
+              aria-label={dp.previousMonth}
               className="p-1.5 rounded-lg text-[#101C49] hover:bg-slate-100 disabled:opacity-20 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <FiChevronLeft className="w-4 h-4" />
             </button>
 
             <span className="font-bold text-sm text-[#101C49]">
-              {MONTH_NAMES[viewMonth]} {viewYear}
+              {monthNames[viewMonth]} {viewYear}
             </span>
 
             <button
               type="button"
               onClick={handleNextMonth}
-              aria-label="Next month"
+              aria-label={dp.nextMonth}
               className="p-1.5 rounded-lg text-[#101C49] hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <FiChevronRight className="w-4 h-4" />
@@ -189,7 +178,7 @@ export default function TripDatePicker({
 
           {/* Weekday Labels */}
           <div className="grid grid-cols-7 gap-1 text-center">
-            {WEEKDAY_NAMES.map((wd) => (
+            {weekdayNames.map((wd) => (
               <span
                 key={wd}
                 className="text-[11px] font-bold text-slate-400 uppercase py-0.5"
@@ -223,10 +212,10 @@ export default function TripDatePicker({
                   onClick={() => handleSelectDay(day)}
                   title={
                     !isOperating
-                      ? `Not operating on ${getDayNameForDate(iso)}`
+                      ? `${dp.notOperatingOn} ${getDayNameForDate(iso)}`
                       : isPast
-                        ? "Past date"
-                        : `Select ${iso}`
+                        ? dp.pastDate
+                        : `${dp.selectDate} ${iso}`
                   }
                   className={`h-8 w-8 mx-auto text-xs font-semibold rounded-xl flex items-center justify-center transition-all ${isSelected
                     ? "bg-[#101C49] text-[#FDE61A] font-bold shadow-xs scale-105"
@@ -243,7 +232,7 @@ export default function TripDatePicker({
 
           {/* Footer Schedule Note */}
           <div className="pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Operating schedule:</span>
+            <span>{dp.operatingSchedule}</span>
             <span className="font-bold text-[#101C49]">
               {availableDaysText}
             </span>

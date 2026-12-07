@@ -56,7 +56,7 @@ export default function AccommodationGridSection() {
         {/* Active Filter Pill Badge */}
         {hasActiveFilters && (
           <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200/80 shadow-xs text-xs font-semibold text-[#101C49] mb-8 w-fit">
-            <span>Filter:</span>
+            <span>{dictionary.accommodation.filterBar.filterLabel}</span>
             {qParam && (
               <span className="bg-slate-100 px-2 py-0.5 rounded-md">
                 &quot;{qParam}&quot;
@@ -64,7 +64,7 @@ export default function AccommodationGridSection() {
             )}
             {rateParam !== undefined && (
               <span className="bg-slate-100 px-2 py-0.5 rounded-md">
-                {rateParam} Stars
+                {rateParam} {dictionary.accommodation.filterBar.starsSuffix}
               </span>
             )}
             <button
@@ -73,7 +73,7 @@ export default function AccommodationGridSection() {
               className="text-[#101C49]/60 hover:text-[#101C49] ml-1 cursor-pointer flex items-center gap-1"
             >
               <FiX className="w-3.5 h-3.5" />
-              <span>Clear</span>
+              <span>{dictionary.accommodation.filterBar.clear}</span>
             </button>
           </div>
         )}

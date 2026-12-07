@@ -2,8 +2,11 @@
 
 import { TRANSFER_VEHICLES } from "./transfersData";
 import TransferCard from "./TransferCard";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 export default function TransferGridSection() {
+  const { dictionary } = useLocale();
+  const tg = dictionary.transfers.grid;
   const handleInquiryService = () => {
     const el = document.getElementById("inquiry");
     if (el) {
@@ -18,14 +21,13 @@ export default function TransferGridSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
             <span className="block font-sans text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#FDE61A] mb-2 sm:mb-3">
-              Transfers
+              {tg.eyebrow}
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#101C49] tracking-wide leading-tight mb-2 sm:mb-3">
-              Comfortable Airport &amp; Private Transfers
+              {tg.heading}
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#101C49] font-normal max-w-xl">
-              Arrive relaxed. Licensed drivers, modern air-conditioned vehicles
-              and fixed prices from airport pickups to inter-city rides.
+              {tg.description}
             </p>
           </div>
 
@@ -34,7 +36,7 @@ export default function TransferGridSection() {
             onClick={handleInquiryService}
             className="self-start sm:self-auto border border-[#101C49] text-[#101C49] hover:bg-[#101C49] hover:text-[#F7EDE1] rounded-full px-7 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer group"
           >
-            Inquiry Service
+            {tg.inquiryButton}
           </button>
         </div>
 

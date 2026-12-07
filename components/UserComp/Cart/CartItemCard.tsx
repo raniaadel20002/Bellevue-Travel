@@ -155,7 +155,7 @@ export default function CartItemCard({
             <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
               <FiAlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
               <span>
-                Not operating on {selectedDayName}. Operating days:{" "}
+                {t.notOperatingOnItem.replace("{day}", selectedDayName)}{" "}
                 <strong>{availableDaysLabel}</strong>
               </span>
             </div>

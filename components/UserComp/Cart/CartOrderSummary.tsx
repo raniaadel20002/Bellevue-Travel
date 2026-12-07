@@ -27,15 +27,15 @@ export default function CartOrderSummary({
 
   const whatsappInquiryUrl = useMemo(() => {
     const lines = [
-      "Hello Bellevue Travel! I have excursions in my booking cart with 'Price on contact':",
+      t.whatsappHeader,
       ...items.map(
         (it) =>
-          `- ${it.name} (${it.categoryLabel}) for ${it.noAdult} Adults, ${it.noChild} Children on ${it.leaveDate}`
+          `- ${it.name} (${it.categoryLabel}) - ${it.noAdult} ${t.adults}, ${it.noChild} ${t.children} (${it.leaveDate})`
       ),
-      "Please let me know the full confirmed price for my booking.",
+      t.whatsappFooter,
     ];
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [items, whatsappNumber]);
+  }, [items, whatsappNumber, t]);
 
   return (
     <div className="bg-white rounded-[24px] p-6 shadow-[0px_4px_24px_rgba(16,28,73,0.06)] border border-slate-100 space-y-5 font-sans sticky top-28">
@@ -83,7 +83,7 @@ export default function CartOrderSummary({
           <div>
             <span className="font-bold text-sm text-[#101C49] block">
               {summary.hasOnContactTrip
-                ? "Partial Estimated Total"
+                ? t.partialEstimatedTotal
                 : t?.estimatedTotal || "Estimated total"}
             </span>
             {summary.hasOnContactTrip && (
@@ -99,7 +99,7 @@ export default function CartOrderSummary({
                 <>
                   &euro;{summary.finalTotal.toFixed(0)}{" "}
                   <span className="text-xs font-semibold text-amber-700">
-                    + Contact
+                    {t.plusContact}
                   </span>
                 </>
               ) : (

@@ -38,7 +38,9 @@ export default function HotelBookingEngine({
   leftTopContent,
 }: HotelBookingEngineProps) {
   const router = useRouter();
-  const { locale } = useLocale();
+  const { locale, dictionary } = useLocale();
+  const te = dictionary.accommodation.detail.errors;
+  const intlFallback = dictionary.accommodation.bookingCard.internationalFallback;
 
   const ratePlansQuery = useRatePlansQuery({ HotelId: hotel.id });
   const roomPlansQuery = useRoomPlansQuery(locale);
@@ -100,31 +102,34 @@ export default function HotelBookingEngine({
     e.preventDefault();
 
     if (selectedRooms.length === 0) {
-      toast.error("Please add at least one room before confirming your stay.");
+      toast.error(te.addOneRoom);
       return;
     }
 
     for (let i = 0; i < selectedRooms.length; i++) {
       const r = selectedRooms[i];
       if (!r.roomPlanId) {
-        toast.error(`Please select a room type for Room #${i + 1}.`);
+        toast.error(te.selectRoomType.replace("{num}", String(i + 1)));
         return;
       }
       if (r.adults < 1 || r.adults > Math.max(1, r.maxAdultPerson || 1)) {
         toast.error(
-          `Room #${i + 1} (${r.roomPlanName}) allows 1 to ${r.maxAdultPerson} adults.`
+          te.adultCapacity
+            .replace("{num}", String(i + 1))
+            .replace("{name}", r.roomPlanName || "")
+            .replace("{max}", String(r.maxAdultPerson || 1))
         );
         return;
       }
       if (r.children < 0 || r.infants < 0) {
-        toast.error(`Guest counts for Room #${i + 1} cannot be negative.`);
+        toast.error(te.negativeGuests.replace("{num}", String(i + 1)));
         return;
       }
     }
 
     const tomorrowStr = getTomorrowDateString();
     if (!guestDetails.checkInDate || guestDetails.checkInDate < tomorrowStr) {
-      toast.error("Check-in date must be from tomorrow onwards.");
+      toast.error(te.checkInTomorrow);
       return;
     }
 
@@ -134,7 +139,7 @@ export default function HotelBookingEngine({
       !guestDetails.whatsApp.trim() ||
       !guestDetails.nationality.trim()
     ) {
-      toast.error("Please fill in your name, email, WhatsApp, and nationality.");
+      toast.error(te.fillGuestDetails);
       return;
     }
 
@@ -148,7 +153,7 @@ export default function HotelBookingEngine({
         name: guestDetails.fullName.trim(),
         email: guestDetails.email.trim(),
         whatsApp: guestDetails.whatsApp.trim(),
-        nationality: guestDetails.nationality.trim() || "International",
+        nationality: guestDetails.nationality.trim() || intlFallback,
         adults: Math.max(1, totalAdults),
         children: Math.max(0, totalChildren),
         infants: Math.max(0, totalInfants),
@@ -166,9 +171,7 @@ export default function HotelBookingEngine({
         })),
       });
 
-      toast.success(
-        "Reservation confirmed! Redirecting to confirmation voucher..."
-      );
+      toast.success(te.confirmSuccess);
 
       const params = new URLSearchParams({
         type: "hotel",
@@ -187,12 +190,7 @@ export default function HotelBookingEngine({
 
       router.push(`/${locale}/booking-success?${params.toString()}`);
     } catch (err) {
-      toast.error(
-        extractErrorMessage(
-          err,
-          "Failed to submit reservation. Please verify your details or contact us."
-        )
-      );
+      toast.error(extractErrorMessage(err, te.confirmFallback));
     }
   };
 

@@ -10,7 +10,88 @@
     "search": "Поиск",
     "bookNow": "Забронировать",
     "learnMore": "Узнать больше",
-    "viewAll": "Смотреть все"
+    "viewAll": "Смотреть все",
+    "closeDialog": "Закрыть окно",
+    "previousPage": "Предыдущая страница",
+    "nextPage": "Следующая страница",
+    "goToPage": "Перейти на страницу",
+    "previousImage": "Предыдущее фото",
+    "nextImage": "Следующее фото",
+    "closeViewer": "Закрыть просмотр",
+    "imageGalleryViewer": "Галерея изображений",
+    "photo": "Фото",
+    "thumbnail": "Миниатюра",
+    "jumpToPhoto": "Перейти к фото",
+    "viewPhoto": "Смотреть фото",
+    "breadcrumb": "Навигация",
+    "tryAgain": "Повторить",
+    "chatOnWhatsApp": "Написать в WhatsApp",
+    "selectLanguage": "Выбрать язык",
+    "availableLanguages": "Доступные языки",
+    "currentLanguage": "Текущий язык",
+    "months": [
+      "Январь",
+      "Февраль",
+      "Март",
+      "Апрель",
+      "Май",
+      "Июнь",
+      "Июль",
+      "Август",
+      "Сентябрь",
+      "Октябрь",
+      "Ноябрь",
+      "Декабрь"
+    ],
+    "weekdaysShort": [
+      "Вс",
+      "Пн",
+      "Вт",
+      "Ср",
+      "Чт",
+      "Пт",
+      "Сб"
+    ],
+    "datePicker": {
+      "selectOperatingDate": "Выберите доступную дату",
+      "previousMonth": "Предыдущий месяц",
+      "nextMonth": "Следующий месяц",
+      "notOperatingOn": "Не проводится в",
+      "pastDate": "Прошедшая дата",
+      "selectDate": "Выбрать",
+      "operatingSchedule": "Дни проведения:"
+    },
+    "notFound": {
+      "backToHome": "На главную",
+      "badge": "404 - Страница не найдена",
+      "title": "Запрашиваемая страница не найдена",
+      "description": "Возможно, ссылка устарела или страница была удалена. Выберите популярный раздел ниже или вернитесь на главную страницу.",
+      "returnHome": "На главную",
+      "exploreTrips": "Смотреть экскурсии",
+      "popularTitle": "Популярные направления и услуги",
+      "copyright": "© 2026 Bellevue Travel. Все права защищены."
+    },
+    "reviewModal": {
+      "title": "Оставить отзыв",
+      "subtitle": "Поделитесь впечатлениями с другими путешественниками",
+      "fullNameLabel": "Ваше имя и фамилия *",
+      "fullNamePlaceholder": "например, Иван Петров",
+      "emailLabel": "Ваш E-mail *",
+      "emailPlaceholder": "info@example.com",
+      "ratingLabel": "Оценка",
+      "rateStar": "Оценить на {count}",
+      "detailsLabel": "Текст отзыва",
+      "detailsPlaceholder": "Напишите ваш отзыв...",
+      "cancel": "Отмена",
+      "submit": "Отправить отзыв",
+      "fillRequired": "Пожалуйста, заполните все обязательные поля.",
+      "submitSuccess": "Спасибо! Ваш отзыв успешно отправлен.",
+      "submitError": "Не удалось отправить отзыв. Попробуйте снова.",
+      "basedOnReviews": "На основе {count} проверенных отзывов",
+      "basedOnOneReview": "На основе 1 проверенного отзыва",
+      "basedOnDefault": "На основе проверенных отзывов",
+      "basedOnZero": "Пока нет отзывов"
+    }
   },
   "about": {
     "hero": {
@@ -166,7 +247,8 @@
     "states": {
       "loading": "Загрузка направлений...",
       "empty": "На данный момент направления недоступны."
-    }
+    },
+    "errorTitle": "Не удалось загрузить направления."
   },
   "accommodation": {
     "hero": {
@@ -252,7 +334,72 @@
         "noRoomsSelected": "Номера еще не выбраны. Нажмите «Добавить номер» на Шаге 1.",
         "freeCancellation": "Бесплатная отмена за 48 часов до заезда",
         "instantConfirmation": "Мгновенное подтверждение от отеля"
+      },
+      "backToAll": "Ко всем отелям",
+      "starLuxuryStay": "Отель {count} звезд",
+      "viewAllPhotos": "Все фото ({count})",
+      "starsLabel": "{count} звезд",
+      "decreaseNights": "Уменьшить количество ночей",
+      "increaseNights": "Увеличить количество ночей",
+      "specialRequestsLabel": "Особые пожелания (необязательно)",
+      "specialRequestsPlaceholder": "Поздний заезд, оформление для молодоженов, питание...",
+      "roomType": "Тип номера",
+      "mealPlan": "Питание",
+      "roomView": "Вид из номера",
+      "maxLabel": "Макс.",
+      "selectRoomType": "Выберите тип номера",
+      "selectMealPlan": "Выберите тип питания",
+      "selectRoomView": "Выберите вид из номера",
+      "removeRoom": "Удалить",
+      "errors": {
+        "addOneRoom": "Добавьте хотя бы один номер перед подтверждением.",
+        "selectRoomType": "Выберите тип номера для номера #{num}.",
+        "adultCapacity": "Номер #{num} ({name}) вмещает от 1 до {max} взрослых.",
+        "negativeGuests": "Количество гостей в номере #{num} не может быть отрицательным.",
+        "checkInTomorrow": "Дата заезда должна быть не ранее завтрашнего дня.",
+        "fillGuestDetails": "Заполните имя, e-mail, WhatsApp и гражданство.",
+        "confirmSuccess": "Бронирование подтверждено! Переход к ваучеру...",
+        "confirmFallback": "Не удалось оформить бронь. Проверьте данные или свяжитесь с нами."
       }
+    },
+    "filterBar": {
+      "filterLabel": "Фильтр:",
+      "starsSuffix": "звезд",
+      "clear": "Сбросить"
+    },
+    "bookingCard": {
+      "badge": "Бронирование",
+      "title": "Запрос и бронь",
+      "subtitle": "Лучшие тарифы напрямую от консьержа Bellevue Travel.",
+      "fullNameLabel": "Полное имя *",
+      "fullNamePlaceholder": "Анна Иванова",
+      "emailLabel": "Электронная почта *",
+      "emailPlaceholder": "anna@example.com",
+      "whatsappLabel": "WhatsApp *",
+      "whatsappPlaceholder": "+41 79 123",
+      "nationalityLabel": "Гражданство",
+      "nationalityPlaceholder": "Страна",
+      "checkInLabel": "Заезд",
+      "nightsLabel": "Ночи",
+      "adultsLabel": "Взрослые",
+      "childrenLabel": "Дети",
+      "sending": "Отправка...",
+      "submit": "Отправить запрос",
+      "fillRequiredError": "Пожалуйста, укажите имя, e-mail и номер WhatsApp.",
+      "internationalFallback": "Международный",
+      "successToast": "Запрос отправлен! Переход к ваучеру подтверждения...",
+      "errorToast": "Ошибка отправки. Попробуйте еще раз или напишите в WhatsApp."
+    },
+    "inquiryModal": {
+      "closeModal": "Закрыть окно",
+      "whatsappLabel": "WhatsApp / Телефон *",
+      "whatsappPlaceholder": "+41 79 123 4567",
+      "nationalityPlaceholder": "Швейцария / Германия и т.д.",
+      "checkInLabel": "Дата заезда",
+      "submitting": "Отправка...",
+      "submit": "Отправить запрос на бронь",
+      "successToast": "Запрос успешно отправлен! Переход к подтверждению...",
+      "errorToast": "Не удалось отправить запрос. Попробуйте снова или свяжитесь с нами."
     }
   },
   "blog": {
@@ -323,7 +470,8 @@
       "subheading": "Ваше путешествие за гранью обычного",
       "description": "От вечных чудес древних цивилизаций до захватывающего великолепия Красного моря откройте Египет в незабываемых путешествиях, созданных для вашей мечты.",
       "exploreTrips": "Все туры",
-      "exploreDestinations": "Все направления"
+      "exploreDestinations": "Все направления",
+      "tagline": "Дни у рифов, ночи в пустыне"
     },
     "heroSearch": {
       "tabs": {
@@ -388,7 +536,8 @@
         "passengerSingular": "Пассажир",
         "passengersPlural": "Пассажиров",
         "submit": "Найти трансфер"
-      }
+      },
+      "searchButton": "Поиск"
     },
     "topDestinations": {
       "heading": "Популярные Направления",
@@ -461,7 +610,10 @@
       "eyebrow": "FAQ",
       "heading": "Часто Задаваемые Вопросы",
       "subtitle": "Не нашли то, что нужно? Наша команда отвечает в течение нескольких часов.",
-      "contactUs": "Связаться с Нами"
+      "contactUs": "Связаться с Нами",
+      "errorTitle": "Не удалось загрузить вопросы.",
+      "emptyTitle": "Вопросы пока не добавлены.",
+      "emptySubtitle": "Загляните позже или свяжитесь с нами напрямую."
     },
     "reviews": {
       "eyebrow": "ИСТОРИИ ПУТЕШЕСТВЕННИКОВ",
@@ -477,7 +629,12 @@
       "previousReviews": "Предыдущие отзывы",
       "nextReviews": "Следующие отзывы",
       "goToSlide": "Перейти к слайду {{number}}",
-      "basedOnDefault": "На основе 2300+ отзывов"
+      "basedOnDefault": "На основе 2300+ отзывов",
+      "errorTitle": "Не удалось загрузить отзывы",
+      "emptyTitle": "Пока нет отзывов",
+      "errorSubtitle": "Пожалуйста, попробуйте чуть позже.",
+      "emptySubtitle": "Станьте первым путешественником, оставившим отзыв о Bellevue Travel.",
+      "retry": "Повторить"
     },
     "categories": {
       "heading": "Категории",
@@ -547,7 +704,10 @@
     "bookNow": "Забронировать",
     "cartAriaLabel": "Посмотреть корзину",
     "menuOpenAriaLabel": "Открыть меню навигации",
-    "menuCloseAriaLabel": "Закрыть меню навигации"
+    "menuCloseAriaLabel": "Закрыть меню навигации",
+    "mobileMenuAria": "Мобильное меню навигации",
+    "menuLabel": "Меню",
+    "whatsappConcierge": "Консьерж в WhatsApp"
   },
   "footer": {
     "tagline": "Исключительные путешествия, созданные вокруг ваших мечт, от Красного моря до Нила.",
@@ -690,7 +850,8 @@
       "dollarGoesTotalLabel": "Общая стоимость курса за дайвера",
       "dollarGoesTotalDesc": "Включает все перечисленные компоненты и детализацию стоимости курса",
       "dollarGoesAllIn": "ЗА ДАЙВЕРА • ВСЕ ВКЛЮЧЕНО",
-      "reviewsSubtitle": "Проверенные отзывы путешественников, присоединившихся к нашим турам и курсам."
+      "reviewsSubtitle": "Проверенные отзывы путешественников, присоединившихся к нашим турам и курсам.",
+      "leadDiverInfo": "Данные основного дайвера"
     },
     "tabs": {
       "all": "Все Курсы",
@@ -698,6 +859,13 @@
       "core": "Базовые Сертификаты",
       "advanced": "Продвинутый и Спасение",
       "specialty": "Специализации и Про"
+    },
+    "filterLabels": {
+      "all": "Все курсы",
+      "beginner": "Для новичков",
+      "core": "Базовые сертификаты",
+      "advanced": "Продвинутый и Rescue",
+      "pro": "Специализации и Про"
     }
   },
   "bookingSuccess": {
@@ -786,6 +954,28 @@
     "actions": {
       "chatWhatsApp": "Написать Консьержу в WhatsApp",
       "defaultInquiry": "Здравствуйте, Bellevue Travel! Я только что оформил бронирование \"{title}\". Подтвердите, пожалуйста, детали прибытия."
+    },
+    "extra": {
+      "transactionId": "ID транзакции",
+      "refPrefix": "№ ",
+      "roundTrip": "Туда и обратно",
+      "oneWay": "В одну сторону",
+      "atTime": "в",
+      "returnLabel": "Обратно:",
+      "confirmedStatus": "Подтверждено",
+      "guests": "Гости",
+      "adults": "Взрослые",
+      "children": "Дети",
+      "primaryContact": "Основной контакт",
+      "vipChauffeur": "VIP-водитель включен",
+      "moreExcursion": "еще экскурсия",
+      "moreExcursions": "еще экскурсии",
+      "excursionsBooked": "Забронировано экскурсий",
+      "bookingTotal": "Итого по брони",
+      "onContact": "По запросу",
+      "registered": "Оформлено",
+      "transactionLabel": "Транзакция:",
+      "pending": "В обработке"
     }
   },
   "transfers": {
@@ -856,7 +1046,8 @@
         "whatsapp": "WhatsApp",
         "viber": "Viber",
         "phone": "Телефонный Звонок"
-      }
+      },
+      "countryCodeTitle": "Код страны"
     },
     "notes": {
       "heading": "Примечания и особые пожелания",
@@ -899,7 +1090,11 @@
     "helpContact": {
       "title": "Нужна Индивидуальная Организация или Групповая Логистика?",
       "description": "Наша служба в Хургаде организует VIP-кортежи, поездки в другие города (Каир, Луксор) и срочные выезды в аэропорт.",
-      "button": "Написать Консьержу в WhatsApp"
+      "button": "Написать Консьержу в WhatsApp",
+      "whatsappMessage": "Здравствуйте, Bellevue Travel! У меня вопрос по поводу трансфера из аэропорта.",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber",
+      "telegram": "Telegram"
     },
     "breadcrumbServices": "Услуги",
     "breadcrumbTransfers": "Трансферы",
@@ -915,7 +1110,20 @@
     "trust2Title": "Лицензия и страховка",
     "trust2Desc": "Профессиональные проверенные водители.",
     "trust3Title": "Встреча с табличкой",
-    "trust3Desc": "Встреча в зоне прилета и помощь с багажом."
+    "trust3Desc": "Встреча в зоне прилета и помощь с багажом.",
+    "grid": {
+      "eyebrow": "Трансферы",
+      "heading": "Комфортные аэропортовые и частные трансферы",
+      "description": "Путешествуйте с комфортом. Лицензированные водители, современные авто с кондиционером и фиксированные цены.",
+      "inquiryButton": "Заказать трансфер"
+    },
+    "card": {
+      "inquireNow": "Уточнить"
+    },
+    "vehicle": {
+      "passengersRange": "{from} - {to} пассажиров",
+      "upToPassengers": "До {to} пассажиров"
+    }
   },
   "categoriesPage": {
     "title": "Исследуйте Египет по Категориям",
@@ -974,7 +1182,10 @@
       "tripTypes": "Типы туров",
       "allTrips": "Все туры",
       "to": "До",
-      "search": "Поиск"
+      "search": "Поиск",
+      "minPlaceholder": "Мин",
+      "maxPlaceholder": "Макс",
+      "clearSearch": "Очистить поиск"
     },
     "card": {
       "perPerson": "EUR / человек",
@@ -987,7 +1198,8 @@
       "priceOnContact": "Цена по запросу",
       "noReviewsYet": "Пока нет отзывов",
       "reviewsSingular": "Отзыв",
-      "reviewsPlural": "Отзывов"
+      "reviewsPlural": "Отзывов",
+      "tripSuffix": "Тур"
     },
     "grid": {
       "noTrips": "Туры не найдены",
@@ -1098,7 +1310,30 @@
     "faqHeading": "Часто Задаваемые Вопросы",
     "faqSubtitle": "Не нашли нужный ответ? Наша команда ответит в течение нескольких часов.",
     "noTripFaqs": "Для этой поездки пока нет часто задаваемых вопросов.",
-    "reviewsSubtitle": "Проверенные отзывы путешественников, посетивших наши туры и курсы."
+    "reviewsSubtitle": "Проверенные отзывы путешественников, посетивших наши туры и курсы.",
+    "notOperatingOn": "Не проводится в",
+    "operatingDaysLabel": "Дни проведения:",
+    "notOperatingToast": "\"{name}\" не проводится в {day}. Доступные дни: {days}",
+    "codeLabel": "Код:",
+    "sunSatSuffix": "(Вс - Сб)",
+    "whatsapp": {
+      "greeting": "Здравствуйте, Bellevue Travel! Хочу уточнить по экскурсии:",
+      "tripLabel": "Экскурсия:",
+      "typeLabel": "Тип:",
+      "dateLabel": "Дата:",
+      "notChosenYet": "Пока не выбрана",
+      "guestsLabel": "Гости:",
+      "adults": "Взрослые",
+      "children": "Дети",
+      "infants": "Младенцы",
+      "privateTransferLabel": "Индивидуальный трансфер:",
+      "extraServicesLabel": "Дополнительные услуги:",
+      "closing": "Пожалуйста, сообщите точную стоимость и наличие мест.",
+      "priceInquiry": "Здравствуйте! Хочу узнать точную стоимость для \"{name}\" ({type}). Подскажите, пожалуйста."
+    },
+    "reviewsSection": {
+      "pageAria": "Страница отзывов"
+    }
   },
   "whyChooseUs": {
     "eyebrow": "НАШЕ ОБЕЩАНИЕ",
@@ -1240,7 +1475,14 @@
     "statusStep3Title": "Подтверждение",
     "statusStep3Sub": "Согласуйте маршрут",
     "statusStep4Title": "Билет выпущен",
-    "statusStep4Sub": "В течение 24 ч"
+    "statusStep4Sub": "В течение 24 ч",
+    "domesticEgypt": "Внутренний / Египет",
+    "removePassenger": "Удалить пассажира",
+    "removeBaggage": "Удалить багаж",
+    "autoLabel": "Авто",
+    "origCode": "ОТПР",
+    "destCode": "ПРИБ",
+    "kgUnit": "кг"
   },
   "cartPage": {
     "breadcrumbHome": "Главная",
@@ -1295,7 +1537,35 @@
     "bookingFormPageDesc": "Введите данные основного гостя и информацию об отеле для подтверждения бронирования.",
     "backToCart": "Назад в корзину",
     "continueToPayment": "Перейти к оплате картой",
-    "secureCardCheckout": "Безопасная оплата картой на нашем сайте через PayPal."
+    "secureCardCheckout": "Безопасная оплата картой на нашем сайте через PayPal.",
+    "emptyError": "Ваша корзина пуста.",
+    "invalidName": "Пожалуйста, введите имя и фамилию.",
+    "invalidEmail": "Пожалуйста, введите корректный e-mail.",
+    "invalidPhone": "Пожалуйста, введите корректный телефон или WhatsApp.",
+    "invalidNationality": "Укажите ваше гражданство.",
+    "invalidHotel": "Укажите отель или место трансфера.",
+    "invalidDateForItem": "Выберите дату отправления для \"{name}\".",
+    "notOperatingForItem": "\"{name}\" не проводится в {day}. Доступные дни: {days}. Выберите другую дату в корзине.",
+    "oneAdultForItem": "Для \"{name}\" требуется минимум 1 взрослый.",
+    "bookingSubmitted": "Бронирование успешно отправлено!",
+    "bookingSubmittedTitle": "Бронирование успешно отправлено!",
+    "redirectingShort": "Переход к подтверждению бронирования...",
+    "bookingFailed": "Не удалось завершить бронирование. Проверьте данные и попробуйте снова.",
+    "operatingWarning": "Одна или несколько экскурсий в корзине выбраны на нерабочий день. Измените дату в корзине перед подтверждением.",
+    "redirectingConfirmation": "Переход к подтверждению...",
+    "preparingPayment": "Подготовка безопасной оплаты картой...",
+    "tripSingular": "Экскурсия",
+    "tripPlural": "Экскурсии",
+    "onContactNotice": "В бронировании есть экскурсии с ценой по запросу. Вы можете завершить бронь сейчас, и наш консьерж уточнит итоговую цену в WhatsApp.",
+    "partialEstimatedTotal": "Предварительный итог",
+    "plusContact": "+ По запросу",
+    "freeCancellationNote": "Бесплатная отмена за 24 часа до отправления. Без скрытых сборов.",
+    "codeLabel": "Код:",
+    "notOperatingOnItem": "Не проводится в {day}. Дни проведения:",
+    "decreaseAria": "Уменьшить",
+    "increaseAria": "Увеличить",
+    "whatsappHeader": "Здравствуйте, Bellevue Travel! В моей корзине есть экскурсии с ценой по запросу:",
+    "whatsappFooter": "Пожалуйста, сообщите полную стоимость моего бронирования."
   },
   "paymentPage": {
     "breadcrumbHome": "Главная",
@@ -1327,6 +1597,14 @@
     "reference": "Номер бронирования",
     "guest": "Основной гость",
     "amountDue": "Сумма к оплате",
-    "verifiedByServer": "Итоговая сумма проверена сервером. Мгновенное подтверждение после оплаты."
+    "verifiedByServer": "Итоговая сумма проверена сервером. Мгновенное подтверждение после оплаты.",
+    "card": {
+      "paypalCheckout": "Оплата картой через PayPal",
+      "fullNameOnCard": "Имя на карте",
+      "debitOrCredit": "Дебетовая или кредитная",
+      "cardNumber": "Номер карты",
+      "expiryPlaceholder": "ММ / ГГ",
+      "cvvPlaceholder": "CVV"
+    }
   }
 }

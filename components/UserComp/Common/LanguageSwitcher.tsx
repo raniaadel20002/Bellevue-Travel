@@ -59,7 +59,8 @@ export default function LanguageSwitcher({
   variant = "header",
   onSelectLanguage,
 }: LanguageSwitcherProps) {
-  const { locale } = useLocale();
+  const { locale, dictionary } = useLocale();
+  const c = dictionary.common;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -105,7 +106,7 @@ export default function LanguageSwitcher({
     return (
       <div className={`space-y-2.5 ${className}`}>
         <span className="text-xs font-semibold text-[#888888] uppercase tracking-wider block">
-          Select Language
+          {c.selectLanguage}
         </span>
         <div className="grid grid-cols-2 gap-2">
           {CLIENT_LANGUAGES.map((lang) => {
@@ -145,7 +146,7 @@ export default function LanguageSwitcher({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={`Current language: ${activeLang.name}. Click to change language.`}
+          aria-label={`${c.currentLanguage}: ${activeLang.name}`}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
           className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAF0FC] text-[#101C49] hover:bg-[#F7F8FC] flex items-center justify-center transition-colors cursor-pointer shadow-xs"
@@ -156,11 +157,11 @@ export default function LanguageSwitcher({
         {isOpen && (
           <div
             role="listbox"
-            aria-label="Available languages"
+            aria-label={c.availableLanguages}
             className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl border border-gray-100 shadow-[0px_12px_36px_rgba(16,28,73,0.12)] p-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150"
           >
             <div className="px-3 py-1.5 border-b border-gray-100 text-[10px] font-bold uppercase tracking-wider text-[#888888] font-sans">
-              Select Language
+              {c.selectLanguage}
             </div>
             <div className="pt-1 space-y-0.5">
               {CLIENT_LANGUAGES.map((lang) => {
@@ -203,7 +204,7 @@ export default function LanguageSwitcher({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`Current language: ${activeLang.name}. Click to change language.`}
+        aria-label={`${c.currentLanguage}: ${activeLang.name}`}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         className="h-10 sm:h-11 px-3 sm:px-3.5 rounded-full border border-gray-200 hover:border-[#101C49]/40 bg-white hover:bg-[#FAF7F2]/80 text-[#101C49] flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-2xs"
@@ -229,11 +230,11 @@ export default function LanguageSwitcher({
       {isOpen && (
         <div
           role="listbox"
-          aria-label="Available languages"
+          aria-label={c.availableLanguages}
           className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl border border-gray-100 shadow-[0px_12px_36px_rgba(1,62,81,0.12)] p-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150"
         >
           <div className="px-3 py-1.5 border-b border-gray-100 text-[10px] font-bold uppercase tracking-wider text-[#888888]">
-            Select Language
+            {c.selectLanguage}
           </div>
           <div className="pt-1 space-y-0.5">
             {CLIENT_LANGUAGES.map((lang) => {

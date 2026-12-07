@@ -8,6 +8,7 @@ import {
   RoomPlanApiItem,
 } from "@/models/hotel";
 import { SelectedRoomItem } from "./HotelRoomSelectionStep";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface HotelSelectedRoomCardProps {
   room: SelectedRoomItem;
@@ -49,6 +50,8 @@ export default function HotelSelectedRoomCard({
   onUpdateRoomView,
   labels,
 }: HotelSelectedRoomCardProps) {
+  const { dictionary } = useLocale();
+  const td = dictionary.accommodation.detail;
   const shouldReduce = useReducedMotion();
   const maxAdults = Math.max(1, room.maxAdultPerson || 1);
 
@@ -63,17 +66,17 @@ export default function HotelSelectedRoomCard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-1">
           <span className="w-24 text-center px-3 py-1 rounded-full bg-[#FDE61A] text-[#101C49] text-[11px] font-bold shrink-0">
-            Room Type
+            {td.roomType}
           </span>
           <select
             value={room.roomPlanId}
             onChange={(e) => onUpdateRoomPlan(room.id, Number(e.target.value))}
-            aria-label={`Select room type for ${labels.roomPrefix}${index + 1}`}
+            aria-label={`${td.selectRoomType} ${labels.roomPrefix}${index + 1}`}
             className="flex-1 min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#DCE5F9] text-[11px] sm:text-sm font-semibold text-[#101C49] bg-white focus:outline-hidden focus:border-[#101C49]"
           >
             {availableRoomPlans.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} (Max {p.maxAdultPerson})
+                {p.name} ({td.maxLabel} {p.maxAdultPerson})
               </option>
             ))}
           </select>
@@ -82,7 +85,7 @@ export default function HotelSelectedRoomCard({
         <button
           type="button"
           onClick={() => onRemoveRoom(room.id)}
-          aria-label={`Remove ${labels.roomPrefix}${index + 1}`}
+          aria-label={`${td.removeRoom} ${labels.roomPrefix}${index + 1}`}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-white text-xs font-bold text-red-600 hover:bg-red-50 transition-colors self-end sm:self-center cursor-pointer"
         >
           <FiTrash2 className="w-3.5 h-3.5" />
@@ -93,12 +96,12 @@ export default function HotelSelectedRoomCard({
       {availableRatePlans.length > 0 && (
         <div className="flex items-center gap-2.5">
           <span className="w-24 text-center px-3 py-1 rounded-full bg-[#FDE61A] text-[#101C49] text-[11px] font-bold shrink-0">
-            Meal Plan
+            {td.mealPlan}
           </span>
           <select
             value={room.ratePlanId}
             onChange={(e) => onUpdateRatePlan(room.id, Number(e.target.value))}
-            aria-label={`Select meal plan for ${labels.roomPrefix}${index + 1}`}
+            aria-label={`${td.selectMealPlan} ${labels.roomPrefix}${index + 1}`}
             className="flex-1 min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#DCE5F9] text-[11px] sm:text-sm font-semibold text-[#101C49] bg-white focus:outline-hidden focus:border-[#101C49]"
           >
             {availableRatePlans.map((p) => (
@@ -113,12 +116,12 @@ export default function HotelSelectedRoomCard({
       {availableViews.length > 0 && (
         <div className="flex items-center gap-2.5">
           <span className="w-24 text-center px-3 py-1 rounded-full bg-[#FDE61A] text-[#101C49] text-[11px] font-bold shrink-0">
-            Room View
+            {td.roomView}
           </span>
           <select
             value={room.roomViewId}
             onChange={(e) => onUpdateRoomView(room.id, Number(e.target.value))}
-            aria-label={`Select room view for ${labels.roomPrefix}${index + 1}`}
+            aria-label={`${td.selectRoomView} ${labels.roomPrefix}${index + 1}`}
             className="flex-1 min-w-0 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#DCE5F9] text-[11px] sm:text-sm font-semibold text-[#101C49] bg-white focus:outline-hidden focus:border-[#101C49]"
           >
             {availableViews.map((v) => (
@@ -136,7 +139,7 @@ export default function HotelSelectedRoomCard({
             {
               field: "adults" as const,
               title: labels.adult,
-              age: `${labels.adultsAge} (Max ${maxAdults})`,
+              age: `${labels.adultsAge} (${td.maxLabel} ${maxAdults})`,
               value: room.adults,
               min: 1,
               max: maxAdults,

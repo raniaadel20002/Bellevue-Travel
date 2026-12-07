@@ -33,10 +33,10 @@ export default function BookingFormPage() {
         <div className="text-center space-y-1">
           <p className="font-bold text-lg text-[#101C49] flex items-center justify-center gap-2">
             <FiCheckCircle className="text-[#1A3399] w-5 h-5" />
-            Booking Submitted Successfully!
+            {t.bookingSubmittedTitle}
           </p>
           <p className="text-xs text-[#5B6580]">
-            Redirecting to your booking confirmation...
+            {t.redirectingShort}
           </p>
         </div>
       </div>

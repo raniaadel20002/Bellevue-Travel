@@ -2,6 +2,7 @@
 
 import React from "react";
 import { FiUser, FiMail, FiPhone, FiHome } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface CourseGuestDetailsFieldsProps {
   fullName: string;
@@ -30,10 +31,11 @@ export default function CourseGuestDetailsFields({
   onRoomNoChange,
   labels,
 }: CourseGuestDetailsFieldsProps) {
+  const { dictionary } = useLocale();
   return (
     <div className="border-t border-slate-100 pt-4 space-y-3">
       <span className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
-        Lead Diver Information
+        {dictionary.divingCourses.detail.leadDiverInfo}
       </span>
 
       {/* Full Name */}

@@ -117,7 +117,7 @@ export default function FaqSection() {
             {isError && !isLoading && (
               <div className="bg-white rounded-[20px] sm:rounded-[24px] p-6 shadow-[0px_4px_14px_0px_#013E510D] text-center">
                 <p className="font-sans text-sm text-[#888888]">
-                  Unable to load questions at this time.
+                  {dict.homePage.faq.errorTitle}
                 </p>
               </div>
             )}
@@ -126,10 +126,10 @@ export default function FaqSection() {
             {showEmpty && (
               <div className="bg-white rounded-[20px] sm:rounded-[24px] p-8 sm:p-10 shadow-[0px_4px_14px_0px_#013E510D] text-center">
                 <p className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] mb-2">
-                  No questions have been added yet.
+                  {dict.homePage.faq.emptyTitle}
                 </p>
                 <p className="font-sans text-xs sm:text-sm text-[#888888]">
-                  Check back soon or reach out to us directly.
+                  {dict.homePage.faq.emptySubtitle}
                 </p>
               </div>
             )}

@@ -77,7 +77,7 @@ export default function FlightPassengerCard({
           <button
             type="button"
             onClick={onRemove}
-            aria-label="Remove passenger"
+            aria-label={t.removePassenger}
             className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
           >
             <FiTrash2 className="w-4 h-4" />
@@ -237,7 +237,7 @@ export default function FlightPassengerCard({
                 type="button"
                 onClick={() => handleRemoveBaggage(bagIdx)}
                 disabled={passenger.baggages.length <= 1}
-                aria-label="Remove baggage"
+                aria-label={t.removeBaggage}
                 className="w-10 h-10 rounded-full border border-[#101C49]/10 bg-[#F7F8FC] flex items-center justify-center text-[#101C49] hover:text-red-500 hover:border-red-200 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiX className="w-5 h-5 sm:w-7 sm:h-7" />

@@ -7,6 +7,7 @@ import { FaMapMarkerAlt, FaStar } from "react-icons/fa";
 import { FiArrowLeft, FiMaximize2 } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 import HotelImageViewerModal from "./HotelImageViewerModal";
 
 interface AccommodationDetailHeroProps {
@@ -21,6 +22,9 @@ export default function AccommodationDetailHero({
   hotel,
   backHref,
 }: AccommodationDetailHeroProps) {
+  const { dictionary } = useLocale();
+  const td = dictionary.accommodation.detail;
+  const tc = dictionary.common;
   const allImages = (hotel.images || []).map((img) =>
     resolveApiImageUrl(img.imageUrl)
   );
@@ -49,7 +53,7 @@ export default function AccommodationDetailHero({
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#888888] hover:text-[#101C49] transition-colors font-sans group"
         >
           <FiArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
-          <span>Back to All Accommodations</span>
+          <span>{td.backToAll}</span>
         </Link>
       </div>
 
@@ -64,7 +68,7 @@ export default function AccommodationDetailHero({
               ))}
             </div>
             <span className="font-sans text-xs font-bold text-[#101C49] tracking-wide uppercase">
-              {starCount}-Star Luxury Stay
+              {td.starLuxuryStay.replace("{count}", String(starCount))}
             </span>
           </div>
 
@@ -100,7 +104,7 @@ export default function AccommodationDetailHero({
           {/* Hover View Photos Badge */}
           <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-all">
             <FiMaximize2 className="w-4 h-4 text-[#FDE61A]" />
-            <span>View All Photos ({allImages.length})</span>
+            <span>{td.viewAllPhotos.replace("{count}", String(allImages.length))}</span>
           </div>
         </div>
 
@@ -119,11 +123,11 @@ export default function AccommodationDetailHero({
                   ? "border-[#101C49] scale-102 shadow-md"
                   : "border-transparent opacity-70 hover:opacity-100"
                   }`}
-                aria-label={`View photo ${idx + 1}`}
+                aria-label={`${tc.viewPhoto} ${idx + 1}`}
               >
                 <Image
                   src={src}
-                  alt={`${hotel.name} - Photo ${idx + 1}`}
+                  alt={`${hotel.name} - ${tc.photo} ${idx + 1}`}
                   fill
                   sizes="120px"
                   className="object-cover"

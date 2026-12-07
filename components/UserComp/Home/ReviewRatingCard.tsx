@@ -1,6 +1,7 @@
 "use client";
 
 import { FiStar, FiArrowRight } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 const DEFAULT_BREAKDOWN = [
   { star: 5, percent: 86 },
@@ -23,6 +24,8 @@ export default function ReviewRatingCard({
   totalReviews,
   breakdown = DEFAULT_BREAKDOWN,
 }: ReviewRatingCardProps) {
+  const { dictionary } = useLocale();
+  const rm = dictionary.common.reviewModal;
   const formattedRating = averageRating.toFixed(1);
 
   return (
@@ -46,8 +49,10 @@ export default function ReviewRatingCard({
 
         <p className="font-sans text-xs text-[#101C49]/70 font-medium mb-6">
           {totalReviews !== undefined
-            ? `Based on ${totalReviews} verified traveler review${totalReviews === 1 ? "" : "s"}`
-            : "Based on verified traveler reviews"}
+            ? totalReviews === 1
+              ? rm.basedOnOneReview
+              : rm.basedOnReviews.replace("{count}", String(totalReviews))
+            : rm.basedOnDefault}
         </p>
 
         <div className="w-full h-px bg-black/5 mb-6" />
@@ -83,7 +88,7 @@ export default function ReviewRatingCard({
         onClick={onWriteReview}
         className="w-full h-[52px] bg-[#101C49] hover:bg-[#024f68] text-white rounded-full font-sans font-bold text-sm sm:text-base transition-colors shadow-sm flex items-center justify-center gap-2 mt-6 sm:mt-8 cursor-pointer"
       >
-        <span>Write a Review</span>
+        <span>{rm.title}</span>
         <FiArrowRight className="text-base" />
       </button>
     </div>

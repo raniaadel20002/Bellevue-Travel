@@ -13,6 +13,7 @@ import {
 import { FiCreditCard, FiLock, FiLoader, FiUser, FiCalendar, FiShield } from "react-icons/fi";
 import { FaCcVisa, FaCcMastercard, FaCcAmex } from "react-icons/fa";
 import PaymentStatusBanner from "./PaymentStatusBanner";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface CardFormLabels {
   cardDetailsHeading: string;
@@ -159,6 +160,8 @@ export default function PaymentCardForm({
   onError,
   labels,
 }: PaymentCardFormProps) {
+  const { dictionary } = useLocale();
+  const pc = dictionary.paymentPage.card;
   const [{ isPending, isRejected }] = usePayPalScriptReducer();
 
   if (isPending) {
@@ -183,7 +186,7 @@ export default function PaymentCardForm({
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-[#FDE61A] uppercase tracking-wider mb-1">
             <FiCreditCard className="w-4 h-4" />
-            <span>PayPal Card Checkout</span>
+            <span>{pc.paypalCheckout}</span>
           </div>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
             {labels.cardDetailsHeading}
@@ -214,7 +217,7 @@ export default function PaymentCardForm({
               <span>{labels.cardholderName}</span>
             </label>
             <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
-              <PayPalNameField placeholder="Full name on card" />
+              <PayPalNameField placeholder={pc.fullNameOnCard} />
             </div>
           </div>
 
@@ -225,10 +228,10 @@ export default function PaymentCardForm({
                 <FiCreditCard className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>{labels.cardNumber}</span>
               </label>
-              <span className="text-[11px] font-semibold text-gray-400">Debit or Credit</span>
+              <span className="text-[11px] font-semibold text-gray-400">{pc.debitOrCredit}</span>
             </div>
             <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
-              <PayPalNumberField placeholder="Card number" />
+              <PayPalNumberField placeholder={pc.cardNumber} />
             </div>
           </div>
 
@@ -240,7 +243,7 @@ export default function PaymentCardForm({
                 <span>{labels.expiryDate}</span>
               </label>
               <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
-                <PayPalExpiryField placeholder="MM / YY" />
+                <PayPalExpiryField placeholder={pc.expiryPlaceholder} />
               </div>
             </div>
 
@@ -250,7 +253,7 @@ export default function PaymentCardForm({
                 <span>{labels.cvv}</span>
               </label>
               <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
-                <PayPalCVVField placeholder="CVV" />
+                <PayPalCVVField placeholder={pc.cvvPlaceholder} />
               </div>
             </div>
           </div>

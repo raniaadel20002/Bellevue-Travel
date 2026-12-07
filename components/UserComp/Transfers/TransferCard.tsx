@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FiUsers, FiCheck } from "react-icons/fi";
 import { TransferVehicleItem } from "@/models/transfer";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface TransferCardProps {
   vehicle: TransferVehicleItem;
@@ -13,6 +14,7 @@ export default function TransferCard({
   vehicle,
   onSelect,
 }: TransferCardProps) {
+  const { dictionary } = useLocale();
   const handleClick = () => {
     if (onSelect) {
       onSelect(vehicle);
@@ -77,7 +79,7 @@ export default function TransferCard({
         }}
         className="w-full bg-[#F7EDE1] hover:bg-[#ebd9c7] text-[#101C49] font-sans font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 sm:py-4 rounded-2xl transition-colors text-center cursor-pointer shadow-xs"
       >
-        Inquire Now
+        {dictionary.transfers.card.inquireNow}
       </button>
     </article>
   );

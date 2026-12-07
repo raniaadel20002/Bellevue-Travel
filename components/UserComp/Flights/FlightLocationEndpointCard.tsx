@@ -131,7 +131,7 @@ export default function FlightLocationEndpointCard({
           <div className="w-full px-3.5 py-2.5 rounded-[12px] bg-[#EAF0FC]/60 border border-[#1A3399]/15 text-xs font-bold text-[#101C49] flex items-center justify-between">
             <span>{t.egyptLabel || "Egypt"}</span>
             <span className="text-[10px] font-semibold text-[#1A3399] uppercase tracking-wider">
-              Domestic / Egypt
+              {t.domesticEgypt}
             </span>
           </div>
         ) : isManualCountry ? (

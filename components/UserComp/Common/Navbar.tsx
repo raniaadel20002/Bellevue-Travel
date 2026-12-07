@@ -174,7 +174,7 @@ export default function Navbar() {
             href={`/${locale}/contact`}
             className="hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1A3399] hover:bg-[#1A3399] text-white text-sm font-semibold font-sans transition-colors shadow-xs cursor-pointer"
           >
-            contact us
+            {dict.nav.contactUs}
           </Link>
 
           <button

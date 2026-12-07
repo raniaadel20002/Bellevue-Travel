@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiSearch } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 import {
   HeroSearchTab,
   useHeroSearch,
@@ -24,6 +25,7 @@ const TAB_IDS: HeroSearchTab[] = [
 ];
 
 export default function HeroSearchBar() {
+  const { dictionary } = useLocale();
   const shouldReduce = useReducedMotion();
   const {
     activeTab,
@@ -166,7 +168,7 @@ export default function HeroSearchBar() {
             className="w-full h-[56px] sm:h-[64px] rounded-[16px] bg-[#FDE61A] text-[#101C49] font-bold text-sm sm:text-base font-sans transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs col-span-2 lg:col-span-1 border-[0.6px] border-[#888888]"
           >
             <FiSearch className="w-5 h-5 text-[#101C49] stroke-[2.5]" />
-            <span>Search</span>
+            <span>{dictionary.homePage.heroSearch.searchButton}</span>
           </motion.button>
         </form>
       </div>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiLoader } from "react-icons/fi";
 import { useCreateTripReview } from "@/features/reviews/useTripReviews";
 import { Dictionary } from "@/features/i18n/i18nConfig";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
 import { useBodyScrollLock } from "@/shared/utils/useBodyScrollLock";
 import { toast } from "sonner";
@@ -23,6 +24,8 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
   tripId,
   dict,
 }) => {
+  const { dictionary } = useLocale();
+  const rm = dictionary.common.reviewModal;
   const createMutation = useCreateTripReview();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -86,7 +89,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label={dictionary.common.closeDialog}
             className="w-10 h-10 rounded-full bg-[#F3F4F6] text-[#5B6580] hover:text-[#101C49] flex items-center justify-center absolute top-6 right-6 cursor-pointer transition-colors"
           >
             <FiX className="text-xl" />
@@ -94,45 +97,45 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
 
           <div className="pr-12 mb-6">
             <h3 className="font-sans text-2xl sm:text-[28px] font-bold text-[#101C49] leading-tight">
-              Write a Review
+              {rm.title}
             </h3>
             <p className="font-sans text-xs sm:text-sm text-[#888888] font-normal mt-1">
-              Share your inspection experience with future customers
+              {rm.subtitle}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div>
               <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                Your Full Name *
+                {rm.fullNameLabel}
               </label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g. Hassan El-Sayed"
+                placeholder={rm.fullNamePlaceholder}
                 className="w-full h-[52px] bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] px-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] transition-colors"
               />
             </div>
 
             <div>
               <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                Your E-mail *
+                {rm.emailLabel}
               </label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="info@example.com"
+                placeholder={rm.emailPlaceholder}
                 className="w-full h-[52px] bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] px-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] transition-colors"
               />
             </div>
 
             <div>
               <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                Rating
+                {rm.ratingLabel}
               </label>
               <div className="flex items-center gap-2 pt-0.5">
                 {[1, 2, 3, 4, 5].map((star) => {
@@ -145,7 +148,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                       onMouseEnter={() => setHoveredRate(star)}
                       onMouseLeave={() => setHoveredRate(0)}
                       className="p-0.5 focus:outline-none transition-transform hover:scale-110 cursor-pointer"
-                      aria-label={`Rate ${star} stars`}
+                      aria-label={rm.rateStar.replace("{count}", String(star))}
                     >
                       <svg
                         className={`w-7 h-7 transition-colors ${
@@ -171,14 +174,14 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
 
             <div>
               <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                Review Details
+                {rm.detailsLabel}
               </label>
               <textarea
                 required
                 rows={4}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="comment...."
+                placeholder={rm.detailsPlaceholder}
                 className="w-full h-[120px] bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] p-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] transition-colors resize-none"
               />
             </div>
@@ -190,7 +193,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                 disabled={createMutation.isPending}
                 className="px-6 py-3.5 rounded-[16px] border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#101C49] font-sans font-bold text-sm transition-colors cursor-pointer"
               >
-                Cancel
+                {rm.cancel}
               </button>
               <button
                 type="submit"
@@ -198,7 +201,7 @@ export const TripReviewModal: React.FC<TripReviewModalProps> = ({
                 className="flex-1 py-3.5 px-6 rounded-[16px] bg-[#1A3399] hover:bg-[#101C49] text-white font-sans font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {createMutation.isPending && <FiLoader className="w-4 h-4 animate-spin" />}
-                <span>Submit Review</span>
+                <span>{rm.submit}</span>
               </button>
             </div>
           </form>

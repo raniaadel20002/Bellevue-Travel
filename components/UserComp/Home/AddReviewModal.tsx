@@ -7,6 +7,7 @@ import { useModalDismiss } from "@/shared/utils/useModalDismiss";
 import { useBodyScrollLock } from "@/shared/utils/useBodyScrollLock";
 import { useCreateReviewProject } from "@/features/reviews/useReviewsProject";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface AddReviewModalProps {
   isOpen: boolean;
@@ -19,6 +20,9 @@ export default function AddReviewModal({
   onClose,
   onReviewSubmitted,
 }: AddReviewModalProps) {
+  const { dictionary } = useLocale();
+  const rm = dictionary.common.reviewModal;
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [rating, setRating] = useState(5);
@@ -36,7 +40,7 @@ export default function AddReviewModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !comment.trim()) {
-      toast.error("Please fill in all required fields.");
+      toast.error(rm.fillRequired);
       return;
     }
 
@@ -53,7 +57,7 @@ export default function AddReviewModal({
         rate: rating,
       });
 
-      toast.success("Thank you! Your review has been submitted successfully.");
+      toast.success(rm.submitSuccess);
       setFullName("");
       setEmail("");
       setComment("");
@@ -61,7 +65,7 @@ export default function AddReviewModal({
       onReviewSubmitted?.();
       onClose();
     } catch {
-      toast.error("Failed to submit review. Please try again.");
+      toast.error(rm.submitError);
     }
   };
 
@@ -90,7 +94,7 @@ export default function AddReviewModal({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close dialog"
+              aria-label={dictionary.common.closeDialog}
               className="w-10 h-10 rounded-full bg-[#F3F4F6] text-[#5B6580] hover:text-[#101C49] flex items-center justify-center absolute top-6 right-6 cursor-pointer transition-colors"
             >
               <FiX className="text-xl" />
@@ -99,10 +103,10 @@ export default function AddReviewModal({
             {/* Modal Header */}
             <div className="pr-12 mb-6">
               <h3 className="font-sans text-2xl sm:text-[28px] font-bold text-[#101C49] leading-tight">
-                Write a Review
+                {rm.title}
               </h3>
               <p className="font-sans text-xs sm:text-sm text-[#888888] font-normal mt-1">
-                Share your inspection experience with future customers
+                {rm.subtitle}
               </p>
             </div>
 
@@ -111,14 +115,14 @@ export default function AddReviewModal({
               {/* Your Full Name */}
               <div>
                 <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                  Your Full Name *
+                  {rm.fullNameLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Hassan El-Sayed"
+                  placeholder={rm.fullNamePlaceholder}
                   className="w-full h-[52px] bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] px-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] transition-colors"
                 />
               </div>
@@ -126,14 +130,14 @@ export default function AddReviewModal({
               {/* Your E-mail */}
               <div>
                 <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                  Your E-mail *
+                  {rm.emailLabel}
                 </label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="info@example.com"
+                  placeholder={rm.emailPlaceholder}
                   className="w-full h-[52px] bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] px-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] transition-colors"
                 />
               </div>
@@ -141,7 +145,7 @@ export default function AddReviewModal({
               {/* Rating */}
               <div>
                 <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                  Rating
+                  {rm.ratingLabel}
                 </label>
                 <div className="flex items-center gap-2 pt-0.5">
                   {[1, 2, 3, 4, 5].map((star) => {
@@ -153,7 +157,7 @@ export default function AddReviewModal({
                         onClick={() => setRating(star)}
                         onMouseEnter={() => setHoverRating(star)}
                         onMouseLeave={() => setHoverRating(0)}
-                        aria-label={`Rate ${star} star${star === 1 ? "" : "s"}`}
+                        aria-label={rm.rateStar.replace("{count}", String(star))}
                         className="cursor-pointer transition-transform hover:scale-110 p-0.5"
                       >
                         <svg
@@ -176,14 +180,14 @@ export default function AddReviewModal({
               {/* Review Details */}
               <div>
                 <label className="block font-sans text-sm font-bold text-[#101C49] mb-1.5">
-                  Review Details
+                  {rm.detailsLabel}
                 </label>
                 <textarea
                   required
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="comment...."
+                  placeholder={rm.detailsPlaceholder}
                   className="w-full h-32 bg-[#F7F8FC] border border-[#E2E8F0] rounded-[16px] p-4 font-sans text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-none focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] resize-none transition-colors"
                 />
               </div>
@@ -196,7 +200,7 @@ export default function AddReviewModal({
                   disabled={createMutation.isPending}
                   className="h-[52px] px-8 rounded-[16px] bg-white border border-[#E2E8F0] font-sans text-sm font-bold text-[#101C49] hover:bg-[#F7F8FC] transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  Cancel
+                  {rm.cancel}
                 </button>
                 <button
                   type="submit"
@@ -206,7 +210,7 @@ export default function AddReviewModal({
                   {createMutation.isPending && (
                     <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                   )}
-                  <span>Submit Review</span>
+                  <span>{rm.submit}</span>
                 </button>
               </div>
             </form>

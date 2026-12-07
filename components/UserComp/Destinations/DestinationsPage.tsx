@@ -98,7 +98,7 @@ export default function DestinationsPage() {
           {isError && !isLoading && (
             <div className="text-center py-16 bg-white rounded-3xl border border-rose-200 p-8 space-y-4 max-w-md mx-auto shadow-xs">
               <p className="font-playfair text-xl font-bold text-[#101C49]">
-                Unable to load destinations.
+                {dict.destinations.errorTitle}
               </p>
 
               <button
@@ -106,7 +106,7 @@ export default function DestinationsPage() {
                 onClick={() => refetch()}
                 className="px-6 py-2.5 rounded-full bg-[#1A3399] text-white text-xs sm:text-sm font-bold hover:bg-[#101C49] transition-colors cursor-pointer"
               >
-                Try Again
+                {dict.common.tryAgain}
               </button>
             </div>
           )}

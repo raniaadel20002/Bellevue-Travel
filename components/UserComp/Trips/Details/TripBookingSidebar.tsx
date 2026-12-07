@@ -11,6 +11,7 @@ import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { useSettingsMap } from "@/features/settings/useSettings";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import TripDatePicker from "@/components/UserComp/Common/TripDatePicker";
 import {
@@ -58,6 +59,10 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   const router = useRouter();
   const addCustomConfiguredTrip = useCartStore((s) => s.addCustomConfiguredTrip);
   const { getValue } = useSettingsMap();
+  const { dictionary } = useLocale();
+  const td = dictionary.tripDetails;
+  const tw = td.whatsapp;
+  const tc = dictionary.tripsPage.card;
   const whatsappNumber = getValue("contact.whatsapp").replace(/\D/g, "") || "201004829104";
   const d = dict as unknown as Record<string, string>;
 
@@ -98,21 +103,21 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
 
   const whatsappUrl = useMemo(() => {
     const lines = [
-      "Hello Bellevue Travel! I would like to inquire about:",
-      `*Trip:* ${trip.name}`,
-      `*Type:* ${isPrivate ? "Private" : "Group"}`,
-      `*Date:* ${leaveDate || "Not chosen yet"}`,
-      `*Guests:* ${noAdult} Adults, ${noChild} Children, ${noInf} Infants`,
+      tw.greeting,
+      `*${tw.tripLabel}* ${trip.name}`,
+      `*${tw.typeLabel}* ${isPrivate ? tc.categoryPrivate : tc.categoryGroup}`,
+      `*${tw.dateLabel}* ${leaveDate || tw.notChosenYet}`,
+      `*${tw.guestsLabel}* ${noAdult} ${tw.adults}, ${noChild} ${tw.children}, ${noInf} ${tw.infants}`,
     ];
     if (isPrivate && privateTransfer) {
-      lines.push(`*Private Transfer:* ${privateTransfer.vehicleName} (${transferPrice} €)`);
+      lines.push(`*${tw.privateTransferLabel}* ${privateTransfer.vehicleName} (${transferPrice} €)`);
     }
     if (selectedServices.length > 0) {
-      lines.push(`*Extra Services:* ${selectedServices.map((s) => s.name).join(", ")}`);
+      lines.push(`*${tw.extraServicesLabel}* ${selectedServices.map((s) => s.name).join(", ")}`);
     }
-    lines.push("Please let me know the full price and availability details.");
+    lines.push(tw.closing);
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices, whatsappNumber]);
+  }, [trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices, whatsappNumber, tw, tc]);
 
   const todayStr = useMemo(() => new Date().toISOString().split("T")[0], []);
   const isDateValid = isDateAvailableForTrip(leaveDate, trip.availableDays);
@@ -125,7 +130,12 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
       return;
     }
     if (!isDateValid) {
-      toast.error(`"${trip.name}" is not operating on ${selectedDayName}. Available days: ${availableDaysText}`);
+      toast.error(
+        td.notOperatingToast
+          .replace("{name}", trip.name)
+          .replace("{day}", selectedDayName)
+          .replace("{days}", availableDaysText)
+      );
       return;
     }
     if (noAdult < 1) {
@@ -197,7 +207,7 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
           <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 line-clamp-3">
             <FiAlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              Not operating on {selectedDayName}. Operating days:{" "}
+              {td.notOperatingOn} {selectedDayName}. {td.operatingDaysLabel}{" "}
               <strong>{availableDaysText}</strong>.
             </span>
           </div>

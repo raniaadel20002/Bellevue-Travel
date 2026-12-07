@@ -1,6 +1,7 @@
 "use client";
 
 import { FiTag } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface TripsPriceFilterFieldsProps {
   label: string;
@@ -19,6 +20,8 @@ export default function TripsPriceFilterFields({
   onMinPriceChange,
   onMaxPriceChange,
 }: TripsPriceFilterFieldsProps) {
+  const { dictionary } = useLocale();
+  const tf = dictionary.tripsPage.filters;
   return (
     <div>
       <label className="flex items-center gap-2 text-sm font-bold font-sans text-[#101C49] mb-2.5">
@@ -29,7 +32,7 @@ export default function TripsPriceFilterFields({
         <input
           type="number"
           min={0}
-          placeholder="$ Min"
+          placeholder={`€ ${tf.minPlaceholder}`}
           value={minPrice !== undefined ? minPrice : ""}
           onChange={(e) =>
             onMinPriceChange(e.target.value ? Number(e.target.value) : undefined)
@@ -42,7 +45,7 @@ export default function TripsPriceFilterFields({
         <input
           type="number"
           min={0}
-          placeholder="$ Max"
+          placeholder={`€ ${tf.maxPlaceholder}`}
           value={maxPrice !== undefined ? maxPrice : ""}
           onChange={(e) =>
             onMaxPriceChange(e.target.value ? Number(e.target.value) : undefined)

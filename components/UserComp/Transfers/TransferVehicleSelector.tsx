@@ -51,10 +51,13 @@ export default function TransferVehicleSelector({
           const isSelected = String(v.id) === String(selectedVehicleId);
           const isAutoMatched = String(v.id) === String(matchedVehicleId);
 
+          const tv = dict.transfers.vehicle;
           const passengerCapacity =
             v.fromPerson && v.toPerson && v.fromPerson !== v.toPerson
-              ? `${v.fromPerson} - ${v.toPerson} passengers`
-              : `Up to ${v.toPerson || 4} passengers`;
+              ? tv.passengersRange
+                  .replace("{from}", String(v.fromPerson))
+                  .replace("{to}", String(v.toPerson))
+              : tv.upToPassengers.replace("{to}", String(v.toPerson || 4));
 
           return (
             <article

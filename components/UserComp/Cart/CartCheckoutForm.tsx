@@ -54,40 +54,43 @@ export default function CartCheckoutForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (items.length === 0) return toast.error("Your cart is empty.");
+    if (items.length === 0) return toast.error(t.emptyError);
     if (!formData.firstName.trim() || !formData.lastName.trim()) {
-      return toast.error("Please enter your full first and last name.");
+      return toast.error(t.invalidName);
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      return toast.error("Please enter a valid email address.");
+      return toast.error(t.invalidEmail);
     }
     if (!formData.phone.trim() || formData.phone.trim().length < 6) {
-      return toast.error("Please enter a valid phone or WhatsApp number.");
+      return toast.error(t.invalidPhone);
     }
     if (!formData.nationality.trim()) {
-      return toast.error("Please provide your nationality.");
+      return toast.error(t.invalidNationality);
     }
     if (!formData.hotelName.trim()) {
-      return toast.error("Please specify your hotel or pickup accommodation.");
+      return toast.error(t.invalidHotel);
     }
 
     const todayIso = new Date().toISOString().split("T")[0];
     for (const item of items) {
       if (!item.leaveDate || item.leaveDate < todayIso) {
         return toast.error(
-          `Please select a valid departure date for "${item.name}".`
+          t.invalidDateForItem.replace("{name}", item.name)
         );
       }
       if (!isDateAvailableForTrip(item.leaveDate, item.availableDays)) {
         const daysText = getAvailableDaysText(item.availableDays);
         const dayName = getDayNameForDate(item.leaveDate);
         return toast.error(
-          `"${item.name}" does not operate on ${dayName}. Available days: ${daysText}. Please choose an operating date in your cart.`
+          t.notOperatingForItem
+            .replace("{name}", item.name)
+            .replace("{day}", dayName)
+            .replace("{days}", daysText)
         );
       }
       if (item.noAdult < 1) {
         return toast.error(
-          `At least one adult is required for "${item.name}".`
+          t.oneAdultForItem.replace("{name}", item.name)
         );
       }
     }
@@ -166,18 +169,13 @@ export default function CartCheckoutForm({
 
       setIsRedirecting(true);
       onRedirecting?.();
-      toast.success("Booking submitted successfully!");
+      toast.success(t.bookingSubmitted);
 
       const searchParams = new URLSearchParams(successParams);
       router.push(`/${locale}/booking-success?${searchParams.toString()}`);
     } catch (err) {
       setIsRedirecting(false);
-      toast.error(
-        extractErrorMessage(
-          err,
-          "Failed to complete booking. Please review your details and try again."
-        )
-      );
+      toast.error(extractErrorMessage(err, t.bookingFailed));
     }
   };
 
@@ -219,9 +217,7 @@ export default function CartCheckoutForm({
           <div className="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-2">
             <FiAlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <p className="leading-relaxed font-medium">
-              One or more excursions in your cart are set to dates they do not
-              operate. Please choose an operating day in your cart before
-              confirming your booking.
+              {t.operatingWarning}
             </p>
           </div>
         )}
@@ -244,8 +240,8 @@ export default function CartCheckoutForm({
               <div className="w-5 h-5 border-2 border-[#101C49] border-t-transparent rounded-full animate-spin" />
               <span>
                 {summary.hasOnContactTrip
-                  ? "Redirecting to confirmation..."
-                  : "Preparing secure card payment..."}
+                  ? t.redirectingConfirmation
+                  : t.preparingPayment}
               </span>
             </>
           ) : (
@@ -253,8 +249,8 @@ export default function CartCheckoutForm({
               <FiCheckCircle className="w-5 h-5 text-[#101C49]" />
               <span>
                 {summary.hasOnContactTrip
-                  ? `${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`
-                  : `${t?.continueToPayment || "Continue to Card Payment"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`}
+                  ? `${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? t.tripSingular : t.tripPlural})`
+                  : `${t?.continueToPayment || "Continue to Card Payment"} (${summary.itemCount} ${summary.itemCount === 1 ? t.tripSingular : t.tripPlural})`}
               </span>
             </>
           )}
@@ -262,9 +258,7 @@ export default function CartCheckoutForm({
 
         {summary.hasOnContactTrip && (
           <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-center leading-relaxed font-medium">
-            Booking includes excursions with price available on contact. You can
-            complete your booking now, and our concierge team will confirm the
-            full final price with you via WhatsApp.
+            {t.onContactNotice}
           </div>
         )}
 

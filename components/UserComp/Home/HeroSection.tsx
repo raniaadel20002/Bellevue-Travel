@@ -108,7 +108,7 @@ export default function HeroSection() {
             className=" flex flex-col sm:flex-row items-center justify-center sm:gap-3"
           >
             <span className="font-heading italic text-lg sm:text-2xl md:text-3xl lg:text-[34px] font-medium text-[#101C49] tracking-wide whitespace-nowrap mt-1 sm:mt-1">
-              Reef Days, Desert Nights
+              {dictionary.homePage.hero.tagline}
             </span>
 
             <div className="mt-0 sm:mt-1 w-48 sm:w-52 md:w-60 lg:w-[284px] h-auto object-contain rotate-0 sm:-rotate-[10deg]">

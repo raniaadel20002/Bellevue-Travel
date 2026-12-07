@@ -24,14 +24,14 @@ export default function TransferHelpContact() {
         {/* WhatsApp */}
         <a
           href={`https://wa.me/${conciergePhone}?text=${encodeURIComponent(
-            "Hello Bellevue Travel, I have an inquiry about airport transfer."
+            t.whatsappMessage
           )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-bold py-3 px-6 rounded-xl transition-all shadow-sm"
         >
           <FaWhatsapp className="w-4 h-4" />
-          <span>WhatsApp</span>
+          <span>{t.whatsapp}</span>
         </a>
 
         {/* Viber */}
@@ -40,7 +40,7 @@ export default function TransferHelpContact() {
           className="inline-flex items-center gap-2 bg-[#7360F2] hover:bg-[#604ee0] text-white text-xs sm:text-sm font-bold py-3 px-6 rounded-xl transition-all shadow-sm"
         >
           <FaViber className="w-4 h-4" />
-          <span>Viber</span>
+          <span>{t.viber}</span>
         </a>
 
         {/* Telegram */}
@@ -51,7 +51,7 @@ export default function TransferHelpContact() {
           className="inline-flex items-center gap-2 bg-[#0088cc] hover:bg-[#0077b3] text-white text-xs sm:text-sm font-bold py-3 px-6 rounded-xl transition-all shadow-sm"
         >
           <FaTelegramPlane className="w-4 h-4" />
-          <span>Telegram</span>
+          <span>{t.telegram}</span>
         </a>
       </div>
     </div>

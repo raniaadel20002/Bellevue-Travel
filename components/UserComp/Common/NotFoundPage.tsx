@@ -1,17 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FiHome, FiCompass, FiArrowLeft } from "react-icons/fi";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  isValidLocale,
+  SupportedLocale,
+} from "@/features/i18n/i18nConfig";
 
 export default function NotFoundPage() {
+  const pathname = usePathname();
+  const firstSeg = pathname?.split("/").filter(Boolean)[0] || "";
+  const locale: SupportedLocale = isValidLocale(firstSeg) ? firstSeg : DEFAULT_LOCALE;
+  const dict = getDictionary(locale);
+  const t = dict.common.notFound;
+
   const quickLinks = [
-    { label: "Home", href: "/" },
-    { label: "Trips", href: "/trips" },
-    { label: "Destinations", href: "/destinations" },
-    { label: "Diving Courses", href: "/diving-courses" },
-    { label: "Accommodation", href: "/accommodation" },
-    { label: "Transfers", href: "/transfers" },
-    { label: "Blog", href: "/blog" },
+    { label: dict.nav.home, href: `/${locale}` },
+    { label: dict.nav.trips, href: `/${locale}/trips` },
+    { label: dict.nav.destinations, href: `/${locale}/destinations` },
+    { label: dict.nav.divingCourses, href: `/${locale}/diving-courses` },
+    { label: dict.nav.accommodation, href: `/${locale}/accommodation` },
+    { label: dict.nav.transfers, href: `/${locale}/transfers` },
+    { label: dict.footer.links.blog, href: `/${locale}/blog` },
   ];
 
   return (
@@ -32,11 +45,11 @@ export default function NotFoundPage() {
           </Link>
 
           <Link
-            href="/"
+            href={`/${locale}`}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#101C49] hover:text-[#FDE61A] transition-colors"
           >
             <FiArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
+            <span>{t.backToHome}</span>
           </Link>
         </div>
       </header>
@@ -46,7 +59,7 @@ export default function NotFoundPage() {
         <div className="max-w-2xl w-full bg-white rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14 text-center shadow-[0px_2px_12px_0px_rgba(0,0,0,0.08)] border border-[#888888]/20">
           {/* Eyebrow */}
           <span className="font-sans text-xs sm:text-sm font-bold tracking-[0.25em] text-[#FDE61A] uppercase block mb-3">
-            404 • Page Not Found
+            {t.badge}
           </span>
 
           {/* Large Stylized 404 Heading */}
@@ -56,39 +69,37 @@ export default function NotFoundPage() {
 
           {/* Subheading */}
           <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-normal text-[#101C49] mb-4">
-            The page you requested could not be found
+            {t.title}
           </h2>
 
           {/* Explanatory Text */}
           <p className="font-sans text-sm sm:text-base text-[#888888] leading-relaxed max-w-lg mx-auto mb-8 sm:mb-10">
-            The link you followed may be broken, or the page may have been
-            removed. Explore our popular sections below or return to the home
-            page.
+            {t.description}
           </p>
 
           {/* Primary & Secondary Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
             <Link
-              href="/"
+              href={`/${locale}`}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#101C49] hover:bg-[#024f67] text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors shadow-sm"
             >
               <FiHome className="w-4 h-4 text-[#FDE61A]" />
-              <span>Return Home</span>
+              <span>{t.returnHome}</span>
             </Link>
 
             <Link
-              href="/trips"
+              href={`/${locale}/trips`}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#101C49] text-[#101C49] hover:bg-[#101C49]/5 font-bold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors"
             >
               <FiCompass className="w-4 h-4 text-[#FDE61A]" />
-              <span>Explore Trips</span>
+              <span>{t.exploreTrips}</span>
             </Link>
           </div>
 
           {/* Quick Helpful Directory Links */}
           <div className="pt-6 border-t border-[#888888]/15">
             <span className="font-sans text-xs text-[#888888] uppercase tracking-wider block mb-3">
-              Popular Destinations & Services
+              {t.popularTitle}
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {quickLinks.map((item) => (
@@ -107,7 +118,7 @@ export default function NotFoundPage() {
 
       {/* Brand Footer Strip */}
       <footer className="w-full py-6 text-center text-xs text-[#888888] border-t border-[#888888]/15 bg-white">
-        <p>© 2026 Bellevue Travel. All rights reserved.</p>
+        <p>{t.copyright}</p>
       </footer>
     </div>
   );

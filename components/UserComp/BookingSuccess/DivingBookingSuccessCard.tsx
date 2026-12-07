@@ -219,7 +219,7 @@ export default function DivingBookingSuccessCard({
 
         {captureId && (
           <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-white/80">
-            <span>Transaction ID</span>
+            <span>{dict.bookingSuccess.extra.transactionId}</span>
             <span className="font-mono font-semibold text-[#FDE61A]">
               {captureId}
             </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 export interface StarBreakdownItem {
   star: number;
@@ -26,9 +27,11 @@ const EMPTY_BREAKDOWN: StarBreakdownItem[] = [
 export default function ReviewRatingBlock({
   averageRating = 0,
   totalReviews = 0,
-  basedOnLabel = "Based on 0 reviews",
+  basedOnLabel,
   breakdown = EMPTY_BREAKDOWN,
 }: ReviewRatingBlockProps) {
+  const { dictionary } = useLocale();
+  const resolvedBasedOn = basedOnLabel ?? dictionary.common.reviewModal.basedOnZero;
   const formattedScore = averageRating.toFixed(1);
   const filledStars = totalReviews > 0 ? Math.round(averageRating) : 0;
 
@@ -58,7 +61,7 @@ export default function ReviewRatingBlock({
         </div>
 
         <p className="font-sans text-xs sm:text-sm font-semibold text-[#5B6580]">
-          {basedOnLabel}
+          {resolvedBasedOn}
         </p>
       </div>
 

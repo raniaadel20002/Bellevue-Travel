@@ -95,7 +95,7 @@ export default function HotelGuestDetailsStep({
                 type="button"
                 onClick={() => handleNightsChange(-1)}
                 disabled={details.nightsCount <= 1}
-                aria-label="Decrease nights"
+                aria-label={dictionary.accommodation.detail.decreaseNights}
                 className="w-7 h-7 rounded-full bg-white border border-[#DCE5F9] hover:bg-[#EAF0FC] flex items-center justify-center text-[#101C49] disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiMinus className="w-3.5 h-3.5" />
@@ -107,7 +107,7 @@ export default function HotelGuestDetailsStep({
                 type="button"
                 onClick={() => handleNightsChange(1)}
                 disabled={details.nightsCount >= 30}
-                aria-label="Increase nights"
+                aria-label={dictionary.accommodation.detail.increaseNights}
                 className="w-7 h-7 rounded-full bg-white border border-[#DCE5F9] hover:bg-[#EAF0FC] flex items-center justify-center text-[#101C49] disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiPlus className="w-3.5 h-3.5" />
@@ -184,13 +184,13 @@ export default function HotelGuestDetailsStep({
         {/* Special Requests (Optional - ready for backend integration) */}
         <div>
           <label className="block text-xs font-bold text-[#101C49] mb-1">
-            Special requests (optional)
+            {dictionary.accommodation.detail.specialRequestsLabel}
           </label>
           <textarea
             rows={3}
             value={details.specialRequests || ""}
             onChange={(e) => onChangeField("specialRequests", e.target.value)}
-            placeholder="Late check-in, honeymoon decoration, dietary needs..."
+            placeholder={dictionary.accommodation.detail.specialRequestsPlaceholder}
             className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49] resize-none"
           />
         </div>

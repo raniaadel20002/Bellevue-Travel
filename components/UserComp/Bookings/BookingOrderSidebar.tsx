@@ -97,7 +97,7 @@ export default function BookingOrderSidebar({
           <div>
             <span className="font-bold text-sm text-[#101C49] block">
               {summary.hasOnContactTrip
-                ? "Partial Estimated Total"
+                ? t.partialEstimatedTotal
                 : t?.estimatedTotal || "Estimated total"}
             </span>
             {summary.hasOnContactTrip && (
@@ -113,7 +113,7 @@ export default function BookingOrderSidebar({
                 <>
                   &euro;{summary.finalTotal.toFixed(0)}{" "}
                   <span className="text-xs font-semibold text-amber-700">
-                    + Contact
+                    {t.plusContact}
                   </span>
                 </>
               ) : (
@@ -132,7 +132,7 @@ export default function BookingOrderSidebar({
       <div className="pt-3 border-t border-slate-100 flex items-start gap-2 text-xs text-[#5B6580] leading-snug">
         <FiShield className="w-4 h-4 text-[#1A3399] shrink-0 mt-0.5" />
         <span>
-          Free cancellation up to 24h before departure. No booking fees.
+          {t.freeCancellationNote}
         </span>
       </div>
     </div>

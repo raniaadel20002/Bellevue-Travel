@@ -116,7 +116,7 @@ export default function NavMobileMenu({
             key="drawer-panel"
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile Navigation Menu"
+            aria-label={dict.nav.mobileMenuAria}
             variants={shouldReduce ? undefined : drawerVariants}
             initial="hidden"
             animate="visible"
@@ -155,7 +155,7 @@ export default function NavMobileMenu({
               {/* Primary Navigation Links */}
               <nav className="flex flex-col space-y-1.5">
                 <span className="text-[11px] font-bold text-[#888888] uppercase tracking-wider block mb-1 px-1">
-                  Menu
+                  {dict.nav.menuLabel}
                 </span>
                 {navLinks.map((link, i) => {
                   const isActive =
@@ -208,7 +208,7 @@ export default function NavMobileMenu({
                 className="w-full py-3 px-4 rounded-xl bg-white border border-[#25D366]/40 text-[#101C49] hover:bg-[#25D366]/10 text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-2xs"
               >
                 <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                <span>WhatsApp Concierge</span>
+                <span>{dict.nav.whatsappConcierge}</span>
               </a>
             </div>
           </motion.aside>

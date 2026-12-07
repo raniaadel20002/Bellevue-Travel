@@ -10,7 +10,88 @@
     "search": "Cauta",
     "bookNow": "Rezerva acum",
     "learnMore": "Afla mai multe",
-    "viewAll": "Vezi tot"
+    "viewAll": "Vezi tot",
+    "closeDialog": "Închide fereastra",
+    "previousPage": "Pagina anterioară",
+    "nextPage": "Pagina următoare",
+    "goToPage": "Mergi la pagina",
+    "previousImage": "Imaginea anterioară",
+    "nextImage": "Imaginea următoare",
+    "closeViewer": "Închide galeria",
+    "imageGalleryViewer": "Galerie foto",
+    "photo": "Foto",
+    "thumbnail": "Miniatură",
+    "jumpToPhoto": "Mergi la foto",
+    "viewPhoto": "Vezi foto",
+    "breadcrumb": "Navigare",
+    "tryAgain": "Încearcă din nou",
+    "chatOnWhatsApp": "Scrie pe WhatsApp",
+    "selectLanguage": "Selectează limba",
+    "availableLanguages": "Limbi disponibile",
+    "currentLanguage": "Limba curentă",
+    "months": [
+      "Ianuarie",
+      "Februarie",
+      "Martie",
+      "Aprilie",
+      "Mai",
+      "Iunie",
+      "Iulie",
+      "August",
+      "Septembrie",
+      "Octombrie",
+      "Noiembrie",
+      "Decembrie"
+    ],
+    "weekdaysShort": [
+      "Du",
+      "Lu",
+      "Ma",
+      "Mi",
+      "Jo",
+      "Vi",
+      "Sâ"
+    ],
+    "datePicker": {
+      "selectOperatingDate": "Selectează o dată disponibilă",
+      "previousMonth": "Luna anterioară",
+      "nextMonth": "Luna următoare",
+      "notOperatingOn": "Indisponibil în",
+      "pastDate": "Dată trecută",
+      "selectDate": "Selectează",
+      "operatingSchedule": "Zile de operare:"
+    },
+    "notFound": {
+      "backToHome": "Înapoi acasă",
+      "badge": "404 - Pagină negăsită",
+      "title": "Pagina solicitată nu a putut fi găsită",
+      "description": "Linkul urmat ar putea fi invalid sau pagina a fost eliminată. Explorează secțiunile populare mai jos sau revino la pagina principală.",
+      "returnHome": "Înapoi acasă",
+      "exploreTrips": "Explorează excursiile",
+      "popularTitle": "Destinații și servicii populare",
+      "copyright": "© 2026 Bellevue Travel. Toate drepturile rezervate."
+    },
+    "reviewModal": {
+      "title": "Scrie o recenzie",
+      "subtitle": "Împărtășește experiența ta cu viitorii călători",
+      "fullNameLabel": "Numele complet *",
+      "fullNamePlaceholder": "ex. Andrei Popescu",
+      "emailLabel": "E-mailul tău *",
+      "emailPlaceholder": "info@example.com",
+      "ratingLabel": "Evaluare",
+      "rateStar": "Evaluează {count} stele",
+      "detailsLabel": "Detalii recenzie",
+      "detailsPlaceholder": "Scrie recenzia ta...",
+      "cancel": "Anulează",
+      "submit": "Trimite recenzia",
+      "fillRequired": "Te rugăm să completezi toate câmpurile obligatorii.",
+      "submitSuccess": "Mulțumim! Recenzia ta a fost trimisă cu succes.",
+      "submitError": "Eroare la trimiterea recenziei. Încearcă din nou.",
+      "basedOnReviews": "Bazat pe {count} recenzii verificate",
+      "basedOnOneReview": "Bazat pe 1 recenzie verificată",
+      "basedOnDefault": "Bazat pe recenzii verificate",
+      "basedOnZero": "Bazat pe 0 recenzii"
+    }
   },
   "about": {
     "hero": {
@@ -166,7 +247,8 @@
     "states": {
       "loading": "Se incarca destinatiile...",
       "empty": "Nicio destinatie disponibila momentan."
-    }
+    },
+    "errorTitle": "Nu s-au putut încărca destinațiile."
   },
   "accommodation": {
     "hero": {
@@ -252,7 +334,72 @@
         "noRoomsSelected": "Nicio camera selectata inca. Apasa pe \"Adauga Camera\" la Pasul 1.",
         "freeCancellation": "Anulare gratuita cu pana la 48 de ore inainte de check-in",
         "instantConfirmation": "Confirmare instantanee din partea resortului"
+      },
+      "backToAll": "Înapoi la toate cazările",
+      "starLuxuryStay": "Sejur de lux {count} stele",
+      "viewAllPhotos": "Vezi toate fotografiile ({count})",
+      "starsLabel": "{count} Stele",
+      "decreaseNights": "Scade nopțile",
+      "increaseNights": "Crește nopțile",
+      "specialRequestsLabel": "Cerințe speciale (opțional)",
+      "specialRequestsPlaceholder": "Check-in târziu, decorațiuni lună de miere, cerințe alimentare...",
+      "roomType": "Tip cameră",
+      "mealPlan": "Regim masă",
+      "roomView": "Vedere cameră",
+      "maxLabel": "Max",
+      "selectRoomType": "Selectează tipul camerei",
+      "selectMealPlan": "Selectează regimul de masă",
+      "selectRoomView": "Selectează vederea camerei",
+      "removeRoom": "Elimină",
+      "errors": {
+        "addOneRoom": "Te rugăm să adaugi cel puțin o cameră înainte de confirmare.",
+        "selectRoomType": "Selectează tipul de cameră pentru Camera #{num}.",
+        "adultCapacity": "Camera #{num} ({name}) permite între 1 și {max} adulți.",
+        "negativeGuests": "Numărul de oaspeți pentru Camera #{num} nu poate fi negativ.",
+        "checkInTomorrow": "Data de check-in trebuie să fie începând de mâine.",
+        "fillGuestDetails": "Completează numele, e-mailul, WhatsApp și naționalitatea.",
+        "confirmSuccess": "Rezervare confirmată! Redirecționare către voucher...",
+        "confirmFallback": "Rezervarea a eșuat. Verifică datele sau contactează-ne."
       }
+    },
+    "filterBar": {
+      "filterLabel": "Filtru:",
+      "starsSuffix": "Stele",
+      "clear": "Șterge"
+    },
+    "bookingCard": {
+      "badge": "Rezervă sejurul",
+      "title": "Cerere & Rezervare",
+      "subtitle": "Cele mai bune tarife direct prin Concierge Bellevue Travel.",
+      "fullNameLabel": "Nume complet *",
+      "fullNamePlaceholder": "Maria Ionescu",
+      "emailLabel": "Adresă de e-mail *",
+      "emailPlaceholder": "maria@example.com",
+      "whatsappLabel": "WhatsApp *",
+      "whatsappPlaceholder": "+41 79 123",
+      "nationalityLabel": "Naționalitate",
+      "nationalityPlaceholder": "Țară",
+      "checkInLabel": "Check-in",
+      "nightsLabel": "Nopți",
+      "adultsLabel": "Adulți",
+      "childrenLabel": "Copii",
+      "sending": "Se trimite...",
+      "submit": "Trimite cererea de rezervare",
+      "fillRequiredError": "Te rugăm să completezi numele, e-mailul și numărul WhatsApp.",
+      "internationalFallback": "Internațional",
+      "successToast": "Cererea a fost trimisă! Redirecționare către confirmare...",
+      "errorToast": "Eroare la trimitere. Încearcă din nou sau contactează-ne pe WhatsApp."
+    },
+    "inquiryModal": {
+      "closeModal": "Închide fereastra",
+      "whatsappLabel": "WhatsApp / Telefon *",
+      "whatsappPlaceholder": "+41 79 123 4567",
+      "nationalityPlaceholder": "România / Elveția / etc.",
+      "checkInLabel": "Data check-in",
+      "submitting": "Se trimite...",
+      "submit": "Trimite cererea de rezervare",
+      "successToast": "Cerere trimisă cu succes! Redirecționare către confirmare...",
+      "errorToast": "Nu s-a putut trimite cererea. Încearcă din nou sau contactează-ne."
     }
   },
   "blog": {
@@ -323,7 +470,8 @@
       "subheading": "Calatoria ta, dincolo de obisnuit",
       "description": "De la minunile eterne ale civilizatiilor stravechi la farmecul captivant al Marii Rosii, descopera Egiptul prin calatorii deosebite create in jurul viselor tale.",
       "exploreTrips": "Exploreaza excursii",
-      "exploreDestinations": "Exploreaza destinatii"
+      "exploreDestinations": "Exploreaza destinatii",
+      "tagline": "Zile la recif, nopți în deșert"
     },
     "heroSearch": {
       "tabs": {
@@ -388,7 +536,8 @@
         "passengerSingular": "Pasager",
         "passengersPlural": "Pasageri",
         "submit": "Cauta Transferuri"
-      }
+      },
+      "searchButton": "Caută"
     },
     "topDestinations": {
       "heading": "Destinații de Top",
@@ -461,7 +610,10 @@
       "eyebrow": "FAQ",
       "heading": "Întrebări Frecvente",
       "subtitle": "Nu găsești ceea ce ai nevoie? Echipa noastră răspunde în câteva ore.",
-      "contactUs": "Contactați-Ne"
+      "contactUs": "Contactați-Ne",
+      "errorTitle": "Nu s-au putut încărca întrebările acum.",
+      "emptyTitle": "Nu au fost adăugate întrebări încă.",
+      "emptySubtitle": "Revino curând sau contactează-ne direct."
     },
     "reviews": {
       "eyebrow": "POVEȘTI DE CĂLĂTORI",
@@ -477,7 +629,12 @@
       "previousReviews": "Recenzii anterioare",
       "nextReviews": "Recenzii următoare",
       "goToSlide": "Mergi la diapozitivul {{number}}",
-      "basedOnDefault": "Bazat pe peste 2.300 de recenzii"
+      "basedOnDefault": "Bazat pe peste 2.300 de recenzii",
+      "errorTitle": "Nu s-au putut încărca recenziile acum",
+      "emptyTitle": "Încă nu există recenzii",
+      "errorSubtitle": "Te rugăm să încerci din nou în câteva momente.",
+      "emptySubtitle": "Fii primul călător care își împărtășește experiența cu Bellevue Travel.",
+      "retry": "Reîncearcă"
     },
     "categories": {
       "heading": "Categorii",
@@ -547,7 +704,10 @@
     "bookNow": "Rezerva Acum",
     "cartAriaLabel": "Vezi cosul de cumparaturi",
     "menuOpenAriaLabel": "Deschide meniul de navigare",
-    "menuCloseAriaLabel": "Inchide meniul de navigare"
+    "menuCloseAriaLabel": "Inchide meniul de navigare",
+    "mobileMenuAria": "Meniu de navigare mobil",
+    "menuLabel": "Meniu",
+    "whatsappConcierge": "Concierge WhatsApp"
   },
   "footer": {
     "tagline": "Calatorii exceptionale concepute in jurul visurilor tale, de la Marea Rosie la Nil.",
@@ -690,7 +850,8 @@
       "dollarGoesTotalLabel": "Pret total curs per scafandru",
       "dollarGoesTotalDesc": "Include toate componentele si detaliile de pret ale cursului",
       "dollarGoesAllIn": "PER SCAFANDRU • TOTUL INCLUS",
-      "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile si cursurile noastre."
+      "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile si cursurile noastre.",
+      "leadDiverInfo": "Informații scafandru principal"
     },
     "tabs": {
       "all": "Toate Cursurile",
@@ -698,6 +859,13 @@
       "core": "Certificari De Baza",
       "advanced": "Avansat & Salvare",
       "specialty": "Specialitate & Pro"
+    },
+    "filterLabels": {
+      "all": "Toate cursurile",
+      "beginner": "Începători",
+      "core": "Certificări de bază",
+      "advanced": "Avansat & Rescue",
+      "pro": "Specializări & Pro"
     }
   },
   "bookingSuccess": {
@@ -786,6 +954,28 @@
     "actions": {
       "chatWhatsApp": "Discutati cu Concierge pe WhatsApp",
       "defaultInquiry": "Buna ziua Bellevue Travel, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
+    },
+    "extra": {
+      "transactionId": "ID Tranzacție",
+      "refPrefix": "Ref #",
+      "roundTrip": "Dus-întors",
+      "oneWay": "Doar dus",
+      "atTime": "la",
+      "returnLabel": "Întoarcere:",
+      "confirmedStatus": "Confirmat",
+      "guests": "Oaspeți",
+      "adults": "Adulți",
+      "children": "Copii",
+      "primaryContact": "Contact principal",
+      "vipChauffeur": "Serviciu șofer VIP inclus",
+      "moreExcursion": "altă excursie",
+      "moreExcursions": "alte excursii",
+      "excursionsBooked": "Excursii rezervate",
+      "bookingTotal": "Total rezervare",
+      "onContact": "La cerere",
+      "registered": "Înregistrat",
+      "transactionLabel": "Tranzacție:",
+      "pending": "În așteptare"
     }
   },
   "transfers": {
@@ -856,7 +1046,8 @@
         "whatsapp": "WhatsApp",
         "viber": "Viber",
         "phone": "Apel Telefonic"
-      }
+      },
+      "countryCodeTitle": "Prefix țară"
     },
     "notes": {
       "heading": "Note și solicitări speciale",
@@ -899,7 +1090,11 @@
     "helpContact": {
       "title": "Aveti Nevoie de Coordonare Speciala sau Logistica de Grup?",
       "description": "Echipa noastra din Hurghada asigura convoaie VIP, calatorii inter-orase (Cairo, Luxor) si preluari urgente.",
-      "button": "Discutati cu Concierge-ul pe WhatsApp"
+      "button": "Discutati cu Concierge-ul pe WhatsApp",
+      "whatsappMessage": "Bună Bellevue Travel, am o întrebare despre un transfer de la aeroport.",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber",
+      "telegram": "Telegram"
     },
     "breadcrumbServices": "Servicii",
     "breadcrumbTransfers": "Transferuri",
@@ -915,7 +1110,20 @@
     "trust2Title": "Licențiat și asigurat",
     "trust2Desc": "Șoferi profesioniști și verificați.",
     "trust3Title": "Întâmpinare la sosiri",
-    "trust3Desc": "Panou cu nume la sosiri, ajutor la bagaje."
+    "trust3Desc": "Panou cu nume la sosiri, ajutor la bagaje.",
+    "grid": {
+      "eyebrow": "Transferuri",
+      "heading": "Transferuri confortabile de la aeroport & private",
+      "description": "Ajungeți relaxat. Șoferi licențiați, vehicule moderne cu aer condiționat și prețuri fixe de la aeroport până la destinație.",
+      "inquiryButton": "Solicită ofertă"
+    },
+    "card": {
+      "inquireNow": "Solicită"
+    },
+    "vehicle": {
+      "passengersRange": "{from} - {to} pasageri",
+      "upToPassengers": "Până la {to} pasageri"
+    }
   },
   "categoriesPage": {
     "title": "Explorează Egiptul după Categorii",
@@ -974,7 +1182,10 @@
       "tripTypes": "Tipuri de excursii",
       "allTrips": "Toate excursiile",
       "to": "La",
-      "search": "Caută"
+      "search": "Caută",
+      "minPlaceholder": "Min",
+      "maxPlaceholder": "Max",
+      "clearSearch": "Șterge căutarea"
     },
     "card": {
       "perPerson": "EUR / persoană",
@@ -987,7 +1198,8 @@
       "priceOnContact": "Preț disponibil la contact",
       "noReviewsYet": "Fără recenzii încă",
       "reviewsSingular": "Recenzie",
-      "reviewsPlural": "Recenzii"
+      "reviewsPlural": "Recenzii",
+      "tripSuffix": "Excursie"
     },
     "grid": {
       "noTrips": "Nicio excursie găsită",
@@ -1098,7 +1310,30 @@
     "faqHeading": "Intrebari Frecvente",
     "faqSubtitle": "Nu gasesti ce cauti? Echipa noastra raspunde in cateva ore.",
     "noTripFaqs": "Nu sunt disponibile inca intrebari frecvente specifice acestei excursii.",
-    "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile noastre."
+    "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile noastre.",
+    "notOperatingOn": "Indisponibil în",
+    "operatingDaysLabel": "Zile disponibile:",
+    "notOperatingToast": "\"{name}\" nu operează în {day}. Zile disponibile: {days}",
+    "codeLabel": "Cod:",
+    "sunSatSuffix": "(Dum - Sâm)",
+    "whatsapp": {
+      "greeting": "Bună Bellevue Travel! Doresc informații despre:",
+      "tripLabel": "Excursie:",
+      "typeLabel": "Tip:",
+      "dateLabel": "Dată:",
+      "notChosenYet": "Încă nealeasă",
+      "guestsLabel": "Oaspeți:",
+      "adults": "Adulți",
+      "children": "Copii",
+      "infants": "Bebeluși",
+      "privateTransferLabel": "Transfer privat:",
+      "extraServicesLabel": "Servicii extra:",
+      "closing": "Vă rog să îmi comunicați prețul complet și disponibilitatea.",
+      "priceInquiry": "Bună! Doresc să aflu prețul complet pentru \"{name}\" ({type}). Îmi puteți oferi detalii?"
+    },
+    "reviewsSection": {
+      "pageAria": "Pagina de recenzii"
+    }
   },
   "whyChooseUs": {
     "eyebrow": "PROMISIUNEA NOASTRA",
@@ -1240,7 +1475,14 @@
     "statusStep3Title": "Confirma cererea",
     "statusStep3Sub": "Aproba itinerariul",
     "statusStep4Title": "Bilet emis",
-    "statusStep4Sub": "In 24 de ore"
+    "statusStep4Sub": "In 24 de ore",
+    "domesticEgypt": "Intern / Egipt",
+    "removePassenger": "Elimină pasager",
+    "removeBaggage": "Elimină bagaj",
+    "autoLabel": "Auto",
+    "origCode": "ORIG",
+    "destCode": "DEST",
+    "kgUnit": "kg"
   },
   "cartPage": {
     "breadcrumbHome": "Acasa",
@@ -1295,7 +1537,35 @@
     "bookingFormPageDesc": "Introduceți datele oaspetelui principal și detaliile de preluare de la hotel pentru a confirma itinerariul.",
     "backToCart": "Înapoi la coș",
     "continueToPayment": "Continua la Plata cu Cardul",
-    "secureCardCheckout": "Platiti in siguranta cu cardul pe site-ul nostru prin PayPal."
+    "secureCardCheckout": "Platiti in siguranta cu cardul pe site-ul nostru prin PayPal.",
+    "emptyError": "Coșul tău este gol.",
+    "invalidName": "Te rugăm să introduci numele și prenumele complet.",
+    "invalidEmail": "Te rugăm să introduci o adresă de e-mail validă.",
+    "invalidPhone": "Te rugăm să introduci un număr de telefon sau WhatsApp valid.",
+    "invalidNationality": "Te rugăm să indici naționalitatea.",
+    "invalidHotel": "Te rugăm să specifici hotelul sau locul de preluare.",
+    "invalidDateForItem": "Selectează o dată validă de plecare pentru \"{name}\".",
+    "notOperatingForItem": "\"{name}\" nu operează în {day}. Zile disponibile: {days}. Alege o dată validă în coș.",
+    "oneAdultForItem": "Este necesar cel puțin un adult pentru \"{name}\".",
+    "bookingSubmitted": "Rezervarea a fost trimisă cu succes!",
+    "bookingSubmittedTitle": "Rezervarea a fost trimisă cu succes!",
+    "redirectingShort": "Redirecționare către confirmare...",
+    "bookingFailed": "Rezervarea a eșuat. Verifică datele și încearcă din nou.",
+    "operatingWarning": "Una sau mai multe excursii din coș au date în care nu operează. Alege o zi validă înainte de confirmare.",
+    "redirectingConfirmation": "Redirecționare către confirmare...",
+    "preparingPayment": "Se pregătește plata securizată cu cardul...",
+    "tripSingular": "Excursie",
+    "tripPlural": "Excursii",
+    "onContactNotice": "Rezervarea include excursii cu preț la cerere. Poți finaliza acum, iar echipa noastră va confirma prețul final pe WhatsApp.",
+    "partialEstimatedTotal": "Total estimat parțial",
+    "plusContact": "+ La cerere",
+    "freeCancellationNote": "Anulare gratuită cu până la 24h înainte de plecare. Fără taxe de rezervare.",
+    "codeLabel": "Cod:",
+    "notOperatingOnItem": "Nu operează în {day}. Zile disponibile:",
+    "decreaseAria": "Scade",
+    "increaseAria": "Crește",
+    "whatsappHeader": "Bună Bellevue Travel! Am excursii în coș cu preț la cerere:",
+    "whatsappFooter": "Vă rog să îmi comunicați prețul total confirmat pentru rezervare."
   },
   "paymentPage": {
     "breadcrumbHome": "Acasa",
@@ -1327,6 +1597,14 @@
     "reference": "Referinta",
     "guest": "Client Principal",
     "amountDue": "Suma Totala de Plata",
-    "verifiedByServer": "Suma finala verificata de server. Confirmare imediata dupa plata."
+    "verifiedByServer": "Suma finala verificata de server. Confirmare imediata dupa plata.",
+    "card": {
+      "paypalCheckout": "Plată cu cardul prin PayPal",
+      "fullNameOnCard": "Numele de pe card",
+      "debitOrCredit": "Debit sau Credit",
+      "cardNumber": "Număr card",
+      "expiryPlaceholder": "LL / AA",
+      "cvvPlaceholder": "CVV"
+    }
   }
 }

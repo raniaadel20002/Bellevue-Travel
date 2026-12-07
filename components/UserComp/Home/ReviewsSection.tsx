@@ -141,14 +141,10 @@ export default function ReviewsSection() {
           <div className="bg-white rounded-[20px] p-8 sm:p-10 text-center border border-slate-200/70 mb-8 space-y-2">
             <FiMessageSquare className="w-8 h-8 text-[#1A3399] mx-auto" />
             <p className="font-heading text-xl font-bold text-[#101C49]">
-              {isError
-                ? "Unable to load reviews right now"
-                : "No reviews yet"}
+              {isError ? rDict.errorTitle : rDict.emptyTitle}
             </p>
             <p className="text-xs sm:text-sm text-[#5B6580]">
-              {isError
-                ? "Please try again in a moment."
-                : "Be the first traveler to share your experience with Bellevue Travel."}
+              {isError ? rDict.errorSubtitle : rDict.emptySubtitle}
             </p>
             {isError && (
               <button
@@ -156,7 +152,7 @@ export default function ReviewsSection() {
                 onClick={() => refetch()}
                 className="mt-2 px-5 py-2 rounded-full bg-[#1A3399] text-white text-xs font-semibold cursor-pointer"
               >
-                Retry
+                {rDict.retry}
               </button>
             )}
           </div>
@@ -188,7 +184,7 @@ export default function ReviewsSection() {
                       key={idx}
                       type="button"
                       onClick={() => setSlideIndex(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
+                      aria-label={`${rDict.goToSlide} ${idx + 1}`}
                       className={`transition-all duration-300 rounded-full cursor-pointer ${
                         activeSlideIndex === idx
                           ? "w-7 h-2 bg-[#101C49]"

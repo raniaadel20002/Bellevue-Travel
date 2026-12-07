@@ -65,8 +65,7 @@ export default function TransfersSection() {
           {/* Desktop Right Side: Precise Text Design matching reference */}
           <div className="hidden lg:flex relative z-10 w-[50%] xl:w-[48%] ml-auto p-10 lg:p-12 xl:p-14 flex-col justify-center">
             <h2 className="font-[family-name:var(--font-heading)] text-3xl lg:text-[42px] xl:text-[48px] font-bold text-white leading-[1.12] mb-4 max-w-[620px]">
-              <span className="block">Premium Transfers, Wherever</span>
-              <span className="block">You Go</span>
+              {t.heading}
             </h2>
 
             <p className="font-sans text-sm sm:text-base text-white/85 font-normal leading-relaxed mb-8 max-w-[560px]">
@@ -111,8 +110,7 @@ export default function TransfersSection() {
             {/* Bottom: Text & Full-Width Stacked Buttons */}
             <div className="p-6 sm:p-8 pt-0 flex flex-col">
               <h2 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-[1.18] mb-3 sm:mb-4">
-                <span className="block">Premium Transfers,</span>
-                <span className="block">Wherever You Go</span>
+                {t.heading}
               </h2>
 
               <p className="font-sans text-xs sm:text-sm md:text-base text-white/85 font-normal leading-relaxed mb-6 sm:mb-8">

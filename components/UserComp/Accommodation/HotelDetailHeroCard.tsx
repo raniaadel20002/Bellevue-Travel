@@ -97,7 +97,7 @@ export default function HotelDetailHeroCard({
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-xs sm:text-sm font-semibold text-[#101C49]">
-                  {starCount} Stars
+                  {t.starsLabel.replace("{count}", String(starCount))}
                 </span>
                 <div className="flex items-center gap-0.5 text-[#FDE61A]">
                   {Array.from({ length: starCount }).map((_, i) => (
@@ -152,7 +152,7 @@ export default function HotelDetailHeroCard({
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="Previous photo"
+                    aria-label={dictionary.common.previousImage}
                     className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#101C49] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
                   >
                     <FiChevronLeft className="w-5 h-5" />
@@ -160,7 +160,7 @@ export default function HotelDetailHeroCard({
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="Next photo"
+                    aria-label={dictionary.common.nextImage}
                     className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#101C49] flex items-center justify-center backdrop-blur-xs transition-all shadow-md z-10 cursor-pointer"
                   >
                     <FiChevronRight className="w-5 h-5" />

@@ -25,7 +25,9 @@ export default function HotelInquiryModal({
   onClose,
 }: HotelInquiryModalProps) {
   const router = useRouter();
-  const { locale } = useLocale();
+  const { locale, dictionary } = useLocale();
+  const bc = dictionary.accommodation.bookingCard;
+  const im = dictionary.accommodation.inquiryModal;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsApp, setWhatsApp] = useState("");
@@ -58,7 +60,7 @@ export default function HotelInquiryModal({
     e.preventDefault();
 
     if (!name.trim() || !email.trim() || !whatsApp.trim()) {
-      toast.error("Please fill in your name, email, and WhatsApp number.");
+      toast.error(bc.fillRequiredError);
       return;
     }
 
@@ -68,7 +70,7 @@ export default function HotelInquiryModal({
         name: name.trim(),
         email: email.trim(),
         whatsApp: whatsApp.trim(),
-        nationality: nationality.trim() || "International",
+        nationality: nationality.trim() || bc.internationalFallback,
         adults: Math.max(1, adults),
         children: Math.max(0, children),
         infants: 0,
@@ -86,9 +88,7 @@ export default function HotelInquiryModal({
         ],
       });
 
-      toast.success(
-        "Inquiry submitted successfully! Redirecting to confirmation voucher..."
-      );
+      toast.success(im.successToast);
       onClose();
 
       const params = new URLSearchParams({
@@ -105,7 +105,7 @@ export default function HotelInquiryModal({
       });
       router.push(`/${locale}/booking-success?${params.toString()}`);
     } catch {
-      toast.error("Failed to submit inquiry. Please try again or contact us directly.");
+      toast.error(im.errorToast);
     }
   };
 
@@ -128,7 +128,7 @@ export default function HotelInquiryModal({
             type="button"
             onClick={onClose}
             className="absolute top-3 right-3 p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors cursor-pointer"
-            aria-label="Close modal"
+            aria-label={im.closeModal}
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -147,27 +147,27 @@ export default function HotelInquiryModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                Full Name *
+                {bc.fullNameLabel}
               </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Jane Doe"
+                placeholder={bc.fullNamePlaceholder}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
               />
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                Email Address *
+                {bc.emailLabel}
               </label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="jane@example.com"
+                placeholder={bc.emailPlaceholder}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
               />
             </div>
@@ -176,26 +176,26 @@ export default function HotelInquiryModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                WhatsApp / Phone *
+                {im.whatsappLabel}
               </label>
               <input
                 type="tel"
                 required
                 value={whatsApp}
                 onChange={(e) => setWhatsApp(e.target.value)}
-                placeholder="+41 79 123 4567"
+                placeholder={im.whatsappPlaceholder}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
               />
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                Nationality
+                {bc.nationalityLabel}
               </label>
               <input
                 type="text"
                 value={nationality}
                 onChange={(e) => setNationality(e.target.value)}
-                placeholder="Swiss / German / etc."
+                placeholder={im.nationalityPlaceholder}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
               />
             </div>
@@ -205,7 +205,7 @@ export default function HotelInquiryModal({
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1 flex items-center gap-1">
                 <FiCalendar className="w-3.5 h-3.5 text-[#FDE61A]" />
-                Check-in Date
+                {im.checkInLabel}
               </label>
               <input
                 type="date"
@@ -216,7 +216,7 @@ export default function HotelInquiryModal({
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                Nights
+                {bc.nightsLabel}
               </label>
               <input
                 type="number"
@@ -233,7 +233,7 @@ export default function HotelInquiryModal({
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1 flex items-center gap-1">
                 <FiUsers className="w-3.5 h-3.5 text-[#FDE61A]" />
-                Adults
+                {bc.adultsLabel}
               </label>
               <input
                 type="number"
@@ -246,7 +246,7 @@ export default function HotelInquiryModal({
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
-                Children
+                {bc.childrenLabel}
               </label>
               <input
                 type="number"
@@ -266,11 +266,11 @@ export default function HotelInquiryModal({
               className="w-full bg-[#101C49] hover:bg-[#FDE61A] hover:text-[#101C49] text-white font-sans font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {createBookingMutation.isPending ? (
-                <span>Submitting Inquiry...</span>
+                <span>{im.submitting}</span>
               ) : (
                 <>
                   <FiCheck className="w-4 h-4" />
-                  <span>Send Reservation Inquiry</span>
+                  <span>{im.submit}</span>
                 </>
               )}
             </button>

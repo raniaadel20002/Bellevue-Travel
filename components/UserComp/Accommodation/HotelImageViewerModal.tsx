@@ -8,6 +8,7 @@ import {
   FiChevronRight,
   FiMaximize2,
 } from "react-icons/fi";
+import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface HotelImageViewerModalProps {
   images: string[];
@@ -24,6 +25,8 @@ export default function HotelImageViewerModal({
   onClose,
   hotelName,
 }: HotelImageViewerModalProps) {
+  const { dictionary } = useLocale();
+  const tc = dictionary.common;
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
@@ -103,7 +106,7 @@ export default function HotelImageViewerModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Image gallery viewer"
+      aria-label={tc.imageGalleryViewer}
       onClick={onClose}
       className="fixed inset-0 z-50 flex flex-col justify-between bg-black/92 backdrop-blur-md select-none transition-all duration-300"
     >
@@ -127,7 +130,7 @@ export default function HotelImageViewerModal({
           type="button"
           onClick={onClose}
           className="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
-          aria-label="Close viewer"
+          aria-label={tc.closeViewer}
         >
           <FiX className="w-5 h-5" />
         </button>
@@ -147,7 +150,7 @@ export default function HotelImageViewerModal({
             type="button"
             onClick={handlePrev}
             className="absolute left-3 sm:left-6 z-20 p-3 sm:p-3.5 rounded-full bg-white/15 hover:bg-white/30 text-white transition-all cursor-pointer backdrop-blur-xs hover:scale-105"
-            aria-label="Previous image"
+            aria-label={tc.previousImage}
           >
             <FiChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
@@ -157,7 +160,7 @@ export default function HotelImageViewerModal({
         <div className="relative w-full h-full max-h-[72vh] max-w-5xl flex items-center justify-center">
           <Image
             src={currentImage}
-            alt={hotelName || `Photo ${currentIndex + 1}`}
+            alt={hotelName || `${tc.photo} ${currentIndex + 1}`}
             fill
             sizes="100vw"
             priority
@@ -171,7 +174,7 @@ export default function HotelImageViewerModal({
             type="button"
             onClick={handleNext}
             className="absolute right-3 sm:right-6 z-20 p-3 sm:p-3.5 rounded-full bg-white/15 hover:bg-white/30 text-white transition-all cursor-pointer backdrop-blur-xs hover:scale-105"
-            aria-label="Next image"
+            aria-label={tc.nextImage}
           >
             <FiChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
@@ -194,11 +197,11 @@ export default function HotelImageViewerModal({
                   ? "border-[#FDE61A] scale-105 shadow-md shadow-black/50"
                   : "border-transparent opacity-60 hover:opacity-100"
                   }`}
-                aria-label={`Jump to photo ${idx + 1}`}
+                aria-label={`${tc.jumpToPhoto} ${idx + 1}`}
               >
                 <Image
                   src={src}
-                  alt={`Thumbnail ${idx + 1}`}
+                  alt={`${tc.thumbnail} ${idx + 1}`}
                   fill
                   sizes="80px"
                   className="object-cover"

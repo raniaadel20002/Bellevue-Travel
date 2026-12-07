@@ -10,7 +10,88 @@
     "search": "Search",
     "bookNow": "Book Now",
     "learnMore": "Learn More",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "closeDialog": "Close dialog",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "goToPage": "Go to page",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "closeViewer": "Close viewer",
+    "imageGalleryViewer": "Image gallery viewer",
+    "photo": "Photo",
+    "thumbnail": "Thumbnail",
+    "jumpToPhoto": "Jump to photo",
+    "viewPhoto": "View photo",
+    "breadcrumb": "Breadcrumb",
+    "tryAgain": "Try Again",
+    "chatOnWhatsApp": "Chat on WhatsApp",
+    "selectLanguage": "Select Language",
+    "availableLanguages": "Available languages",
+    "currentLanguage": "Current language",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": [
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa"
+    ],
+    "datePicker": {
+      "selectOperatingDate": "Select operating date",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "notOperatingOn": "Not operating on",
+      "pastDate": "Past date",
+      "selectDate": "Select",
+      "operatingSchedule": "Operating schedule:"
+    },
+    "notFound": {
+      "backToHome": "Back to Home",
+      "badge": "404 - Page Not Found",
+      "title": "The page you requested could not be found",
+      "description": "The link you followed may be broken, or the page may have been removed. Explore our popular sections below or return to the home page.",
+      "returnHome": "Return Home",
+      "exploreTrips": "Explore Trips",
+      "popularTitle": "Popular Destinations & Services",
+      "copyright": "© 2026 Bellevue Travel. All rights reserved."
+    },
+    "reviewModal": {
+      "title": "Write a Review",
+      "subtitle": "Share your experience with future travelers",
+      "fullNameLabel": "Your Full Name *",
+      "fullNamePlaceholder": "e.g. Hassan El-Sayed",
+      "emailLabel": "Your E-mail *",
+      "emailPlaceholder": "info@example.com",
+      "ratingLabel": "Rating",
+      "rateStar": "Rate {count} stars",
+      "detailsLabel": "Review Details",
+      "detailsPlaceholder": "Write your review...",
+      "cancel": "Cancel",
+      "submit": "Submit Review",
+      "fillRequired": "Please fill in all required fields.",
+      "submitSuccess": "Thank you! Your review has been submitted successfully.",
+      "submitError": "Failed to submit review. Please try again.",
+      "basedOnReviews": "Based on {count} verified traveler reviews",
+      "basedOnOneReview": "Based on 1 verified traveler review",
+      "basedOnDefault": "Based on verified traveler reviews",
+      "basedOnZero": "Based on 0 reviews"
+    }
   },
   "about": {
     "hero": {
@@ -166,7 +247,8 @@
     "states": {
       "loading": "Loading destinations...",
       "empty": "No destinations available at the moment."
-    }
+    },
+    "errorTitle": "Unable to load destinations."
   },
   "accommodation": {
     "hero": {
@@ -252,7 +334,72 @@
         "noRoomsSelected": "No rooms selected yet. Click \"Add Room\" in Step 1.",
         "freeCancellation": "Free cancellation up to 48 hours before check-in",
         "instantConfirmation": "Instant resort confirmation"
+      },
+      "backToAll": "Back to All Accommodations",
+      "starLuxuryStay": "{count}-Star Luxury Stay",
+      "viewAllPhotos": "View All Photos ({count})",
+      "starsLabel": "{count} Stars",
+      "decreaseNights": "Decrease nights",
+      "increaseNights": "Increase nights",
+      "specialRequestsLabel": "Special requests (optional)",
+      "specialRequestsPlaceholder": "Late check-in, honeymoon decoration, dietary needs...",
+      "roomType": "Room Type",
+      "mealPlan": "Meal Plan",
+      "roomView": "Room View",
+      "maxLabel": "Max",
+      "selectRoomType": "Select room type",
+      "selectMealPlan": "Select meal plan",
+      "selectRoomView": "Select room view",
+      "removeRoom": "Remove",
+      "errors": {
+        "addOneRoom": "Please add at least one room before confirming your stay.",
+        "selectRoomType": "Please select a room type for Room #{num}.",
+        "adultCapacity": "Room #{num} ({name}) allows 1 to {max} adults.",
+        "negativeGuests": "Guest counts for Room #{num} cannot be negative.",
+        "checkInTomorrow": "Check-in date must be from tomorrow onwards.",
+        "fillGuestDetails": "Please fill in your name, email, WhatsApp, and nationality.",
+        "confirmSuccess": "Reservation confirmed! Redirecting to confirmation voucher...",
+        "confirmFallback": "Failed to submit reservation. Please verify your details or contact us."
       }
+    },
+    "filterBar": {
+      "filterLabel": "Filter:",
+      "starsSuffix": "Stars",
+      "clear": "Clear"
+    },
+    "bookingCard": {
+      "badge": "Reserve Your Stay",
+      "title": "Inquire & Book",
+      "subtitle": "Best rates guaranteed directly with Bellevue Travel Concierge.",
+      "fullNameLabel": "Full Name *",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailLabel": "Email Address *",
+      "emailPlaceholder": "jane@example.com",
+      "whatsappLabel": "WhatsApp *",
+      "whatsappPlaceholder": "+41 79 123",
+      "nationalityLabel": "Nationality",
+      "nationalityPlaceholder": "Country",
+      "checkInLabel": "Check-in",
+      "nightsLabel": "Nights",
+      "adultsLabel": "Adults",
+      "childrenLabel": "Children",
+      "sending": "Sending Inquiry...",
+      "submit": "Send Reservation Request",
+      "fillRequiredError": "Please fill in your name, email, and WhatsApp number.",
+      "internationalFallback": "International",
+      "successToast": "Reservation inquiry sent! Redirecting to confirmation voucher...",
+      "errorToast": "Failed to submit inquiry. Please try again or reach out on WhatsApp."
+    },
+    "inquiryModal": {
+      "closeModal": "Close modal",
+      "whatsappLabel": "WhatsApp / Phone *",
+      "whatsappPlaceholder": "+41 79 123 4567",
+      "nationalityPlaceholder": "Swiss / German / etc.",
+      "checkInLabel": "Check-in Date",
+      "submitting": "Submitting Inquiry...",
+      "submit": "Send Reservation Inquiry",
+      "successToast": "Inquiry submitted successfully! Redirecting to confirmation voucher...",
+      "errorToast": "Failed to submit inquiry. Please try again or contact us directly."
     }
   },
   "blog": {
@@ -322,7 +469,8 @@
       "subheading": "Your Journey, Beyond Ordinary",
       "description": "From the timeless wonders of ancient civilizations to the breathtaking beauty of the Red Sea, discover Egypt through exceptional journeys crafted around your dreams.",
       "exploreTrips": "Explore Trips",
-      "exploreDestinations": "Explore Destinations"
+      "exploreDestinations": "Explore Destinations",
+      "tagline": "Reef Days, Desert Nights"
     },
     "heroSearch": {
       "tabs": {
@@ -387,7 +535,8 @@
         "passengerSingular": "Passenger",
         "passengersPlural": "Passengers",
         "submit": "Search Transfers"
-      }
+      },
+      "searchButton": "Search"
     },
     "topDestinations": {
       "heading": "Top Destinations",
@@ -460,7 +609,10 @@
       "eyebrow": "FAQ",
       "heading": "Frequently Asked Questions",
       "subtitle": "Can't find what you need? Our team replies within a few hours.",
-      "contactUs": "Contact Us"
+      "contactUs": "Contact Us",
+      "errorTitle": "Unable to load questions at this time.",
+      "emptyTitle": "No questions have been added yet.",
+      "emptySubtitle": "Check back soon or reach out to us directly."
     },
     "reviews": {
       "eyebrow": "TRAVELER STORIES",
@@ -476,7 +628,12 @@
       "previousReviews": "Previous reviews",
       "nextReviews": "Next reviews",
       "goToSlide": "Go to slide {{number}}",
-      "basedOnDefault": "Based on 2,300+ reviews"
+      "basedOnDefault": "Based on 2,300+ reviews",
+      "errorTitle": "Unable to load reviews right now",
+      "emptyTitle": "No reviews yet",
+      "errorSubtitle": "Please try again in a moment.",
+      "emptySubtitle": "Be the first traveler to share your experience with Bellevue Travel.",
+      "retry": "Retry"
     },
     "categories": {
       "heading": "Categories",
@@ -545,7 +702,10 @@
     "bookNow": "Book Now",
     "cartAriaLabel": "View shopping cart",
     "menuOpenAriaLabel": "Open navigation menu",
-    "menuCloseAriaLabel": "Close navigation menu"
+    "menuCloseAriaLabel": "Close navigation menu",
+    "mobileMenuAria": "Mobile Navigation Menu",
+    "menuLabel": "Menu",
+    "whatsappConcierge": "WhatsApp Concierge"
   },
   "footer": {
     "tagline": "Exceptional journeys crafted around your dreams, from the Red Sea to the Nile.",
@@ -688,7 +848,8 @@
       "dollarGoesTotalLabel": "Total Course Price per Diver",
       "dollarGoesTotalDesc": "Includes all diving tools, official PADI/SSI certification fees, instructor coaching & Red Sea park taxes",
       "dollarGoesAllIn": "PER DIVER • ALL-IN",
-      "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses."
+      "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses.",
+      "leadDiverInfo": "Lead Diver Information"
     },
     "tabs": {
       "all": "All Courses",
@@ -696,6 +857,13 @@
       "core": "Core Certifications",
       "advanced": "Advanced & Rescue",
       "specialty": "Specialty & Pro"
+    },
+    "filterLabels": {
+      "all": "All Courses",
+      "beginner": "First-Time & Beginner",
+      "core": "Core Certifications",
+      "advanced": "Advanced & Rescue",
+      "pro": "Specialty & Pro"
     }
   },
   "bookingSuccess": {
@@ -784,6 +952,28 @@
     "actions": {
       "chatWhatsApp": "Chat with Concierge on WhatsApp",
       "defaultInquiry": "Hello Bellevue Travel, I just completed a booking inquiry for \"{title}\". Could you please confirm my reservation details?"
+    },
+    "extra": {
+      "transactionId": "Transaction ID",
+      "refPrefix": "Ref #",
+      "roundTrip": "Round Trip",
+      "oneWay": "One Way",
+      "atTime": "at",
+      "returnLabel": "Return:",
+      "confirmedStatus": "Confirmed",
+      "guests": "Guests",
+      "adults": "Adults",
+      "children": "Children",
+      "primaryContact": "Primary Contact",
+      "vipChauffeur": "VIP Chauffeur Service Included",
+      "moreExcursion": "more excursion",
+      "moreExcursions": "more excursions",
+      "excursionsBooked": "Excursions Booked",
+      "bookingTotal": "Booking Total",
+      "onContact": "On Contact",
+      "registered": "Registered",
+      "transactionLabel": "Transaction:",
+      "pending": "Pending"
     }
   },
   "transfers": {
@@ -854,7 +1044,8 @@
         "whatsapp": "WhatsApp",
         "viber": "Viber",
         "phone": "Phone Call"
-      }
+      },
+      "countryCodeTitle": "Country Phone Code"
     },
     "notes": {
       "heading": "Notes & Special Requests",
@@ -897,7 +1088,11 @@
     "helpContact": {
       "title": "Need Custom Coordination or Group Logistics?",
       "description": "Our Red Sea desk assists with VIP convoys, inter-city travel (Cairo, Luxor), and last-minute airport pickups.",
-      "button": "Chat with Concierge on WhatsApp"
+      "button": "Chat with Concierge on WhatsApp",
+      "whatsappMessage": "Hello Bellevue Travel, I have an inquiry about airport transfer.",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber",
+      "telegram": "Telegram"
     },
     "breadcrumbServices": "Services",
     "breadcrumbTransfers": "Transfers",
@@ -913,7 +1108,20 @@
     "trust2Title": "Licensed & insured",
     "trust2Desc": "Professional, vetted drivers.",
     "trust3Title": "Meet & greet",
-    "trust3Desc": "Name board at arrivals, help with bags."
+    "trust3Desc": "Name board at arrivals, help with bags.",
+    "grid": {
+      "eyebrow": "Transfers",
+      "heading": "Comfortable Airport & Private Transfers",
+      "description": "Arrive relaxed. Licensed drivers, modern air-conditioned vehicles and fixed prices from airport pickups to inter-city rides.",
+      "inquiryButton": "Inquiry Service"
+    },
+    "card": {
+      "inquireNow": "Inquire Now"
+    },
+    "vehicle": {
+      "passengersRange": "{from} - {to} passengers",
+      "upToPassengers": "Up to {to} passengers"
+    }
   },
   "categoriesPage": {
     "title": "Explore Egypt by Category",
@@ -972,7 +1180,10 @@
       "tripTypes": "Trip Types",
       "allTrips": "All Trips",
       "to": "To",
-      "search": "Search"
+      "search": "Search",
+      "minPlaceholder": "Min",
+      "maxPlaceholder": "Max",
+      "clearSearch": "Clear search"
     },
     "card": {
       "perPerson": "EUR / person",
@@ -985,7 +1196,8 @@
       "priceOnContact": "Price available on contact",
       "noReviewsYet": "No reviews yet",
       "reviewsSingular": "Review",
-      "reviewsPlural": "Reviews"
+      "reviewsPlural": "Reviews",
+      "tripSuffix": "Trip"
     },
     "grid": {
       "noTrips": "No trips found",
@@ -1096,7 +1308,30 @@
     "faqHeading": "Frequently Asked Questions",
     "faqSubtitle": "Can't find what you need? Our team replies within a few hours.",
     "noTripFaqs": "No trip-specific FAQs are available yet.",
-    "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses."
+    "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses.",
+    "notOperatingOn": "Not operating on",
+    "operatingDaysLabel": "Operating days:",
+    "notOperatingToast": "\"{name}\" is not operating on {day}. Available days: {days}",
+    "codeLabel": "Code:",
+    "sunSatSuffix": "(Sun - Sat)",
+    "whatsapp": {
+      "greeting": "Hello Bellevue Travel! I would like to inquire about:",
+      "tripLabel": "Trip:",
+      "typeLabel": "Type:",
+      "dateLabel": "Date:",
+      "notChosenYet": "Not chosen yet",
+      "guestsLabel": "Guests:",
+      "adults": "Adults",
+      "children": "Children",
+      "infants": "Infants",
+      "privateTransferLabel": "Private Transfer:",
+      "extraServicesLabel": "Extra Services:",
+      "closing": "Please let me know the full price and availability details.",
+      "priceInquiry": "Hello! I would like to inquire about the full price for \"{name}\" ({type}). Could you please provide details?"
+    },
+    "reviewsSection": {
+      "pageAria": "Reviews page"
+    }
   },
   "whyChooseUs": {
     "eyebrow": "OUR PROMISE",
@@ -1238,7 +1473,14 @@
     "statusStep3Title": "Confirm request",
     "statusStep3Sub": "Approve itinerary",
     "statusStep4Title": "E-ticket issued",
-    "statusStep4Sub": "Within 24h"
+    "statusStep4Sub": "Within 24h",
+    "domesticEgypt": "Domestic / Egypt",
+    "removePassenger": "Remove passenger",
+    "removeBaggage": "Remove baggage",
+    "autoLabel": "Auto",
+    "origCode": "ORIG",
+    "destCode": "DEST",
+    "kgUnit": "kg"
   },
   "cartPage": {
     "breadcrumbHome": "Home",
@@ -1293,7 +1535,35 @@
     "bookingFormPageDesc": "Enter your lead guest and hotel pickup details to confirm your itinerary and dispatch your booking voucher.",
     "backToCart": "Back to Cart",
     "continueToPayment": "Continue to Card Payment",
-    "secureCardCheckout": "Pay securely by card on our website via PayPal."
+    "secureCardCheckout": "Pay securely by card on our website via PayPal.",
+    "emptyError": "Your cart is empty.",
+    "invalidName": "Please enter your full first and last name.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPhone": "Please enter a valid phone or WhatsApp number.",
+    "invalidNationality": "Please provide your nationality.",
+    "invalidHotel": "Please specify your hotel or pickup accommodation.",
+    "invalidDateForItem": "Please select a valid departure date for \"{name}\".",
+    "notOperatingForItem": "\"{name}\" does not operate on {day}. Available days: {days}. Please choose an operating date in your cart.",
+    "oneAdultForItem": "At least one adult is required for \"{name}\".",
+    "bookingSubmitted": "Booking submitted successfully!",
+    "bookingSubmittedTitle": "Booking Submitted Successfully!",
+    "redirectingShort": "Redirecting to your booking confirmation...",
+    "bookingFailed": "Failed to complete booking. Please review your details and try again.",
+    "operatingWarning": "One or more excursions in your cart are set to dates they do not operate. Please choose an operating day in your cart before confirming your booking.",
+    "redirectingConfirmation": "Redirecting to confirmation...",
+    "preparingPayment": "Preparing secure card payment...",
+    "tripSingular": "Trip",
+    "tripPlural": "Trips",
+    "onContactNotice": "Booking includes excursions with price available on contact. You can complete your booking now, and our concierge team will confirm the full final price with you via WhatsApp.",
+    "partialEstimatedTotal": "Partial Estimated Total",
+    "plusContact": "+ Contact",
+    "freeCancellationNote": "Free cancellation up to 24h before departure. No booking fees.",
+    "codeLabel": "Code:",
+    "notOperatingOnItem": "Not operating on {day}. Operating days:",
+    "decreaseAria": "Decrease",
+    "increaseAria": "Increase",
+    "whatsappHeader": "Hello Bellevue Travel! I have excursions in my booking cart with 'Price on contact':",
+    "whatsappFooter": "Please let me know the full confirmed price for my booking."
   },
   "paymentPage": {
     "breadcrumbHome": "Home",
@@ -1325,6 +1595,14 @@
     "reference": "Booking Reference",
     "guest": "Lead Guest",
     "amountDue": "Total Amount Due",
-    "verifiedByServer": "Final amount verified by server. Instant booking confirmation upon payment."
+    "verifiedByServer": "Final amount verified by server. Instant booking confirmation upon payment.",
+    "card": {
+      "paypalCheckout": "PayPal Card Checkout",
+      "fullNameOnCard": "Full name on card",
+      "debitOrCredit": "Debit or Credit",
+      "cardNumber": "Card number",
+      "expiryPlaceholder": "MM / YY",
+      "cvvPlaceholder": "CVV"
+    }
   }
 }

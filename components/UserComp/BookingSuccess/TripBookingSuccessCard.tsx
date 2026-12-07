@@ -39,17 +39,18 @@ export default function TripBookingSuccessCard({
   const { dictionary: dict } = useLocale();
   const shouldReduce = useReducedMotion();
   const t = dict.bookingSuccess.trip;
+  const ex = dict.bookingSuccess.extra;
 
   const travelersText = t.travelers.replace("{count}", String(travelersCount));
   const numericTripsCount = Number(tripsCount) || 1;
   const displayTitle =
     numericTripsCount > 1
-      ? `${tripTitle} (+${numericTripsCount - 1} more excursion${numericTripsCount > 2 ? "s" : ""})`
+      ? `${tripTitle} (+${numericTripsCount - 1} ${numericTripsCount > 2 ? ex.moreExcursions : ex.moreExcursion})`
       : tripTitle;
 
   const badgeLabel =
     numericTripsCount > 1
-      ? `${numericTripsCount} Excursions Booked`
+      ? `${numericTripsCount} ${ex.excursionsBooked}`
       : isPrivate
         ? t.badgePrivate
         : t.badgeGroup;
@@ -116,19 +117,19 @@ export default function TripBookingSuccessCard({
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
           <FiDollarSign className="w-4 h-4 text-[#FDE61A] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
-            Booking Total
+            {ex.bookingTotal}
           </span>
           <span className="font-bold text-xs sm:text-sm text-[#101C49] block truncate">
             {totalAmount ? (
               onContact ? (
-                `€${totalAmount} + Contact`
+                `€${totalAmount} ${dict.cartPage.plusContact}`
               ) : (
                 `€${totalAmount}`
               )
             ) : onContact ? (
-              "On Contact"
+              ex.onContact
             ) : (
-              "Registered"
+              ex.registered
             )}
           </span>
         </div>
@@ -142,13 +143,13 @@ export default function TripBookingSuccessCard({
               {paymentStatus}
             </span>
             {bookingRef && (
-              <span className="text-white/80 font-mono">Ref: {bookingRef}</span>
+              <span className="text-white/80 font-mono">{ex.refPrefix}{bookingRef}</span>
             )}
           </div>
           <div className="flex items-center gap-4 text-white/85">
             {captureId && (
               <span className="font-mono text-[11px]">
-                Transaction: {captureId}
+                {ex.transactionLabel} {captureId}
               </span>
             )}
             {totalAmount && (
