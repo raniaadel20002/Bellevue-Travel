@@ -22,8 +22,8 @@ export default function HomePage() {
       <TopDestinationsSection />
       <DivingCoursesSection />
       <AccommodationSection />
-      <FlightBookingInquirySection />
       <TransfersSection />
+      <FlightBookingInquirySection />
       <WhyChooseUsSection />
       <BlogSection />
       <FaqSection />

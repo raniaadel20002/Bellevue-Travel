@@ -89,7 +89,7 @@ export default function HotelFacilitiesReorderDrawer({
             type="button"
             onClick={onClose}
             disabled={reorderMutation.isPending}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -97,16 +97,16 @@ export default function HotelFacilitiesReorderDrawer({
             type="button"
             onClick={handleSaveOrder}
             disabled={reorderMutation.isPending || facilities.length <= 1}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {reorderMutation.isPending ? (
               <>
-                <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                 <span>Saving...</span>
               </>
             ) : (
               <>
-                <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                <FiCheck className="w-4 h-4 text-[#FDE61A]" />
                 <span>Save Sequence</span>
               </>
             )}
@@ -131,16 +131,16 @@ export default function HotelFacilitiesReorderDrawer({
                 className="p-3.5 rounded-xl border border-gray-200 bg-white shadow-xs flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-lg bg-[#013E51]/10 text-[#013E51] text-xs font-bold flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-lg bg-[#101C49]/10 text-[#101C49] text-xs font-bold flex items-center justify-center">
                     {idx + 1}
                   </span>
                   <div className="flex items-center gap-2">
                     <HotelFacilityIcon
                       iconKey={fac.icon}
-                      className="w-4 h-4 text-[#013E51]"
+                      className="w-4 h-4 text-[#101C49]"
                     />
                     <div>
-                      <h4 className="text-xs font-bold text-[#013E51]">
+                      <h4 className="text-xs font-bold text-[#101C49]">
                         {fac.name}
                       </h4>
                       {fac.values && fac.values.length > 0 && (
@@ -158,7 +158,7 @@ export default function HotelFacilitiesReorderDrawer({
                     onClick={() => handleMoveUp(idx)}
                     disabled={idx === 0 || reorderMutation.isPending}
                     aria-label="Move up"
-                    className="p-1.5 rounded-lg border border-gray-200 hover:bg-[#FAF7F2] text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-1.5 rounded-lg border border-gray-200 hover:bg-[#FAF7F2] text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -170,7 +170,7 @@ export default function HotelFacilitiesReorderDrawer({
                       reorderMutation.isPending
                     }
                     aria-label="Move down"
-                    className="p-1.5 rounded-lg border border-gray-200 hover:bg-[#FAF7F2] text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-1.5 rounded-lg border border-gray-200 hover:bg-[#FAF7F2] text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiArrowDown className="w-3.5 h-3.5" />
                   </button>

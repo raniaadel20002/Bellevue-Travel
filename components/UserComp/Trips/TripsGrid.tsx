@@ -26,7 +26,7 @@ export default function TripsGrid({
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
         {Array.from({ length: 6 }).map((_, idx) => (
           <TripCardSkeleton key={idx} />
         ))}
@@ -36,18 +36,18 @@ export default function TripsGrid({
 
   if (trips.length === 0) {
     return (
-      <div className="bg-white rounded-[28px] p-8 sm:p-12 text-center shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 max-w-xl mx-auto space-y-4 font-[family-name:var(--font-lato)]">
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+      <div className="bg-white rounded-[24px] p-8 sm:p-12 text-center shadow-xs border border-gray-100 max-w-xl mx-auto space-y-4 font-sans">
+        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
           {t.noTrips}
         </h3>
-        <p className="text-sm text-[#013E51]/70">
+        <p className="text-sm text-[#5B6580] leading-relaxed">
           {t.noTripsDesc}
         </p>
-        <div>
+        <div className="pt-2">
           <button
             type="button"
             onClick={onClearFilters}
-            className="px-6 py-3 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="px-6 py-3 rounded-[14px] bg-[#1A3399] hover:bg-[#101C49] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             {t.resetFilters}
           </button>
@@ -57,7 +57,7 @@ export default function TripsGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
       {trips.map((trip, idx) => (
         <TripCard key={trip.id} trip={trip} index={idx} />
       ))}

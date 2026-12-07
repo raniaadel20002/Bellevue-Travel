@@ -69,16 +69,16 @@ export default function DivingCourseFacilitiesReorderDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#101C49]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/10 flex items-center justify-center text-[#101C49]">
               <FiLayers className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#101C49]">
                 Reorder Facilities
               </h2>
               <p className="text-xs text-[#888888] line-clamp-1">
@@ -91,7 +91,7 @@ export default function DivingCourseFacilitiesReorderDrawer({
             onClick={onClose}
             disabled={reorderMutation.isPending}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -109,14 +109,14 @@ export default function DivingCourseFacilitiesReorderDrawer({
                 className="flex items-center justify-between p-3 rounded-2xl border border-gray-200 bg-[#FAF7F2]/60 hover:bg-[#FAF7F2] transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-[#013E51] text-[#E8B34A] text-xs font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-[#101C49] text-[#FDE61A] text-xs font-bold flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#013E51] shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#101C49] shrink-0">
                     <DynamicIcon name={fac.icon} className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#013E51] truncate">
+                    <p className="text-xs font-bold text-[#101C49] truncate">
                       {fac.name}
                     </p>
                     {fac.values && (
@@ -133,7 +133,7 @@ export default function DivingCourseFacilitiesReorderDrawer({
                     onClick={() => handleShift(idx, "up")}
                     disabled={idx === 0 || reorderMutation.isPending}
                     title="Move Up"
-                    className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -142,7 +142,7 @@ export default function DivingCourseFacilitiesReorderDrawer({
                     onClick={() => handleShift(idx, "down")}
                     disabled={idx === items.length - 1 || reorderMutation.isPending}
                     title="Move Down"
-                    className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -165,12 +165,12 @@ export default function DivingCourseFacilitiesReorderDrawer({
             type="button"
             onClick={handleSave}
             disabled={reorderMutation.isPending || items.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#101C49]/90 transition cursor-pointer disabled:opacity-50"
           >
             {reorderMutation.isPending ? (
               <FiLoader className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <FiCheck className="w-3.5 h-3.5 text-[#FDE61A]" />
             )}
             <span>Save Order</span>
           </button>

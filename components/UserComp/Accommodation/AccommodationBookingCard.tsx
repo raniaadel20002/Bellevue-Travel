@@ -94,22 +94,22 @@ export default function AccommodationBookingCard({
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-[#013E51]/10 sticky top-24">
+    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-[#101C49]/10 sticky top-24">
       <div className="mb-6 pb-6 border-b border-slate-100">
-        <span className="block font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-widest text-[#E8B34A] mb-1">
+        <span className="block font-sans text-xs font-bold uppercase tracking-widest text-[#FDE61A] mb-1">
           Reserve Your Stay
         </span>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           Inquire &amp; Book
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888] mt-1">
-          Best rates guaranteed directly with Egypt Travel Swiss Concierge.
+        <p className="font-sans text-xs text-[#888888] mt-1">
+          Best rates guaranteed directly with Bellevue Travel Concierge.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+          <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
             Full Name *
           </label>
           <input
@@ -118,12 +118,12 @@ export default function AccommodationBookingCard({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Jane Doe"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+          <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
             Email Address *
           </label>
           <input
@@ -132,13 +132,13 @@ export default function AccommodationBookingCard({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="jane@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
               WhatsApp *
             </label>
             <input
@@ -147,11 +147,11 @@ export default function AccommodationBookingCard({
               value={whatsApp}
               onChange={(e) => setWhatsApp(e.target.value)}
               placeholder="+41 79 123"
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
               Nationality
             </label>
             <input
@@ -159,15 +159,15 @@ export default function AccommodationBookingCard({
               value={nationality}
               onChange={(e) => setNationality(e.target.value)}
               placeholder="Country"
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1 flex items-center gap-1">
-              <FiCalendar className="w-3 h-3 text-[#E8B34A]" />
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1 flex items-center gap-1">
+              <FiCalendar className="w-3 h-3 text-[#FDE61A]" />
               Check-in
             </label>
             <input
@@ -175,11 +175,11 @@ export default function AccommodationBookingCard({
               min={minCheckIn}
               value={bookingDate}
               onChange={(e) => setBookingDate(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
               Nights
             </label>
             <input
@@ -188,15 +188,15 @@ export default function AccommodationBookingCard({
               max={30}
               value={nightsCount}
               onChange={(e) => setNightsCount(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1 flex items-center gap-1">
-              <FiUsers className="w-3 h-3 text-[#E8B34A]" />
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1 flex items-center gap-1">
+              <FiUsers className="w-3 h-3 text-[#FDE61A]" />
               Adults
             </label>
             <input
@@ -205,11 +205,11 @@ export default function AccommodationBookingCard({
               max={10}
               value={adults}
               onChange={(e) => setAdults(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#013E51] uppercase mb-1">
+            <label className="block text-xs font-semibold text-[#101C49] uppercase mb-1">
               Children
             </label>
             <input
@@ -218,7 +218,7 @@ export default function AccommodationBookingCard({
               max={10}
               value={children}
               onChange={(e) => setChildren(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function AccommodationBookingCard({
         <button
           type="submit"
           disabled={createBookingMutation.isPending}
-          className="w-full bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
+          className="w-full bg-[#101C49] hover:bg-[#FDE61A] hover:text-[#101C49] text-white font-sans font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
         >
           {createBookingMutation.isPending ? (
             <span>Sending Inquiry...</span>

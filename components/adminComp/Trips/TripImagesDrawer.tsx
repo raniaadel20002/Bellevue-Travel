@@ -52,8 +52,7 @@ export default function TripImagesDrawer({
         images: filesArray,
       });
       toast.success(
-        `${filesArray.length} ${
-          filesArray.length === 1 ? "photo" : "photos"
+        `${filesArray.length} ${filesArray.length === 1 ? "photo" : "photos"
         } uploaded successfully.`
       );
     } catch (err) {
@@ -122,7 +121,7 @@ export default function TripImagesDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="px-5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
           >
             Done
           </button>
@@ -131,10 +130,10 @@ export default function TripImagesDrawer({
     >
       <div className="space-y-6">
         {/* Upload Box */}
-        <div className="p-4 rounded-2xl border border-dashed border-[#013E51]/20 bg-[#FAF7F2]/60 space-y-3">
+        <div className="p-4 rounded-2xl border border-dashed border-[#101C49]/20 bg-[#FAF7F2]/60 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
                 Add Excursion Photos
               </span>
               <p className="text-[11px] text-gray-500 mt-0.5">
@@ -154,13 +153,12 @@ export default function TripImagesDrawer({
               />
               <label
                 htmlFor="trip-multi-image-upload"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#013E51]/20 bg-white text-xs font-bold text-[#013E51] hover:bg-gray-100 transition cursor-pointer ${
-                  isActionLoading ? "opacity-50 pointer-events-none" : ""
-                }`}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#101C49]/20 bg-white text-xs font-bold text-[#101C49] hover:bg-gray-100 transition cursor-pointer ${isActionLoading ? "opacity-50 pointer-events-none" : ""
+                  }`}
               >
                 {uploadMutation.isPending ? (
                   <>
-                    <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                    <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                     <span>Uploading...</span>
                   </>
                 ) : (
@@ -194,11 +192,10 @@ export default function TripImagesDrawer({
               return (
                 <div
                   key={cardKey}
-                  className={`relative rounded-2xl overflow-hidden border group bg-gray-50 flex flex-col ${
-                    img.isPrimary
-                      ? "border-[#E8B34A] ring-2 ring-[#E8B34A]/40"
-                      : "border-gray-200"
-                  }`}
+                  className={`relative rounded-2xl overflow-hidden border group bg-gray-50 flex flex-col ${img.isPrimary
+                    ? "border-[#FDE61A] ring-2 ring-[#FDE61A]/40"
+                    : "border-gray-200"
+                    }`}
                 >
                   <div className="relative aspect-4/3 w-full bg-gray-100">
                     {fullUrl ? (
@@ -217,8 +214,8 @@ export default function TripImagesDrawer({
                     )}
 
                     {img.isPrimary && (
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E8B34A] text-[#013E51] shadow-xs flex items-center gap-1">
-                        <FiStar className="w-3 h-3 fill-[#013E51]" />
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FDE61A] text-[#101C49] shadow-xs flex items-center gap-1">
+                        <FiStar className="w-3 h-3 fill-[#101C49]" />
                         <span>Primary</span>
                       </span>
                     )}
@@ -230,7 +227,7 @@ export default function TripImagesDrawer({
                         type="button"
                         onClick={() => handleSetPrimary(img.id)}
                         disabled={isActionLoading}
-                        className="text-[11px] font-bold text-[#013E51] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="text-[11px] font-bold text-[#101C49] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         Make Primary
                       </button>

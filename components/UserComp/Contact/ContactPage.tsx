@@ -4,30 +4,27 @@ import ContactHero from "./ContactHero";
 import ContactInfoCards from "./ContactInfoCards";
 import ContactForm from "./ContactForm";
 import ContactLocationMap from "./ContactLocationMap";
-import FadeUp from "@/components/UserComp/Common/FadeUp";
 
 export default function ContactPage() {
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
-      {/* 1. Hero Section (Dark Teal) — no animation, visible on load */}
+    <div className="w-full bg-[#F7F8FC] min-h-screen text-[#101C49] font-sans">
+      {/* 1. Hero Section */}
       <ContactHero />
 
-      {/* 2. Main Body Container (Cream #F7EDE1) */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 space-y-6 sm:space-y-8">
-        {/* 4 Contact Method Cards */}
-        <FadeUp delay={0}>
-          <ContactInfoCards />
-        </FadeUp>
-
-        {/* 2-Column Section: Send a Message Form + Hurghada Marina Map */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
-          <FadeUp delay={0.06}>
+      {/* 2. Main Content Container */}
+      <div className="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20">
+        {/* 2-Column Section: Contact Information (Left) + Contact Form (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-5 w-full">
+            <ContactInfoCards />
+          </div>
+          <div className="lg:col-span-7 w-full">
             <ContactForm />
-          </FadeUp>
-          <FadeUp delay={0.14}>
-            <ContactLocationMap />
-          </FadeUp>
+          </div>
         </div>
+
+        {/* 3. Office Locations Map Section */}
+        <ContactLocationMap />
       </div>
     </div>
   );

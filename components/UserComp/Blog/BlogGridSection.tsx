@@ -1,124 +1,132 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import { useBlogsQuery } from "@/features/blogs/useBlogs";
 import BlogCard from "./BlogCard";
-import { useInfiniteBlogsQuery } from "@/features/blogs/useBlogs";
-import { LoadingState, ErrorState, EmptyState, EndOfContent } from "./BlogStates";
+import { LoadingState, ErrorState, EmptyState } from "./BlogStates";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const PAGE_SIZE = 6;
 
 export default function BlogGridSection() {
-  const { locale, dictionary: dict } = useLocale();
-  const reduced = useReducedMotion();
-  
+  const { locale, dictionary } = useLocale();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [maxKnownPage, setMaxKnownPage] = useState(1);
+
+  const backendLanguage = localeToBackendLanguage(locale);
+
   const {
-    data,
+    data: blogs = [],
     isLoading,
     isError,
-    hasNextPage,
-    isFetchingNextPage,
-    fetchNextPage,
-  } = useInfiniteBlogsQuery(6, locale);
+  } = useBlogsQuery({
+    PageNumber: currentPage,
+    PageSize: PAGE_SIZE,
+    language: backendLanguage,
+  });
 
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const { data: nextPageBlogs = [] } = useBlogsQuery({
+    PageNumber: currentPage + 1,
+    PageSize: PAGE_SIZE,
+    language: backendLanguage,
+  });
 
-  const blogs = useMemo(() => {
-    return data?.pages.flatMap((page) => page) ?? [];
-  }, [data]);
+  const hasNextPage = blogs.length === PAGE_SIZE && nextPageBlogs.length > 0;
 
   useEffect(() => {
-    if (!hasNextPage || isFetchingNextPage) return;
+    setCurrentPage(1);
+    setMaxKnownPage(1);
+  }, [locale]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          fetchNextPage();
-        }
-      },
-      { threshold: 0.1, rootMargin: "250px" }
-    );
+  useEffect(() => {
+    const nextMax = hasNextPage ? currentPage + 1 : currentPage;
+    setMaxKnownPage((prev) => Math.max(prev, nextMax));
+  }, [currentPage, hasNextPage]);
 
-    const target = loadMoreRef.current;
-    if (target) observer.observe(target);
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page === currentPage) return;
+    setCurrentPage(page);
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("blog-grid");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
-    return () => {
-      if (target) observer.unobserve(target);
-    };
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
-
-  const sectionHeaderVariant = (delay: number) => ({
-    initial: { opacity: 0, y: reduced ? 0 : 18 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-60px" },
-    transition: {
-      duration: reduced ? 0.15 : 0.5,
-      delay: reduced ? 0 : delay,
-      ease: EASE,
-    },
-  });
+  const pageNumbers = Array.from({ length: maxKnownPage }, (_, i) => i + 1);
 
   return (
     <section
       id="blog-grid"
-      className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24"
+      className="w-full bg-[#F7F8FC] py-12 sm:py-16 lg:py-20"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Header */}
-        <div className="text-center sm:text-left mb-10 sm:mb-14">
-          <motion.span
-            {...sectionHeaderVariant(0)}
-            className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#E8B34A] mb-2 sm:mb-3"
-          >
-            {dict.blog.grid.eyebrow}
-          </motion.span>
-          <motion.h2
-            {...sectionHeaderVariant(0.1)}
-            className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#013E51] tracking-wide leading-tight"
-          >
-            {dict.blog.grid.heading}
-          </motion.h2>
-        </div>
-
         {/* Initial Loading Skeletons */}
-        {isLoading && <LoadingState count={6} />}
+        {isLoading && <LoadingState count={PAGE_SIZE} />}
 
         {/* Error State */}
-        {isError && !isLoading && <ErrorState dict={dict.blog.states} />}
+        {isError && !isLoading && <ErrorState dict={dictionary.blog.states} />}
 
         {/* Empty State */}
         {!isLoading && !isError && blogs.length === 0 && (
-          <EmptyState dict={dict.blog.states} />
+          <EmptyState dict={dictionary.blog.states} />
         )}
 
         {/* Blog Cards Grid */}
-        {blogs.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {blogs.map((post, index) => (
-              <BlogCard key={post.id} post={post} index={index} />
-            ))}
-          </div>
-        )}
+        {!isLoading && !isError && blogs.length > 0 && (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {blogs.map((post, index) => (
+                <BlogCard key={post.id} post={post} index={index} />
+              ))}
+            </div>
 
-        {/* Next Page Fetching Indicator */}
-        {isFetchingNextPage && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-6 sm:mt-8">
-            {Array.from({ length: 3 }).map((_, idx) => (
-              <div
-                key={`next-${idx}`}
-                className="bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-sm h-[380px] animate-pulse border border-[#888888]/15"
-              />
-            ))}
-          </div>
-        )}
+            {/* Pagination Controls */}
+            <nav
+              aria-label="Blog pagination"
+              className="mt-12 sm:mt-14 flex items-center justify-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage <= 1}
+                aria-label="Previous page"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200/90 text-[#101C49] flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+              >
+                <FiChevronLeft className="w-4 h-4" />
+              </button>
 
-        {/* Endless Scroll Sentinel Target */}
-        <div ref={loadMoreRef} className="h-6 w-full" aria-hidden="true" />
+              {pageNumbers.map((page) => {
+                const isActive = page === currentPage;
+                return (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handlePageChange(page)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`w-9 h-9 rounded-full text-xs sm:text-sm flex items-center justify-center transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-[#101C49] text-white font-bold shadow-sm"
+                        : "bg-white border border-slate-200/90 text-[#101C49] hover:bg-slate-50 font-medium shadow-xs"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
 
-        {/* End of Content Notice */}
-        {!isLoading && !hasNextPage && blogs.length > 0 && (
-          <EndOfContent dict={dict.blog.states} />
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={!hasNextPage}
+                aria-label="Next page"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200/90 text-[#101C49] flex items-center justify-center hover:bg-slate-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+              >
+                <FiChevronRight className="w-4 h-4" />
+              </button>
+            </nav>
+          </>
         )}
       </div>
     </section>

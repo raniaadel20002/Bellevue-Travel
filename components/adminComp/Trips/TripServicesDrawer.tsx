@@ -101,8 +101,7 @@ export default function TripServicesDrawer({
         serviceIds: Array.from(selectedIds),
       });
       toast.success(
-        `Updated ${selectedIds.size} ${
-          selectedIds.size === 1 ? "service" : "services"
+        `Updated ${selectedIds.size} ${selectedIds.size === 1 ? "service" : "services"
         } for "${trip.name}".`
       );
       onClose();
@@ -133,8 +132,8 @@ export default function TripServicesDrawer({
       widthClassName="max-w-2xl sm:max-w-3xl"
       footer={
         <div className="flex items-center justify-between gap-4">
-          <div className="text-xs font-semibold text-[#013E51]">
-            <span className="font-bold text-[#E8B34A]">{selectedIds.size}</span>{" "}
+          <div className="text-xs font-semibold text-[#101C49]">
+            <span className="font-bold text-[#FDE61A]">{selectedIds.size}</span>{" "}
             of {allServices.length} Selected
           </div>
           <div className="flex items-center gap-3">
@@ -142,7 +141,7 @@ export default function TripServicesDrawer({
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -150,16 +149,16 @@ export default function TripServicesDrawer({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#FDE61A]" />
                   <span>Save Services</span>
                 </>
               )}
@@ -178,7 +177,7 @@ export default function TripServicesDrawer({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search available services..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
               <FiSearch className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             </div>
@@ -187,7 +186,7 @@ export default function TripServicesDrawer({
               <button
                 type="button"
                 onClick={handleSelectAll}
-                className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+                className="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
               >
                 Select All
               </button>
@@ -207,7 +206,7 @@ export default function TripServicesDrawer({
             </span>
             <Link
               href="/admin/services"
-              className="inline-flex items-center gap-1 font-bold text-[#013E51] hover:text-[#E8B34A] transition"
+              className="inline-flex items-center gap-1 font-bold text-[#101C49] hover:text-[#FDE61A] transition"
             >
               <span>Manage Service Catalog</span>
               <FiExternalLink className="w-3 h-3" />
@@ -217,14 +216,14 @@ export default function TripServicesDrawer({
 
         {/* Loading State */}
         {isLoadingData ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
-            <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#101C49]">
+            <FiLoader className="w-6 h-6 animate-spin text-[#FDE61A]" />
             <span>Loading services for excursion...</span>
           </div>
         ) : allServices.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-gray-200 rounded-2xl p-6 flex flex-col items-center">
             <FiLayers className="w-10 h-10 text-gray-300 mb-3" />
-            <h4 className="font-bold text-[#013E51] text-base">
+            <h4 className="font-bold text-[#101C49] text-base">
               No Services in Catalog
             </h4>
             <p className="text-xs text-gray-500 max-w-sm mt-1 mb-4">
@@ -232,7 +231,7 @@ export default function TripServicesDrawer({
             </p>
             <Link
               href="/admin/services"
-              className="px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
+              className="px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
             >
               Go to Private Services
             </Link>

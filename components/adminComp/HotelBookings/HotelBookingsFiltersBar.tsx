@@ -21,12 +21,12 @@ const STATUS_TABS: Array<{
   label: string;
   value: HotelBookingStatusEnum | "all";
 }> = [
-  { label: "All", value: "all" },
-  { label: "Pending", value: HotelBookingStatusEnum.Pending },
-  { label: "Confirmed", value: HotelBookingStatusEnum.Confirmed },
-  { label: "Finished", value: HotelBookingStatusEnum.Finished },
-  { label: "Cancelled", value: HotelBookingStatusEnum.Cancelled },
-];
+    { label: "All", value: "all" },
+    { label: "Pending", value: HotelBookingStatusEnum.Pending },
+    { label: "Confirmed", value: HotelBookingStatusEnum.Confirmed },
+    { label: "Finished", value: HotelBookingStatusEnum.Finished },
+    { label: "Cancelled", value: HotelBookingStatusEnum.Cancelled },
+  ];
 
 export default function HotelBookingsFiltersBar({
   statusFilter,
@@ -43,7 +43,7 @@ export default function HotelBookingsFiltersBar({
   onCreateClick,
 }: HotelBookingsFiltersBarProps) {
   return (
-    <div className="bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] space-y-3 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl p-4 border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] space-y-3 font-sans">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Status Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1.5 bg-[#F8F9FA] p-1 rounded-xl border border-gray-100">
@@ -54,11 +54,10 @@ export default function HotelBookingsFiltersBar({
                 key={String(tab.value)}
                 type="button"
                 onClick={() => onStatusChange(tab.value)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#013E51] text-white shadow-xs"
-                    : "text-gray-600 hover:text-[#013E51] hover:bg-white/60"
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${isActive
+                  ? "bg-[#101C49] text-white shadow-xs"
+                  : "text-gray-600 hover:text-[#101C49] hover:bg-white/60"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -70,9 +69,9 @@ export default function HotelBookingsFiltersBar({
         {/* <button
           type="button"
           onClick={onCreateClick}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#101C49] hover:bg-[#024f67] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs shrink-0"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Hotel Booking</span>
         </button> */}
       </div>
@@ -87,7 +86,7 @@ export default function HotelBookingsFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search guest name, email, WhatsApp..."
-            className="w-full pl-9 pr-7 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-hidden focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51]"
+            className="w-full pl-9 pr-7 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-hidden focus:border-[#101C49] focus:ring-1 focus:ring-[#101C49]"
           />
           {searchQuery && (
             <button
@@ -109,7 +108,7 @@ export default function HotelBookingsFiltersBar({
                 e.target.value ? Number(e.target.value) : "all"
               )
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#013E51] font-semibold bg-white cursor-pointer focus:outline-hidden"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#101C49] font-semibold bg-white cursor-pointer focus:outline-hidden"
           >
             <option value="">All Hotels & Resorts</option>
             {hotels.map((h) => (
@@ -127,7 +126,7 @@ export default function HotelBookingsFiltersBar({
             value={nationalityFilter}
             onChange={(e) => onNationalityChange(e.target.value)}
             placeholder="Filter by nationality..."
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#013E51] placeholder:text-gray-400 focus:outline-hidden focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-[#101C49] placeholder:text-gray-400 focus:outline-hidden focus:border-[#101C49] focus:ring-1 focus:ring-[#101C49]"
           />
           {nationalityFilter && (
             <button
@@ -146,7 +145,7 @@ export default function HotelBookingsFiltersBar({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="px-2.5 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] font-semibold bg-white cursor-pointer focus:outline-hidden"
+            className="px-2.5 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] font-semibold bg-white cursor-pointer focus:outline-hidden"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>

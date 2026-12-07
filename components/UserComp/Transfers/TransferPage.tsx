@@ -2,31 +2,26 @@
 
 import { useTransferPageForm } from "@/features/transfers/useTransferPageForm";
 import TransferHeroBanner from "./TransferHeroBanner";
-import TransferDiscountBanner from "./TransferDiscountBanner";
 import TransferBookingForm from "./TransferBookingForm";
 import TransferVehicleSelector from "./TransferVehicleSelector";
 import TransferScheduleForm from "./TransferScheduleForm";
 import TransferCustomerForm from "./TransferCustomerForm";
 import TransferNotesForm from "./TransferNotesForm";
 import TransferBookingSummary from "./TransferBookingSummary";
-import TransferHelpContact from "./TransferHelpContact";
+import TransferTrustPillars from "./TransferTrustPillars";
+import TransfersFaqSection from "./TransfersFaqSection";
 
 export default function TransferPage() {
   const form = useTransferPageForm();
 
   return (
-    <div className="w-full bg-[#FAF7F2] min-h-screen">
+    <div className="w-full bg-[#F7F8FC] min-h-screen font-sans">
       <TransferHeroBanner />
 
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           {/* Left Column: Multi-Step Configuration */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-6 sm:space-y-8">
-            <TransferDiscountBanner
-              isRoundTrip={form.isRoundTrip}
-              discountPercentage={form.previewData?.pricing?.discountPercentage || 10}
-              onActivateRoundTrip={() => form.setIsRoundTrip(true)}
-            />
+          <div className="lg:col-span-8 space-y-6">
 
             <TransferBookingForm
               fromLocations={form.fromLocations}
@@ -87,12 +82,12 @@ export default function TransferPage() {
               onNotesChange={form.setNotes}
             />
 
-            <TransferHelpContact />
+            <TransferTrustPillars />
           </div>
 
           {/* Right Column: Sticky Booking Summary */}
-          <div className="lg:col-span-5 xl:col-span-4 relative h-full">
-            <div className="sticky top-28 self-start space-y-4">
+          <div className="lg:col-span-4 relative self-stretch">
+            <div className="lg:sticky lg:top-28">
               <TransferBookingSummary
                 vehicleTypeName={form.selectedVehicleName}
                 fromName={form.selectedFromName}
@@ -112,6 +107,8 @@ export default function TransferPage() {
             </div>
           </div>
         </div>
+
+        <TransfersFaqSection />
       </main>
     </div>
   );

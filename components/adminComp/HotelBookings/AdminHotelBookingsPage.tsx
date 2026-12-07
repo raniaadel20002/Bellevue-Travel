@@ -137,14 +137,14 @@ export default function AdminHotelBookingsPage() {
         <button
           type="button"
           onClick={() => setIsCreateOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101C49] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Hotel Booking</span>
         </button>
       }
     >
-      <div className="space-y-6 font-[family-name:var(--font-lato)]">
+      <div className="space-y-6 font-sans">
         {/* Top Metric Cards */}
         <HotelBookingsMetricsGrid metrics={metrics} />
 
@@ -196,7 +196,7 @@ export default function AdminHotelBookingsPage() {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
+          <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
             <span>
               Showing Page <strong>{pageNumber}</strong> of{" "}
               <strong>{totalPages}</strong> ({totalCount} total)

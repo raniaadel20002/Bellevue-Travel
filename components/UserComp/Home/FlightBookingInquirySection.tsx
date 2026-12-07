@@ -16,32 +16,32 @@ export default function FlightBookingInquirySection() {
   const floatTransition = shouldReduceMotion
     ? undefined
     : {
-        duration: 4.5,
-        repeat: Infinity,
-        repeatType: "reverse" as const,
-        ease: "easeInOut" as const,
-      };
+      duration: 4.5,
+      repeat: Infinity,
+      repeatType: "reverse" as const,
+      ease: "easeInOut" as const,
+    };
 
   const floatTransitionTwo = shouldReduceMotion
     ? undefined
     : {
-        duration: 5.5,
-        repeat: Infinity,
-        repeatType: "reverse" as const,
-        ease: "easeInOut" as const,
-      };
+      duration: 5.5,
+      repeat: Infinity,
+      repeatType: "reverse" as const,
+      ease: "easeInOut" as const,
+    };
 
   const floatTransitionThree = shouldReduceMotion
     ? undefined
     : {
-        duration: 4,
-        repeat: Infinity,
-        repeatType: "reverse" as const,
-        ease: "easeInOut" as const,
-      };
+      duration: 4,
+      repeat: Infinity,
+      repeatType: "reverse" as const,
+      ease: "easeInOut" as const,
+    };
 
   return (
-    <section id="flights" className="relative w-full py-10 sm:py-14 lg:py-16 bg-[#FAF7F2] overflow-hidden">
+    <section id="flights" className="relative w-full py-10 sm:py-14 lg:py-16 bg-[#FFFFFF] overflow-hidden">
       {/* Decorative Flying Plane Watermarks */}
       <motion.div
         animate={shouldReduceMotion ? undefined : { y: [0, -8, 0], x: [0, 3, 0] }}
@@ -92,7 +92,7 @@ export default function FlightBookingInquirySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden bg-[#F7EDE1] border border-[#013E51]/10 shadow-xl flex flex-col lg:block"
+          className="relative rounded-[32px] sm:rounded-[32px] lg:rounded-[40px] overflow-hidden bg-[#EAF0FC] border border-[#101C49]/10 shadow-[0px_10px_35px_1px_#013E5133] flex flex-col lg:block"
         >
           {/* Mobile/Tablet Top Airplane Banner */}
           <div className="lg:hidden relative w-full aspect-[16/9] sm:aspect-[2.2/1] max-h-[260px] overflow-hidden pointer-events-none">
@@ -106,7 +106,7 @@ export default function FlightBookingInquirySection() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-14 sm:h-16 bg-gradient-to-t from-[#F7EDE1] via-[#F7EDE1]/70 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-14 sm:h-16 bg-gradient-to-t from-[#EAF0FC] via-[#EAF0FC]/70 to-transparent pointer-events-none"
             />
           </div>
 
@@ -119,15 +119,15 @@ export default function FlightBookingInquirySection() {
               priority
               className="object-cover object-left"
             />
-            {/* Soft right fade into card cream background */}
+            {/* Soft right fade into card ice blue background */}
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 right-0 w-20 sm:w-28 bg-gradient-to-r from-transparent via-[#F7EDE1]/60 to-[#F7EDE1]"
+              className="absolute inset-y-0 right-0 w-24 sm:w-32 bg-gradient-to-r from-transparent via-[#EAF0FC]/60 to-[#EAF0FC]"
             />
           </div>
 
           {/* Banner Inner Content */}
-          <div className="relative z-10 p-5 sm:p-6 md:p-7 lg:p-7 xl:p-8 lg:pl-[26%] xl:pl-[23%] 2xl:pl-[21%] lg:pr-4 xl:pr-6">
+          <div className="relative z-10 p-5 sm:p-6 md:p-7 lg:p-7 xl:p-8 lg:pl-[26%] xl:pl-[24%] 2xl:pl-[22%] lg:pr-4 xl:pr-6">
             {/* Header: Title and Subtitle */}
             <div className="mb-4 sm:mb-5">
               <div className="inline-flex items-center gap-2.5 sm:gap-3 mb-1.5">
@@ -138,11 +138,11 @@ export default function FlightBookingInquirySection() {
                   height={38}
                   className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 object-contain"
                 />
-                <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#013E51] tracking-wide leading-tight">
+                <h2 className="font-heading italic text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] font-bold text-[#101C49] tracking-wide leading-tight">
                   {t.title}
                 </h2>
               </div>
-              <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/80 font-normal">
+              <p className="font-sans text-xs sm:text-sm text-[#5B6580] font-normal leading-relaxed">
                 {t.subtitle}
               </p>
             </div>

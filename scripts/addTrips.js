@@ -1,6 +1,6 @@
 const https = require('https');
 
-const API_BASE_URL = 'https://touristy.runasp.net';
+const API_BASE_URL = 'https://belvu.runasp.net';
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTk1MDkxMn0.tlSlVDTYaFJlltjqX4_GLNUtYc0E6BBfu9q87NHldBY';
 
 function makeRequest(method, endpoint, data = null) {
@@ -70,14 +70,14 @@ async function getTripTypes() {
 
 // Find destination by name (case insensitive, partial match)
 function findDestination(destinations, searchTerm) {
-  return destinations.find(d => 
+  return destinations.find(d =>
     d.name && d.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 }
 
 // Find trip type by name (case insensitive, partial match)
 function findTripType(tripTypes, searchTerm) {
-  return tripTypes.find(t => 
+  return tripTypes.find(t =>
     t.name && t.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 }
@@ -666,7 +666,7 @@ const trips = [
 
 async function createTrip(tripConfig, destinations, tripTypes) {
   console.log(`\n=== Creating Trip: ${tripConfig.data.name.en} ===`);
-  
+
   // Find destination
   let destination = findDestination(destinations, tripConfig.destinationSearch);
   if (!destination) {
@@ -715,17 +715,17 @@ async function main() {
   console.log('  - 2 Private trips');
   console.log('  - 2 Group trips');
   console.log('  - All with full translations (EN, FR, RU, RO, IT)');
-  
+
   console.log('\n--- Fetching Prerequisites ---');
   const destinations = await getDestinations();
   console.log(`✓ Fetched ${destinations.length} destinations`);
-  
+
   const tripTypes = await getTripTypes();
   console.log(`✓ Fetched ${tripTypes.length} trip types`);
 
   console.log('\n--- Creating Trips ---');
   const createdTripIds = [];
-  
+
   for (const tripConfig of trips) {
     const tripId = await createTrip(tripConfig, destinations, tripTypes);
     if (tripId) {
@@ -742,7 +742,7 @@ async function main() {
   console.log(`- Private trips: ${trips.filter(t => t.data.category === 1).length}`);
   console.log(`- Group trips: ${trips.filter(t => t.data.category === 0).length}`);
   console.log(`- Languages: EN, FR, RU, RO, IT`);
-  
+
   if (createdTripIds.length > 0) {
     console.log(`\nCreated Trip IDs: ${createdTripIds.join(', ')}`);
     console.log('\nNext Steps:');

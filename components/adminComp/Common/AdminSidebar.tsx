@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { FiLogOut, FiX, FiUser, FiKey } from "react-icons/fi";
 import { useAuthStore, isSuperAdminSession } from "@/features/auth/useAuthStore";
@@ -116,32 +117,29 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
       {isOpen && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-40 bg-[#01232e]/50 backdrop-blur-xs lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-[#101C49]/40 backdrop-blur-xs lg:hidden transition-opacity"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 h-screen h-dvh bg-white border-r border-[#013E51]/10 flex flex-col justify-between shrink-0 transition-transform duration-300 ease-in-out lg:static lg:h-full lg:translate-x-0 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 w-72 h-screen h-dvh bg-white border-r border-[#DCE5F9] flex flex-col justify-between shrink-0 transition-transform duration-300 ease-in-out lg:static lg:h-full lg:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
-        <div className="p-5 border-b border-[#013E51]/10 bg-white shrink-0">
+        <div className="p-5 border-b border-[#DCE5F9] bg-white shrink-0">
           <div className="flex items-center justify-between">
             <Link href="/admin/dashboard" className="flex items-center gap-3 group">
-              <svg
-                width="28"
-                height="24"
-                viewBox="0 0 36 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-              </svg>
+              <Image
+                src="/home/hero/logo.svg"
+                alt=""
+                width={32}
+                height={28}
+                className="shrink-0 mb-1"
+              />
               <div className="flex flex-col leading-tight">
-                <span className="font-[family-name:var(--font-cormorant)] text-xl font-bold tracking-[0.12em] text-[#013E51] uppercase">
-                  Egypt Travel Swiss
+                <span className="font-heading text-xl font-bold tracking-[0.06em] text-[#101C49]">
+                  Bellevue Travel
                 </span>
-                <span className="font-[family-name:var(--font-lato)] text-[9px] font-semibold tracking-[0.28em] text-[#E8B34A] uppercase -mt-0.5">
+                <span className="font-sans text-[9px] font-semibold tracking-[0.22em] text-[#1A3399] uppercase -mt-0.5">
                   Admin Portal
                 </span>
               </div>
@@ -151,18 +149,18 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="p-1.5 rounded-lg text-[#013E51] hover:bg-gray-100 lg:hidden cursor-pointer"
+              className="p-1.5 rounded-lg text-[#101C49] hover:bg-[#EAF0FC] lg:hidden cursor-pointer"
             >
               <FiX className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="mt-3.5 pt-3 border-t border-[#013E51]/5 flex items-center justify-between">
+          <div className="mt-3.5 pt-3 border-t border-[#DCE5F9]/70 flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#013E51]/70">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5B6580]">
                 ADMIN PORTAL
               </p>
-              <p className="text-xs font-bold text-[#013E51] mt-0.5">
+              <p className="text-xs font-bold text-[#101C49] mt-0.5">
                 {mounted ? user?.role || "Admin" : "Admin"}
               </p>
             </div>
@@ -177,7 +175,7 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
         >
           {navGroups.map((group) => (
             <div key={group.title} className="space-y-1">
-              <span className="px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#888888]">
+              <span className="px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5B6580]">
                 {group.title}
               </span>
               <div className="space-y-0.5 pt-0.5">
@@ -189,16 +187,14 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
                       href={item.href}
                       scroll={false}
                       onClick={handleItemClick}
-                      className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
-                        item.active
-                          ? "bg-[#013E51] text-white shadow-xs"
-                          : "text-[#013E51]/80 hover:bg-[#FAF7F2] hover:text-[#013E51]"
-                      }`}
+                      className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${item.active
+                        ? "bg-[#1A3399] text-white shadow-xs"
+                        : "text-[#101C49] hover:bg-[#EAF0FC]/70 hover:text-[#101C49]"
+                        }`}
                     >
                       <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          item.active ? "text-[#E8B34A]" : "text-[#013E51]/60"
-                        }`}
+                        className={`w-4 h-4 shrink-0 ${item.active ? "text-[#FDE61A]" : "text-[#5B6580]"
+                          }`}
                       />
                       <span className="truncate">{item.label}</span>
                     </Link>
@@ -209,16 +205,16 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-[#013E51]/10 bg-[#FAF7F2]/60 shrink-0 space-y-2">
+        <div className="p-4 border-t border-[#DCE5F9] bg-[#F7F8FC] shrink-0 space-y-2">
           <div className="flex items-center gap-3 px-2 py-1.5">
-            <div className="w-9 h-9 rounded-full bg-[#013E51] text-white flex items-center justify-center shrink-0">
-              <FiUser className="w-4 h-4 text-[#E8B34A]" />
+            <div className="w-9 h-9 rounded-full bg-[#1A3399] text-white flex items-center justify-center shrink-0">
+              <FiUser className="w-4 h-4 text-[#FDE61A]" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-[#013E51] truncate">
+              <p className="text-xs font-bold text-[#101C49] truncate">
                 {mounted ? user?.fullName || "Staff Member" : "Staff Member"}
               </p>
-              <p className="text-[11px] text-[#888888] truncate">
+              <p className="text-[11px] text-[#5B6580] truncate">
                 {mounted ? user?.email || "" : ""}
               </p>
             </div>
@@ -228,16 +224,16 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
             <button
               type="button"
               onClick={() => setIsPasswordModalOpen(true)}
-              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#013E51] bg-white hover:bg-gray-50 border border-[#013E51]/10 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#101C49] bg-white hover:bg-[#EAF0FC] border border-[#DCE5F9] cursor-pointer"
             >
-              <FiKey className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <FiKey className="w-3.5 h-3.5 text-[#1A3399]" />
               <span>Password</span>
             </button>
 
             <button
               type="button"
               onClick={handleSignOut}
-              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#013E51] hover:bg-red-50 hover:text-red-700 bg-white border border-[#013E51]/10 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#101C49] hover:bg-red-50 hover:text-red-700 bg-white border border-[#DCE5F9] cursor-pointer"
             >
               <FiLogOut className="w-3.5 h-3.5 text-red-600" />
               <span>Sign Out</span>

@@ -19,14 +19,13 @@ export default function PasswordCriteriaChecklist({
 }: PasswordCriteriaChecklistProps) {
   return (
     <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-[11px] space-y-1 text-gray-600">
-      <span className="font-bold text-[#013E51] block mb-1">
+      <span className="font-bold text-[#101C49] block mb-1">
         Security Criteria
       </span>
       <div className="grid grid-cols-2 gap-1">
         <div
-          className={`flex items-center gap-1.5 ${
-            hasMinLength ? "text-emerald-700" : "text-gray-400"
-          }`}
+          className={`flex items-center gap-1.5 ${hasMinLength ? "text-emerald-700" : "text-gray-400"
+            }`}
         >
           {hasMinLength ? (
             <FiCheck className="w-3.5 h-3.5" />
@@ -36,9 +35,8 @@ export default function PasswordCriteriaChecklist({
           <span>8+ Characters</span>
         </div>
         <div
-          className={`flex items-center gap-1.5 ${
-            hasUpper ? "text-emerald-700" : "text-gray-400"
-          }`}
+          className={`flex items-center gap-1.5 ${hasUpper ? "text-emerald-700" : "text-gray-400"
+            }`}
         >
           {hasUpper ? (
             <FiCheck className="w-3.5 h-3.5" />
@@ -48,9 +46,8 @@ export default function PasswordCriteriaChecklist({
           <span>Uppercase (A-Z)</span>
         </div>
         <div
-          className={`flex items-center gap-1.5 ${
-            hasLower ? "text-emerald-700" : "text-gray-400"
-          }`}
+          className={`flex items-center gap-1.5 ${hasLower ? "text-emerald-700" : "text-gray-400"
+            }`}
         >
           {hasLower ? (
             <FiCheck className="w-3.5 h-3.5" />
@@ -60,9 +57,8 @@ export default function PasswordCriteriaChecklist({
           <span>Lowercase (a-z)</span>
         </div>
         <div
-          className={`flex items-center gap-1.5 ${
-            hasSpecial ? "text-emerald-700" : "text-gray-400"
-          }`}
+          className={`flex items-center gap-1.5 ${hasSpecial ? "text-emerald-700" : "text-gray-400"
+            }`}
         >
           {hasSpecial ? (
             <FiCheck className="w-3.5 h-3.5" />
@@ -74,9 +70,8 @@ export default function PasswordCriteriaChecklist({
       </div>
       {hasConfirmField && (
         <div
-          className={`flex items-center gap-1.5 pt-1 ${
-            passwordsMatch ? "text-emerald-700" : "text-red-600"
-          }`}
+          className={`flex items-center gap-1.5 pt-1 ${passwordsMatch ? "text-emerald-700" : "text-red-600"
+            }`}
         >
           {passwordsMatch ? (
             <FiCheck className="w-3.5 h-3.5" />

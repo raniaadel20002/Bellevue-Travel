@@ -1,22 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: var(--font-cormorant), serif;
-  --font-sans: var(--font-lato), sans-serif;
-  --color-egypt-primary: #013E51;
-  --color-egypt-gold: #E8B34A;
-  --color-egypt-cream: #F7EDE1;
-  --color-egypt-gray: #888888;
+  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-manrope);
+
+  --color-navy-dark: #101C49;
+  --color-navy-blue: #1A3399;
+  --color-navy-deep: #182B38;
+  --color-yellow-primary: #FDE61A;
+  --color-blue-soft: #EAF0FC;
+  --color-blue-border: #DCE5F9;
+  --color-text-muted: #5B6580;
+  --color-bg-light: #F7F8FC;
+}
+
+* {
+  -webkit-user-select: none;
+  user-select: none;
+}
+img,
+a {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 @layer base {
   body {
-    font-family: var(--font-lato), sans-serif;
-    color: #013E51;
+    font-family: var(--font-manrope), sans-serif;
+    color: #101C49;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-cormorant), serif;
+    font-family: var(--font-playfair), serif;
   }
 
   img {
@@ -27,17 +42,27 @@
 
   button,
   [role="button"],
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
+  input,
   select {
     cursor: pointer;
   }
 
   button:disabled,
-  [role="button"][aria-disabled="true"],
   input:disabled,
   select:disabled {
     cursor: not-allowed;
   }
 }
+
+/* Hide scrollbar but keep scrolling */
+.scrollbar-hide {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+

@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Bellevue Travel",
     "home": "Accueil",
     "destinations": "Destinations",
     "trips": "Voyages",
@@ -14,77 +14,72 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFIL EDITORIAL",
-      "heading": "Au coeur de la mer Rouge et de l'Egypte eternelle",
-      "description": "Une maison de voyage cotiere qui unit exploration des recifs, horizons desertiques et coordination locale attentive a travers l'Egypte.",
-      "pills": [
-        "Qui sommes-nous",
-        "Ce que nous offrons",
-        "Vision & Mission",
-        "Concepts de voyage"
-      ]
+      "eyebrow": "AU-DELA DU VOYAGE ORDINAIRE",
+      "heading": "Chaque Voyage, Concu Avec Soin",
+      "description": "Que vous partiez en mer, decouvriez des sites antiques ou reserviez transferts et sejours en Egypte, notre equipe s'occupe de chaque detail de l'arrivee au depart."
     },
     "whoWeAre": {
-      "heading": "Qui sommes-nous",
-      "para1": "Nous sommes une equipe de coordinateurs cotiers, d'educateurs en plongee et de planificateurs de destinations qui appellent la mer Rouge leur maison. Chaque voyage que nous organisons est ancre dans une connaissance de premiere main des eaux locales, des vents saisonniers, des sentiers desertiques et des partenaires d'hospitalite de confiance a travers l'Egypte.",
-      "para2": "Plutot que de traiter le voyage comme une liste de controle rigide, nous nous concentrons sur un rythme calme, des conseils honnetes, la securite dans le desert et la preparation culturelle—afin que les clients puissent monter sur un bateau, dans un canyon ou dans une suite cotiere avec une confiance totale.",
-      "tags": [
-        "Operations locales en mer Rouge",
-        "Planification axee sur la securite",
-        "Support personnel aux invites"
+      "breadcrumbHome": "Accueil",
+      "breadcrumbAbout": "A Propos",
+      "mainTitle": "A Propos De Nous",
+      "eyebrow": "QUI SOMMES-NOUS",
+      "heading": "Votre Partenaire De Confiance Pour Decouvrir L'Egypte Authentique",
+      "description": "Fondee sur les rives ensoleillees de Hurghada, Bellevue Travel relie les voyageurs curieux a l'ame vivante de l'Egypte, des sanctuaires coralliens de Marsa Alam aux temples intemporels du Nil a Louxor et au Caire. Notre mission est de rendre chaque excursion fluide, transparente et inoubliable.",
+      "bullets": [
+        "Operateur Touristique Egyptien Certifie",
+        "Guides Agrees Mer Rouge & Nil",
+        "Support Conciergerie Locale 24/7"
       ]
     },
     "mission": {
       "heading": "Notre Mission",
-      "statement": "Offrir des voyages surs, bien structures et transparents, de la premiere demande jusqu'au depart final.",
-      "points": [
-        "Privilegier la securite avec des instructeurs certifies, du materiel entretenu et des briefings clairs.",
-        "Maintenir les horaires organises avec des transferts fiables et une coordination locale directe.",
-        "Communiquer les inclusions, les options et les tarifs ouvertement, sans aucune ambiguite."
-      ],
-      "footer": "Standards concrets sur chaque route terrestre et maritime"
+      "description": "Guider nos voyageurs a chaque etape avec honnetete, securite et attention locale, en proposant des sorties en mer en petits groupes, des cours de plongee PADI/SSI et des transferts sans frais caches."
     },
     "whatWeOffer": {
-      "heading": "Ce que nous offrons",
-      "description": "Six piliers fondamentaux couvrant chaque aspect d'un voyage en Egypte — des sorties en recif et des cours de plongee aux sejours et aux transferts.",
-      "pillars": [
+      "heading": "Ce Que Nous Offrons",
+      "subtitle": "Aventures completes en mer Rouge, expeditions culturelles et logistique de voyage fluide adaptee a vos besoins.",
+      "items": [
         {
-          "title": "Excursions & Voyages",
-          "description": "Sorties de snorkeling guidees, journees en bateau aux iles, safaris dans le desert et escales cotieres iconiques pour le confort et la facilite."
+          "id": "trips",
+          "icon": "/About/oi.svg",
+          "title": "Sorties Mer Rouge & Safari",
+          "description": "Snorkeling avec les tortues de mer, excursions en bateau et safaris en quad au coucher du soleil."
         },
         {
-          "title": "Destinations de la mer Rouge",
-          "description": "Decouvrez des baies vibrantes, des lagunes calmes et des escales cotieres iconiques a Hurghada, Marsa Alam et les rivages voisins."
+          "id": "diving",
+          "icon": "/About/oi (1).svg",
+          "title": "Cours De Plongee PADI & SSI",
+          "description": "Initiations Discover Scuba jusqu'aux certifications d'open water reconnues internationalement."
         },
         {
-          "title": "Cours de plongee certifies",
-          "description": "Plongees d'introduction structurees et parcours de certification reconnus, diriges par des instructeurs experimentes sur des sites peu frequentes."
+          "id": "cultural",
+          "icon": "/About/oi (2).svg",
+          "title": "Circuits Culturels & Nil",
+          "description": "Circuits prives avec egyptologues a Louxor, Karnak, Gizeh et Assouan."
         },
         {
-          "title": "Hebergements selectionnes",
-          "description": "Resorts et hotels soigneusement choisis avec des plans tarifaires clairs et une flexibilite d'occupation des chambres pour les voyageurs solo, les couples et les familles."
-        },
-        {
-          "title": "Transferts prives",
-          "description": "Transferts aeroportuaires fiables, liaisons hotel-marina et transport fluide entre les destinations."
-        },
-        {
-          "title": "Offres & Forfaits personnalises",
-          "description": "Sejours, excursions en mer et transferts combines de maniere reflechie pour une valeur optimale tout au long de votre visite."
+          "id": "transfers",
+          "icon": "/About/oi (3).svg",
+          "title": "Transferts & Billetterie",
+          "description": "Transferts prives ponctuels aux aeroports, prises en charge a l'hotel et assistance vols nationaux."
         }
       ]
     },
     "vision": {
       "heading": "Notre Vision",
-      "statement": "Une mer Rouge et une Egypte ou les recifs florissants, le patrimoine vivant et l'hospitalite reflechie perdurent ensemble.",
-      "description": "Nous regardons vers un avenir ou le voyage approfondit le respect des habitats coralliens fragiles, des paysages desertiques et des communautes locales—laissant chaque lieu visite en meilleur etat et chaque client plus connecte a l'Egypte.",
-      "footer": "Gestion a long terme & Decouverte responsable"
+      "description": "Definir la reference d'une hospitalite egyptienne authentique et durable, alliant preservation des recifs, recits culturels authentiques et confort moderne pour creer un lien durable avec l'Egypte."
+    },
+    "stats": {
+      "yearsExperience": "ANNEES D'EXPERIENCE",
+      "happyTravelers": "VOYAGEURS SATISFAITS",
+      "curatedTrips": "EXCURSIONS & COURS",
+      "certifiedGuides": "GUIDES & INSTRUCTEURS CERTIFIES"
     }
   },
   "contact": {
     "hero": {
-      "heading": "Contactez-nous au bord de la mer Rouge",
-      "description": "Planifiez vos excursions en mer Rouge, sejours a l'hotel et transferts prives avec notre equipe a Hurghada. Support local direct en cinq langues, chaque jour.",
+      "heading": "Nous Sommes La Pour Vous Aider",
+      "description": "Planifiez vos excursions en mer Rouge, sejours a l'hotel et transferts prives avec notre equipe a Hurghada. Support local direct en cinq langues tous les jours.",
       "location": "Hurghada El Kawther, Egypte"
     },
     "cards": {
@@ -101,13 +96,13 @@
       "copiedToClipboard": "copie dans le presse-papiers"
     },
     "form": {
-      "heading": "Envoyer un message",
+      "heading": "Comment Pouvons-Nous Vous Aider ?",
       "fullName": "Nom complet",
-      "email": "Email",
+      "email": "Adresse Email",
       "phoneWhatsApp": "Telephone / WhatsApp",
       "subject": "Sujet",
       "message": "Message",
-      "messagePlaceholder": "Parlez-nous de vos dates de voyage, de votre hotel ou de vos questions...",
+      "messagePlaceholder": "Parlez-nous de vos dates de voyage, de votre hotel ou posez vos questions...",
       "send": "Envoyer le message",
       "sending": "Envoi en cours...",
       "sent": "Message envoye",
@@ -119,17 +114,44 @@
         "Transfert prive",
         "Cours de plongee",
         "Renseignement general"
-      ]
+      ],
+      "subtitle": "envoyez un message et nous vous repondrons dans les plus brefs delais",
+      "firstName": "Prenom",
+      "firstNamePlaceholder": "ex. Ahmed",
+      "lastName": "Nom",
+      "lastNamePlaceholder": "ex. Hassan",
+      "phone": "Numero De Telephone",
+      "phonePlaceholder": "+20 100 000 0000",
+      "emailPlaceholder": "nom@exemple.com",
+      "sendInquiry": "Envoyer La Demande",
+      "privacy": "Vos informations sont strictement confidentielles et protegees selon nos conditions de confidentialite."
     },
     "map": {
-      "heading": "Hurghada Marina",
+      "heading": "Nos Bureaux",
       "address": "Boulevard de la Marina de Hurghada, mer Rouge, Egypte",
-      "openInMaps": "Ouvrir dans Google Maps"
+      "openInMaps": "Ouvrir dans Google Maps",
+      "subtitle": "Visitez-nous a Hurghada pour vos reservations et conseils sur place",
+      "redSeaOffice": "BUREAU MER ROUGE",
+      "branchTitle": "Agence Hurghada Promenade",
+      "branchAddress": "Suite 402, Sea View Plaza, Promenade Road, Hurghada, Egypte"
+    },
+    "info": {
+      "eyebrow": "CONTACT DIRECT",
+      "heading": "Nos Coordonnees",
+      "description": "Des questions sur les excursions en mer Rouge, la plongee ou les transferts prives ? Contactez notre equipe dediee via les canaux ci-dessous.",
+      "phoneLabel": "NUMEROS DE TELEPHONE",
+      "phoneValue": "+20 123 456 7890",
+      "emailLabel": "ADRESSES EMAIL",
+      "emailValue": "info@bellevuetravel.com",
+      "officeLabel": "NOS BUREAUX",
+      "officeValue": "Cote de la Mer Rouge : Hurghada Promenade, Egypte",
+      "hoursLabel": "HEURES D'OUVERTURE",
+      "hoursValue": "Lundi - Samedi : 09h00 - 21h00"
     }
   },
   "destinations": {
     "header": {
-      "title": "Explorez Nos Destinations",
+      "title": "Nos Destinations",
       "subtitle": "Des merveilles antiques aux paradis naturels"
     },
     "banner": {
@@ -149,8 +171,10 @@
   "accommodation": {
     "hero": {
       "eyebrow": "Sejournez avec Nous",
-      "heading": "Hotels et Resorts Selectionnes en Egypte",
-      "description": "Des plages paisibles de la mer Rouge aux palais historiques du Nil, decouvrez un confort exceptionnel pour des voyages inoubliables."
+      "heading": "Votre Séjour Parfait Commence Ici",
+      "description": "Explorez des hotels et complexes selectionnes, des escapades balneaires relaxantes aux destinations inoubliables a travers l'Egypte.",
+      "breadcrumbHome": "Accueil",
+      "breadcrumbAccommodation": "Hebergement"
     },
     "grid": {
       "eyebrow": "Sejournez avec Nous",
@@ -161,7 +185,8 @@
       "verifiedStay": "Sejour Verifie",
       "star": "Etoile",
       "details": "Details",
-      "inquire": "Demande"
+      "inquire": "Demander Maintenant",
+      "stars": "Etoiles"
     },
     "states": {
       "loading": "Chargement des hebergements...",
@@ -181,6 +206,7 @@
       "selectRoomAndBook": "Choisir une Chambre et Reserver",
       "aboutHeading": "A Propos de l'Hotel",
       "facilitiesHeading": "Equipements et Services de l'Hotel",
+      "facilitiesSubtitle": "Tout ce dont vous avez besoin pour un sejour detendu en mer Rouge, inclus dans votre reservation.",
       "otherStaysTitle": "Autres Hebergements Recommandes",
       "otherStaysSubtitle": "Explorez davantage d'hotels de luxe et de resorts en bord de mer en Egypte",
       "booking": {
@@ -232,8 +258,10 @@
   "blog": {
     "hero": {
       "eyebrow": "Blog de Voyage",
-      "heading": "Histoires, Conseils et Inspiration",
-      "description": "Itineraires d'experts, guides de plongee et recommandations locales pour vous aider a planifier et profiter de votre voyage en Egypte."
+      "heading": "Des Recits Qui Inspirent Votre Prochain Voyage",
+      "description": "Explorez nos guides de voyage, tresors caches, destinations phares et conseils d experts pour rendre chaque voyage inoubliable.",
+      "breadcrumbHome": "Accueil",
+      "breadcrumbBlogs": "Blogs"
     },
     "grid": {
       "eyebrow": "Blog de Voyage",
@@ -265,7 +293,26 @@
       "notFoundDesc": "L'article que vous recherchez n'existe pas ou a ete supprime.",
       "backToBlog": "Retour au Blog",
       "moreArticles": "Plus d'Articles",
-      "continueExploring": "Continuez a explorer l'Egypte"
+      "continueExploring": "Continuez a explorer l'Egypte",
+      "breadcrumbHome": "Accueil",
+      "breadcrumbBlog": "Blog",
+      "share": "Partager",
+      "linkCopied": "Lien copie dans le presse-papiers",
+      "inThisGuide": "Dans Ce Guide",
+      "leaveCommentToc": "Laisser un commentaire",
+      "relatedArticles": "Articles Similaires",
+      "commentHeading": "Laisser un Commentaire ou une Question",
+      "commentSubtitle": "Vous planifiez une visite ou avez une question sur ce guide ? Partagez vos pensees ci-dessous.",
+      "commentFullName": "Nom complet",
+      "commentFullNamePlaceholder": "ex. Clara Hoffmann",
+      "commentEmail": "Adresse email",
+      "commentEmailPlaceholder": "clara@example.com",
+      "commentMessage": "Message / commentaire",
+      "commentMessagePlaceholder": "Ecrivez votre commentaire ou question...",
+      "postComment": "Publier le Commentaire",
+      "commentSent": "Commentaire Envoye",
+      "commentSuccess": "Merci ! Votre commentaire a bien ete recu.",
+      "commentError": "Veuillez remplir tous les champs obligatoires."
     }
   },
   "homePage": {
@@ -352,10 +399,29 @@
       "trips": "Voyages"
     },
     "divingCourses": {
-      "eyebrow": "COURS DE PLONGÉE",
-      "heading": "Apprenez à Plonger en Mer Rouge",
-      "description": "Développez vos compétences avec des instructeurs certifiés, les meilleurs sites et des standards internationaux.",
-      "cta": "Explorer les Cours de Plongée",
+      "heading": "Cours de Plongée",
+      "subtitle": "Que ce soit votre première respiration sous l'eau ou votre prochaine certification, nous vous ferons plonger dans la mer Rouge.",
+      "stepsTitle": "Apprenez à Plonger en Quatre Étapes",
+      "step1Title": "Découverte",
+      "step1Desc": "Introduction à la plongée et à quoi s'attendre",
+      "step2Title": "Entraînement en Piscine",
+      "step2Desc": "Pratiquez vos compétences dans notre session en piscine sécurisée",
+      "step3Title": "Milieu Naturel",
+      "step3Desc": "Plongez en eau libre avec votre instructeur",
+      "step4Title": "Obtenez Votre Certification",
+      "step4Desc": "Obtenez votre brevet et plongez n'importe où",
+      "benefitsTitle": "Plongez Avec Bellevue Travel",
+      "benefit1": "Instructeurs certifiés PADI expérimentés",
+      "benefit2": "Petits groupes pour une attention personnalisée",
+      "benefit3": "Tout l'équipement fourni, apportez simplement votre sourire",
+      "card1Title": "Discover Scuba",
+      "card1Desc": "Débutant",
+      "card2Title": "Open Water",
+      "card2Desc": "Certification",
+      "card3Title": "Aventures Avancées",
+      "card3Desc": "Perfectionnement",
+      "startAdventure": "Commencez Votre Aventure",
+      "cta": "Commencez Votre Aventure",
       "from": "À partir de"
     },
     "accommodation": {
@@ -363,6 +429,8 @@
       "heading": "Hébergement en Égypte",
       "subtitle": "Hôtels et centres de villégiature soigneusement sélectionnés, de la Mer Rouge au Nil.",
       "viewAll": "Voir Tout",
+      "inquireNow": "Demander Maintenant",
+      "stars": "Étoiles",
       "errorLoading": "Impossible de charger les hébergements pour le moment.",
       "browseAll": "Parcourir Tous les Hôtels",
       "noHotels": "Aucun hébergement disponible pour le moment."
@@ -384,17 +452,10 @@
     },
     "transfers": {
       "eyebrow": "TRANSFERTS",
-      "heading": "Transferts Privés & Aéroport Confortables",
-      "description": "Voyagez en toute sérénité. Chauffeurs agréés, véhicules modernes climatisés et prix fixes – des navettes aéroport aux trajets interurbains.",
+      "heading": "Transferts Haut de Gamme, Où Que Vous Alliez",
+      "description": "Profitez de transferts fluides et fiables avec des chauffeurs professionnels, des véhicules confortables et des trajets sans encombre de l'aéroport à votre destination.",
       "bookTransfer": "Réserver un Transfert",
-      "vehicles": {
-        "car": "Voiture",
-        "carCapacity": "1–3 passagers",
-        "minibus": "Minibus",
-        "minibusCapacity": "4–7 passagers",
-        "bus": "Bus",
-        "busCapacity": "8–18 passagers"
-      }
+      "transfersOverview": "Aperçu des Transferts"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -404,33 +465,41 @@
     },
     "reviews": {
       "eyebrow": "TÉMOIGNAGES DE VOYAGEURS",
-      "heading": "Ce Que Disent Nos Voyageurs",
-      "divider": "Expériences réelles d'invités qui ont exploré la Mer Rouge, le Nil et au-delà avec nous.",
+      "heading": "Avis",
+      "divider": "Commentaires vérifiés de voyageurs qui ont rejoint nos voyages et cours.",
       "averageRating": "Note Moyenne",
       "basedOn": "Basé sur {{count}} avis",
       "writeReview": "Écrire un Avis",
       "loading": "Chargement des avis des voyageurs...",
       "noReviews": "Aucun Avis Soumis",
-      "noReviewsDesc": "Soyez le premier voyageur à partager votre expérience Egypt Travel Swiss avec la communauté.",
+      "noReviewsDesc": "Soyez le premier voyageur à partager votre expérience Bellevue Travel avec la communauté.",
       "writeFirstReview": "Écrire le Premier Avis",
       "previousReviews": "Avis précédents",
       "nextReviews": "Avis suivants",
-      "goToSlide": "Aller à la diapositive {{number}}"
+      "goToSlide": "Aller à la diapositive {{number}}",
+      "basedOnDefault": "Basé sur plus de 2 300 avis"
     },
     "categories": {
       "heading": "Catégories",
+      "description": "Des dunes dorées aux récifs coralliens, choisissez l'expérience de la mer Rouge qui correspond à votre voyage.",
       "subtitle": "Tout pour Votre Aventure Égyptienne",
       "viewAll": "Voir Toutes les Catégories",
       "exploreTrips": "Explorer les Circuits",
       "emptyTitle": "Aucune catégorie disponible pour le moment."
     },
     "bestTrips": {
+      "heading": "Circuits les Plus Populaires",
       "titlePart1": "MEILLEURS",
       "titlePart2": "VOYAGES",
-      "subtitle": "Nos expériences les plus appréciées à travers l'Égypte, des récifs de la mer Rouge aux merveilles intemporelles du Nil.",
+      "subtitle": "Trouvez votre prochaine aventure préférée parmi nos meilleures sélections sur la mer Rouge.",
       "bookNow": "Réserver Maintenant",
       "addToCart": "Ajouter au Panier",
       "viewMore": "Voir Plus",
+      "private": "Privé",
+      "group": "Groupe",
+      "review": "Avis",
+      "reviews": "Avis",
+      "noReviewsYet": "Nouveau",
       "perPerson": "/ personne",
       "priceOnContact": "Prix disponible sur contact",
       "noTrips": "Aucun voyage disponible pour le moment.",
@@ -505,9 +574,9 @@
   },
   "divingCourses": {
     "hero": {
-      "eyebrow": "Cours de Plongee",
-      "title": "Apprenez a Plonger en Mer Rouge",
-      "subtitle": "Perfectionnez vos competences avec des instructeurs certifies, des sites exceptionnels et des standards internationaux."
+      "eyebrow": "COURS DE PLONGEE",
+      "title": "Commencez Votre Voyage Sous-Marin",
+      "subtitle": "Explorez les recifs coralliens et la vie marine avec des instructeurs certifies. Des debutants aux plongeurs experimentes, trouvez votre aventure parfaite."
     },
     "grid": {
       "eyebrow": "Explorez Nos Programmes de Formation",
@@ -520,10 +589,10 @@
       "emptyDesc": "Nous n'avons actuellement aucun cours actif repertorie. Veuillez revenir bientot."
     },
     "card": {
-      "startingFrom": "A partir de",
-      "perPerson": "/ personne",
-      "details": "Details du Cours",
-      "book": "Reserver le Cours"
+      "startingFrom": "A Partir De",
+      "perPerson": "/ plongeur",
+      "details": "Details Du Cours",
+      "book": "Reserver Le Cours"
     },
     "progression": {
       "eyebrow": "Votre Parcours Sous-Marin",
@@ -560,8 +629,8 @@
       ]
     },
     "bottomBanner": {
-      "eyebrow": "Vous ne savez pas par ou commencer ?",
-      "heading": "Votre Prochaine Aventure Vous Attend",
+      "eyebrow": "Pret Pour Votre Prochaine Evasion ?",
+      "heading": "Rendez Votre Experience En Mer Rouge Inoubliable",
       "cta": "Planifier Votre Voyage"
     },
     "detail": {
@@ -614,7 +683,21 @@
       "reviewSuccessMessage": "Merci ! Votre avis a ete soumis pour moderation.",
       "backToCourses": "Retour aux Cours de Plongee",
       "notFoundTitle": "Cours de Plongee Non Trouve",
-      "notFoundDesc": "Le cours de plongee demande n'existe pas ou a ete deplace."
+      "notFoundDesc": "Le cours de plongee demande n'existe pas ou a ete deplace.",
+      "dollarGoesHeading": "Ou va chaque dollar (par plongeur)",
+      "dollarGoesTotalBadge": "Total : {amount} / plongeur",
+      "dollarGoesPerDiver": "par plongeur",
+      "dollarGoesTotalLabel": "Prix total du cours par plongeur",
+      "dollarGoesTotalDesc": "Inclut tous les elements de tarification du cours",
+      "dollarGoesAllIn": "PAR PLONGEUR • TOUT COMPRIS",
+      "reviewsSubtitle": "Avis verifies de voyageurs ayant participe a nos excursions et cours."
+    },
+    "tabs": {
+      "all": "Tous Les Cours",
+      "firstTime": "Debutant & Premiere Fois",
+      "core": "Certifications Fondamentales",
+      "advanced": "Avance & Sauvetage",
+      "specialty": "Specialite & Pro"
     }
   },
   "bookingSuccess": {
@@ -627,7 +710,8 @@
       "title": "Votre Reservation est Confirmee !",
       "thankYouGuest": "Merci, {name}.",
       "thankYou": "Merci !",
-      "description": "Notre equipe conciergerie Mer Rouge a enregistre vos coordonnees et vous contactera directement pour finaliser votre arrivee."
+      "description": "Notre equipe conciergerie Mer Rouge a enregistre vos coordonnees et vous contactera directement pour finaliser votre arrivee.",
+      "confirmedOn": "Confirme le"
     },
     "hotel": {
       "eyebrow": "Details Verifies de la Reservation",
@@ -701,30 +785,30 @@
     },
     "actions": {
       "chatWhatsApp": "Discuter avec la Conciergerie sur WhatsApp",
-      "defaultInquiry": "Bonjour Egypt Travel Swiss, je viens de finaliser une demande de reservation pour \"{title}\". Pourriez-vous confirmer mes coordonnees ?"
+      "defaultInquiry": "Bonjour Bellevue Travel, je viens de finaliser une demande de reservation pour \"{title}\". Pourriez-vous confirmer mes coordonnees ?"
     }
   },
   "transfers": {
     "hero": {
-      "eyebrow": "Services de Transfert",
-      "title": "Transferts Aeroport Confortables et Fiables a Hurghada",
-      "description": "Service de transfert prive professionnel avec chauffeurs agrees et vehicules recents climatises. Tarifs fixes transparents, accueil personnalise inclus."
+      "eyebrow": "BUREAU DE TRANSFERT MER ROUGE & NIL",
+      "title": "Demande de transfert privé et commercial",
+      "description": "Organisez vos prises en charge à l'aéroport, transferts hôteliers et trajets vers Hurghada, Le Caire, Louxor et Marsa Alam avec chauffeur privé et bagages sur mesure."
     },
     "bookingForm": {
-      "heading": "Itineraire et Voyageurs",
+      "heading": "Formulaire de réservation",
       "reset": "Reinitialiser",
-      "from": "Lieu de Prise en Charge",
-      "to": "Destination",
+      "from": "De",
+      "to": "À",
       "selectFrom": "Selectionner le point de depart",
       "selectTo": "Selectionner la destination",
       "swap": "Inverser depart et destination",
       "adults": "Adultes",
       "adult": "Adulte",
-      "children": "Enfants (moins de 12 ans)",
+      "children": "Enfants",
       "child": "Enfant",
-      "transferType": "Type de Transfert",
-      "oneWay": "Aller Simple",
-      "roundTrip": "Aller-Retour",
+      "transferType": "Type de trajet",
+      "oneWay": "Aller simple",
+      "roundTrip": "Aller-retour",
       "passengers": "Passagers",
       "noRoutesFound": "Aucun tarif configure pour ce trajet. Notre conciergerie est disponible sur WhatsApp."
     },
@@ -744,11 +828,11 @@
     },
     "schedule": {
       "heading": "Horaires du Trajet",
-      "tripDate": "Date de Prise en Charge",
-      "tripTime": "Heure de Prise en Charge",
-      "returnDate": "Date de Retour",
-      "returnTime": "Heure de Retour",
-      "returnSection": "Horaires du Trajet Retour",
+      "tripDate": "Date de prise en charge",
+      "tripTime": "Heure de prise en charge",
+      "returnDate": "Date de retour",
+      "returnTime": "Heure de retour",
+      "returnSection": "TRAJET RETOUR ALLER-RETOUR",
       "additionalHours": "Heures d Attente ou d Arret Supplementaires",
       "additionalHoursHelp": "Ajoutez des heures pour des arrets shopping, visites ou mise a disposition prolongee.",
       "hours": "{count} Heures",
@@ -756,15 +840,15 @@
       "noExtraHours": "Aucune heure supplementaire"
     },
     "customer": {
-      "heading": "Informations Client et Coordonnees",
-      "fullName": "Nom Complet",
-      "fullNamePlaceholder": "ex. Jean Dupont",
+      "heading": "Informations client",
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Votre nom complet",
       "nationality": "Indicatif Pays",
       "selectNationality": "Choisir indicatif",
-      "email": "Adresse Email",
+      "email": "Adresse e-mail",
       "emailPlaceholder": "jean@example.com",
-      "preferredContact": "Canal de Contact Prefere",
-      "phone": "Numero de Telephone / WhatsApp",
+      "preferredContact": "Méthode de contact préférée",
+      "phone": "Téléphone / WhatsApp",
       "phonePlaceholder": "+33 6 00 00 00 00",
       "luggage": "Nombre de Bagages",
       "methods": {
@@ -775,26 +859,26 @@
       }
     },
     "notes": {
-      "heading": "Demandes Particulieres et Vol",
+      "heading": "Notes et demandes spéciales",
       "label": "Numero de Vol / Details d Arrivee / Remarques",
-      "placeholder": "ex. Vol AF 1234 arrivant a 14h20, nous voyageons avec une poussette."
+      "placeholder": "Numéro de vol, siège enfant, nom de l'hôtel ou assistance particulière..."
     },
     "summary": {
       "heading": "Recapitulatif de la Reservation",
-      "vehicleType": "Categorie de Vehicule",
+      "vehicleType": "Véhicule",
       "route": "Itineraire",
-      "service": "Formule",
+      "service": "Type de trajet",
       "oneWay": "Aller Simple",
       "roundTrip": "Aller-Retour",
-      "schedule": "Horaires",
+      "schedule": "Départ",
       "returnSchedule": "Retour",
       "outboundPrice": "Trajet Aller",
       "returnPrice": "Trajet Retour",
       "roundTripDiscount": "Remise Aller-Retour ({pct}%)",
       "extraHoursCost": "Attente Supplementaire ({hours}h)",
-      "totalPrice": "Prix Total",
-      "allTaxesIncluded": "EUR - Toutes taxes et peages inclus",
-      "guarantees": "Meilleur Tarif Garanti - Chauffeurs Professionnels - Suivi des Vols",
+      "totalPrice": "Prix total",
+      "allTaxesIncluded": "Tarif fixe · toutes taxes comprises",
+      "guarantees": "Paiement au chauffeur ou en ligne · Annulation gratuite jusqu'à 24h",
       "submit": "Confirmer la Reservation du Transfert",
       "submitting": "Traitement en cours...",
       "pricingUnavailable": "Tarif sur Demande - Contactez la Conciergerie",
@@ -816,18 +900,46 @@
       "title": "Besoin d une Coordination Particuliere ou Logistique de Groupe ?",
       "description": "Notre bureau d Hurghada organise vos convois VIP, transferts inter-villes (Le Caire, Louxor) et prises en charge urgentes.",
       "button": "Discuter avec la Conciergerie sur WhatsApp"
-    }
+    },
+    "breadcrumbServices": "Services",
+    "breadcrumbTransfers": "Transferts",
+    "bookingFormSubtitle": "Sélectionnez votre point de prise en charge, destination, passagers et type de trajet.",
+    "scheduleSubtitle": "Indiquez votre heure d'atterrissage ou de prise en charge à l'hôtel.",
+    "customerSubtitle": "Votre chauffeur tiendra une pancarte à votre nom aux arrivées.",
+    "notesSubtitle": "Tout ce que notre équipe doit savoir avant votre prise en charge.",
+    "notesOptional": "Optionnel",
+    "bookingSummaryEyebrow": "RÉSUMÉ DE RÉSERVATION",
+    "yourTransferTitle": "Votre Transfert",
+    "trust1Title": "À l'heure, à chaque fois",
+    "trust1Desc": "Les chauffeurs suivent votre vol en direct.",
+    "trust2Title": "Agréé et assuré",
+    "trust2Desc": "Chauffeurs professionnels et vérifiés.",
+    "trust3Title": "Accueil personnalisé",
+    "trust3Desc": "Pancarte aux arrivées, aide pour les bagages."
   },
   "categoriesPage": {
-    "title": "Trouvez Votre Chemin vers l'Émerveillement",
-    "subtitle": "Cinq façons de vivre l'extraordinaire.",
+    "title": "Explorez l'Égypte par Catégorie",
+    "subtitle": "Choisissez votre expérience idéale sur la Mer Rouge ou le Nil. Explorez vos catégories préférées et découvrez les meilleures excursions.",
     "homeHeading": "Catégories",
     "homeSubtitle": "Tout pour votre aventure égyptienne",
     "viewAll": "Voir Toutes les Catégories",
     "exploreTrips": "Explorer les Excursions",
     "emptyTitle": "Aucune catégorie disponible pour le moment.",
     "errorTitle": "Impossible de charger les catégories.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbCategories": "Catégories",
+    "badge": "Catégories d'Activités Sélectionnées",
+    "items": {
+      "snorkeling": "Snorkeling",
+      "safari": "Safari",
+      "culture": "Culture",
+      "spa": "Spa",
+      "flying": "Vol",
+      "diving": "Plongée",
+      "historical": "Historique",
+      "waterSports": "Sports Nautiques"
+    }
   },
   "tripTypesPage": {
     "title": "Trouvez Votre Chemin vers l'Émerveillement",
@@ -840,8 +952,8 @@
     "hero": {
       "breadcrumbHome": "Accueil",
       "breadcrumbTrips": "Voyages",
-      "heading": "Votre Prochain Voyage Commence Ici",
-      "subtitle": "Découvrez des excursions inoubliables, des destinations à couper le souffle et des moments mémorables sur la mer Rouge et au-delà."
+      "heading": "Explorez Au-Delà De L'Ordinaire",
+      "subtitle": "Découvrez des destinations extraordinaires, des aventures inoubliables et des expériences uniques qui vous attendent sur la mer Rouge."
     },
     "filters": {
       "searchPlaceholder": "Rechercher des voyages...",
@@ -853,7 +965,16 @@
       "minPrice": "Prix Min",
       "maxPrice": "Prix Max",
       "priceRange": "Fourchette de Prix",
-      "clearFilters": "Effacer les Filtres"
+      "clearFilters": "Effacer les Filtres",
+      "filter": "Filtre",
+      "clearAllFilter": "Effacer tous les filtres",
+      "destination": "Destination",
+      "anyDestination": "Toutes les destinations",
+      "categories": "Catégories",
+      "tripTypes": "Types de voyages",
+      "allTrips": "Tous les voyages",
+      "to": "À",
+      "search": "Rechercher"
     },
     "card": {
       "perPerson": "EUR / personne",
@@ -960,7 +1081,24 @@
     "promoNotForTrip": "Ce code promo n'est pas valable pour ce voyage",
     "discount": "Remise",
     "whatsappFullPriceNotice": "Veuillez nous contacter sur WhatsApp pour connaître le tarif complet.",
-    "contactOnWhatsapp": "Contacter sur WhatsApp"
+    "contactOnWhatsapp": "Contacter sur WhatsApp",
+    "tripDetailsTitle": "Details Du Voyage",
+    "expandAll": "Tout Developper",
+    "collapseAll": "Tout Reduire",
+    "highlightsSubtitle": "Moments forts de cette excursion",
+    "tripItinerary": "Itineraire Du Voyage",
+    "itinerarySubtitle": "Du debut a la fin",
+    "includedExcluded": "Inclus & Non Inclus",
+    "inclusionsSubtitle": "Detail transparent de ce que comprend votre tarif",
+    "bringSubtitle": "Preparez votre sac avec tout le necessaire pour une sortie confortable.",
+    "adultsAge": "13+ ans",
+    "childAge": "6 - 12 ans",
+    "infantAge": "0 - 5 ans",
+    "freeCancellationShort": "Annulation gratuite disponible",
+    "faqHeading": "Questions Frequentes",
+    "faqSubtitle": "Vous ne trouvez pas ce que vous cherchez ? Notre equipe repond en quelques heures.",
+    "noTripFaqs": "Aucune question frequente specifique a ce voyage n'est disponible pour le moment.",
+    "reviewsSubtitle": "Avis verifies des voyageurs ayant participe a nos excursions et cours."
   },
   "whyChooseUs": {
     "eyebrow": "NOTRE ENGAGEMENT",
@@ -974,7 +1112,16 @@
     "guidesTitle": "Guides Professionnels",
     "guidesSubtitle": "Experts locaux",
     "hotelsTitle": "Hotels Selectionnes",
-    "hotelsSubtitle": "Sejours d'exception"
+    "hotelsSubtitle": "Sejours d'exception",
+    "title": "Pourquoi nous choisir",
+    "expertsTitle": "Experts locaux de la Mer Rouge",
+    "expertsSubtitle": "Des guides sélectionnés qui connaissent chaque récif, dune et baie cachée.",
+    "priceTitle": "Garantie du meilleur prix",
+    "priceSubtitle": "Tarifs transparents sans frais cachés, et nous nous alignons sur toute offre plus avantageuse.",
+    "certifiedTitle": "Sûr et certifié",
+    "certifiedSubtitle": "Instructeurs certifiés PADI, opérateurs agréés et excursions entièrement assurées.",
+    "supportTitle": "Assistance 24/7",
+    "supportSubtitle": "De vraies personnes sur WhatsApp avant, pendant et après votre voyage."
   },
   "flightsPage": {
     "heroEyebrow": "COMPTOIR AERIEN MER ROUGE & NIL",
@@ -1046,14 +1193,14 @@
     "clearForm": "Effacer",
     "submitRequest": "Envoyer la Demande",
     "submitting": "Envoi en cours...",
-    "sidebarTitle": "Votre Demande",
+    "sidebarTitle": "Résumé du vol",
     "legSingular": "VOL",
     "legPlural": "VOLS",
     "outboundSummary": "DEPART ALLER",
     "returnSummary": "VOL RETOUR",
-    "manifestSummary": "PASSAGERS",
+    "manifestSummary": "Tarif de base",
     "totalLabel": "Total",
-    "totalBaggage": "FRANCHISE BAGAGES TOTALE",
+    "totalBaggage": "bagages",
     "piecesAcrossManifest": "bagages au total",
     "sidebarNotice": "Aucun paiement requis. Reponse sous 24 heures.",
     "trust1Title": "Reponse sous 24 heures",
@@ -1082,14 +1229,25 @@
     "validationDates": "Veuillez choisir des dates de depart et de retour valides.",
     "validationPassengers": "Veuillez renseigner le nom et le passeport de chaque passager.",
     "successToast": "Votre demande de vol a ete envoyee avec succes!",
-    "errorToast": "Impossible d'envoyer la demande. Verifiez vos informations."
+    "errorToast": "Impossible d'envoyer la demande. Verifiez vos informations.",
+    "yourEnquiry": "VOTRE DEMANDE",
+    "requestStatusTitle": "Statut De La Demande",
+    "requestStatusSubtitle": "Suivez votre demande de l envoi au billet electronique.",
+    "statusStep1Title": "Demande envoyee",
+    "statusStep1Sub": "Envoyez vos details",
+    "statusStep2Title": "Devis pret",
+    "statusStep2Sub": "Sous quelques heures",
+    "statusStep3Title": "Confirmer",
+    "statusStep3Sub": "Valider l itineraire",
+    "statusStep4Title": "Billet emis",
+    "statusStep4Sub": "Sous 24h"
   },
   "cartPage": {
     "breadcrumbHome": "Accueil",
     "breadcrumbTrips": "Excursions",
     "breadcrumbCart": "Panier",
     "title": "Panier & Reservation",
-    "description": "Consultez vos excursions selectionnees, choisissez vos dates et confirmez votre reservation en une etape simple.",
+    "description": "Examinez vos excursions, choisissez vos dates de départ et finalisez votre réservation.",
     "emptyTitle": "Votre panier est vide",
     "emptyDesc": "Vous n'avez pas encore ajoute d'excursions a votre panier. Decouvrez notre selection d'aventures a travers l'Egypte.",
     "exploreTrips": "Decouvrir les excursions",
@@ -1132,7 +1290,7 @@
     "tripsCount": "{count} Excursion(s)",
     "noPrepayment": "Aucun pre-paiement requis. Confirmation securisee via notre conciergerie WhatsApp.",
     "proceedToBooking": "Procéder à la réservation",
-    "bookingFormBreadcrumb": "Formulaire de réservation",
+    "bookingFormBreadcrumb": "Paiement",
     "bookingFormPageTitle": "Finalisez votre réservation",
     "bookingFormPageDesc": "Saisissez les coordonnées du voyageur principal et de prise en charge à l'hôtel pour confirmer votre itinéraire.",
     "backToCart": "Retour au panier",

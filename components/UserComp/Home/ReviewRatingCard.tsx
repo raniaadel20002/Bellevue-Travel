@@ -29,10 +29,10 @@ export default function ReviewRatingCard({
     <div className="bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-sm border border-black/5 flex flex-col justify-between">
       <div>
         <div className="flex items-baseline gap-2 mb-2">
-          <span className="font-[family-name:var(--font-lato)] text-5xl sm:text-6xl font-bold text-[#013E51] leading-none">
+          <span className="font-sans text-5xl sm:text-6xl font-bold text-[#101C49] leading-none">
             {formattedRating}
           </span>
-          <span className="font-[family-name:var(--font-lato)] text-2xl font-normal text-[#013E51]/50">
+          <span className="font-sans text-2xl font-normal text-[#101C49]/50">
             / 5
           </span>
         </div>
@@ -40,11 +40,11 @@ export default function ReviewRatingCard({
         {/* Gold Stars */}
         <div className="flex items-center gap-1.5 mb-2">
           {[1, 2, 3, 4, 5].map((s) => (
-            <FiStar key={s} className="text-lg fill-[#E8B34A] text-[#E8B34A]" />
+            <FiStar key={s} className="text-lg fill-[#FDE61A] text-[#FDE61A]" />
           ))}
         </div>
 
-        <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/70 font-medium mb-6">
+        <p className="font-sans text-xs text-[#101C49]/70 font-medium mb-6">
           {totalReviews !== undefined
             ? `Based on ${totalReviews} verified traveler review${totalReviews === 1 ? "" : "s"}`
             : "Based on verified traveler reviews"}
@@ -57,15 +57,15 @@ export default function ReviewRatingCard({
           {breakdown.map((item) => (
             <div
               key={item.star}
-              className="flex items-center gap-2.5 font-[family-name:var(--font-lato)] text-xs"
+              className="flex items-center gap-2.5 font-sans text-xs"
             >
-              <span className="font-semibold text-[#013E51] flex items-center gap-1 w-7 shrink-0 text-xs">
+              <span className="font-semibold text-[#101C49] flex items-center gap-1 w-7 shrink-0 text-xs">
                 <span>{item.star}</span>
-                <FiStar className="w-2.5 h-2.5 fill-[#E8B34A] text-[#E8B34A]" />
+                <FiStar className="w-2.5 h-2.5 fill-[#FDE61A] text-[#FDE61A]" />
               </span>
               <div className="flex-1 h-2 bg-[#D1D5DB]/50 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#E8B34A] rounded-full transition-all duration-500"
+                  className="h-full bg-[#FDE61A] rounded-full transition-all duration-500"
                   style={{ width: `${item.percent}%` }}
                 />
               </div>
@@ -81,7 +81,7 @@ export default function ReviewRatingCard({
       <button
         type="button"
         onClick={onWriteReview}
-        className="w-full h-[52px] bg-[#013E51] hover:bg-[#024f68] text-white rounded-full font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base transition-colors shadow-sm flex items-center justify-center gap-2 mt-6 sm:mt-8 cursor-pointer"
+        className="w-full h-[52px] bg-[#101C49] hover:bg-[#024f68] text-white rounded-full font-sans font-bold text-sm sm:text-base transition-colors shadow-sm flex items-center justify-center gap-2 mt-6 sm:mt-8 cursor-pointer"
       >
         <span>Write a Review</span>
         <FiArrowRight className="text-base" />

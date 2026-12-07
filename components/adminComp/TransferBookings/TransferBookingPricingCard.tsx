@@ -10,9 +10,9 @@ export default function TransferBookingPricingCard({
   priceEur,
 }: TransferBookingPricingCardProps) {
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-        <span className="font-bold text-[#E8B34A] text-sm">&euro;</span>
+    <div className="space-y-3 font-sans">
+      <h3 className="text-sm font-bold uppercase tracking-wider text-[#101C49] flex items-center gap-2">
+        <span className="font-bold text-[#FDE61A] text-sm">&euro;</span>
         <span>Pricing Breakdown (EUR)</span>
       </h3>
       <div className="bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs space-y-2">
@@ -47,8 +47,8 @@ export default function TransferBookingPricingCard({
           </div>
         )}
         <div className="border-t border-gray-200 pt-2 flex justify-between items-center text-sm">
-          <span className="font-bold text-[#013E51]">Final Total:</span>
-          <span className="font-extrabold text-[#013E51] text-base">
+          <span className="font-bold text-[#101C49]">Final Total:</span>
+          <span className="font-extrabold text-[#101C49] text-base">
             {Number(priceEur).toFixed(2)} &euro;
           </span>
         </div>

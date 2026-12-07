@@ -40,7 +40,7 @@ export function ErrorState({ dict, onRetry }: ErrorStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-3xl p-10 text-center max-w-md mx-auto shadow-sm border border-[#013E51]/10"
+      className="bg-white rounded-3xl p-10 text-center max-w-md mx-auto shadow-sm border border-[#101C49]/10"
     >
       <motion.div
         {...iconVariant}
@@ -48,16 +48,16 @@ export function ErrorState({ dict, onRetry }: ErrorStateProps) {
       >
         <FiAlertCircle className="w-8 h-8" />
       </motion.div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-heading text-2xl font-bold text-[#101C49] mb-2">
         {dict.errorTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888] mb-6">
+      <p className="font-sans text-sm text-[#888888] mb-6">
         {dict.errorDescription}
       </p>
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-xs uppercase tracking-wider py-3 px-6 rounded-xl transition-all cursor-pointer shadow-sm"
+        className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#FDE61A] hover:text-[#101C49] text-white font-sans font-bold text-xs uppercase tracking-wider py-3 px-6 rounded-xl transition-all cursor-pointer shadow-sm"
       >
         <FiRefreshCw className="w-3.5 h-3.5" />
         <span>{dict.retry}</span>
@@ -91,18 +91,18 @@ export function EmptyState({ dict }: EmptyStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-3xl p-12 text-center max-w-lg mx-auto shadow-sm border border-[#013E51]/10"
+      className="bg-white rounded-3xl p-12 text-center max-w-lg mx-auto shadow-sm border border-[#101C49]/10"
     >
       <motion.div
         {...iconVariant}
-        className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-4"
+        className="w-16 h-16 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-4"
       >
         <FiHome className="w-8 h-8" />
       </motion.div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-heading text-2xl font-bold text-[#101C49] mb-2">
         {dict.emptyTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
+      <p className="font-sans text-sm text-[#888888]">
         {dict.emptyDescription}
       </p>
     </motion.div>

@@ -52,7 +52,7 @@ export function FlightsPillPlaneIcon({
     >
       <path
         d={AIRPLANE_PATH}
-        stroke="#E8B34A"
+        stroke="#FDE61A"
         strokeWidth="16"
         strokeLinecap="round"
         strokeLinejoin="round"

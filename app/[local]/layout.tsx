@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import LocaleProvider from "@/shared/providers/LocaleProvider";
 import Navbar from "@/components/UserComp/Common/Navbar";
 import Footer from "@/components/UserComp/Common/Footer";
+import FloatingWhatsAppButton from "@/components/UserComp/Common/FloatingWhatsAppButton";
 import { isValidLocale, SupportedLocale } from "@/features/i18n/i18nConfig";
 
 interface LocaleLayoutProps {
@@ -26,6 +27,7 @@ export default async function LocaleLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingWhatsAppButton />
       </div>
     </LocaleProvider>
   );

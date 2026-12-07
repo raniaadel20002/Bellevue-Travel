@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import { FiCalendar, FiRepeat } from "react-icons/fi";
-import { MdFlightLand, MdFlightTakeoff } from "react-icons/md";
 import {
   FlightBookingTypeEnum,
   FlightTripTypeEnum,
@@ -106,38 +104,38 @@ export default function FlightRouteScheduleStep({
   const minDate = getTomorrowIsoDate();
 
   return (
-    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0] space-y-5">
+    <section className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#101C49]/[0.08] shadow-[0px_10px_28px_0px_#013E5114] space-y-5">
       {/* Step Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3.5">
-          <span className="w-7 h-7 rounded-full bg-[#013E51] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-            2
+          <span className="w-7 h-7 rounded-full bg-[#1A3399] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+            1
           </span>
           <div>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+            <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-[#101C49] leading-tight">
               {t.step2Title}
             </h2>
-            <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/65 mt-0.5">
+            <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-0.5">
               {t.step2Subtitle}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onSwapDirection}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#E5DDD0] bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:border-[#013E51] transition-colors cursor-pointer"
-        >
-          <FiRepeat className="w-3.5 h-3.5" />
-          <span>{t.swapDirection}</span>
-        </button>
-      </div>
 
+      </div>
+      <button
+        type="button"
+        onClick={onSwapDirection}
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#101C49]/35 bg-white text-xs font-bold text-[#101C49] hover:border-[#1A3399] transition-colors cursor-pointer"
+      >
+        <img src="/Flights/swap.svg" alt="" width={16} height={16} className="w-4 h-4" />
+        <span>{t.swapDirection}</span>
+      </button>
       {/* Origin & Destination Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FlightLocationEndpointCard
           title={t.originLabel}
-          icon={MdFlightTakeoff}
+          iconSrc="/Flights/Icon5.svg"
           countries={countries}
           cities={fromCities}
           countryId={fromCountryId}
@@ -157,7 +155,7 @@ export default function FlightRouteScheduleStep({
 
         <FlightLocationEndpointCard
           title={t.destinationLabel}
-          icon={MdFlightLand}
+          iconSrc="/Flights/Icon6.svg"
           countries={countries}
           cities={toCities}
           countryId={toCountryId}
@@ -185,15 +183,15 @@ export default function FlightRouteScheduleStep({
       </datalist>
 
       {/* Outbound Departure Date & Time */}
-      <div className="rounded-2xl border border-[#E5DDD0] p-4 space-y-3">
-        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#013E51]">
-          <FiCalendar className="w-3.5 h-3.5 text-[#E8B34A]" />
+      <div className="rounded-2xl border border-slate-200/80 p-4 space-y-3">
+        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#101C49]">
+          <img src="/Flights/calendar.svg" alt="" width={18} height={18} className="w-4 h-4" />
           <span>{t.outboundDateTimeLabel}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+            <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
               {t.dateLabel} *
             </label>
             <input
@@ -202,18 +200,18 @@ export default function FlightRouteScheduleStep({
               min={minDate}
               value={departureDate}
               onChange={(e) => onDepartureDateChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2]/60 border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-slate-200/80 text-xs font-semibold text-[#101C49] focus:outline-hidden focus:border-[#1A3399]"
             />
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+            <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
               {t.timeLabel}
             </label>
             <input
               type="time"
               value={departureTime}
               onChange={(e) => onDepartureTimeChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2]/60 border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F8FC] border border-slate-200/80 text-xs font-semibold text-[#101C49] focus:outline-hidden focus:border-[#1A3399]"
             />
           </div>
         </div>
@@ -221,40 +219,40 @@ export default function FlightRouteScheduleStep({
 
       {/* Return Flight Leg (Only for Round Trip) */}
       {isRoundTrip && (
-        <div className="rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] p-4 space-y-3">
+        <div className="rounded-2xl bg-[#F7F8FC] border border-slate-200/80 p-4 space-y-3">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#013E51]">
-              <FiRepeat className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#101C49]">
+              <img src="/Flights/swap.svg" alt="" width={16} height={16} className="w-4 h-4" />
               <span>{t.returnLegTitle}</span>
             </div>
-            <p className="text-[11px] text-[#013E51]/60 mt-0.5">
+            <p className="text-[11px] text-[#5B6580] mt-0.5">
               {t.returnLegHint}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
                 {t.returnFrom}
               </label>
-              <div className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] flex items-center justify-between shadow-2xs">
+              <div className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-[#101C49] flex items-center justify-between shadow-2xs">
                 <span className="truncate">
                   {arrivalAirport || returnDepartureAirport || t.airportPlaceholder}
                 </span>
-                <span className="text-[10px] text-[#E8B34A] font-bold uppercase tracking-wider ml-2 shrink-0">
+                <span className="text-[10px] text-[#1A3399] font-bold uppercase tracking-wider ml-2 shrink-0">
                   Auto
                 </span>
               </div>
             </div>
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
                 {t.returnTo}
               </label>
-              <div className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] flex items-center justify-between shadow-2xs">
+              <div className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-[#101C49] flex items-center justify-between shadow-2xs">
                 <span className="truncate">
                   {departureAirport || returnArrivalAirport || t.airportPlaceholder}
                 </span>
-                <span className="text-[10px] text-[#E8B34A] font-bold uppercase tracking-wider ml-2 shrink-0">
+                <span className="text-[10px] text-[#1A3399] font-bold uppercase tracking-wider ml-2 shrink-0">
                   Auto
                 </span>
               </div>
@@ -263,7 +261,7 @@ export default function FlightRouteScheduleStep({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
                 {t.dateLabel} *
               </label>
               <input
@@ -272,18 +270,18 @@ export default function FlightRouteScheduleStep({
                 min={departureDate || minDate}
                 value={returnDate}
                 onChange={(e) => onReturnDateChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-[#101C49] focus:outline-hidden focus:border-[#1A3399]"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+              <label className="block text-[12px] font-bold uppercase tracking-wider text-[#101C49] mb-1">
                 {t.timeLabel}
               </label>
               <input
                 type="time"
                 value={returnTime}
                 onChange={(e) => onReturnTimeChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5DDD0] text-xs font-semibold text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-[#101C49] focus:outline-hidden focus:border-[#1A3399]"
               />
             </div>
           </div>

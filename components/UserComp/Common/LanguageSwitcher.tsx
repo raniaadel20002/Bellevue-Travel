@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FiChevronDown, FiCheck } from "react-icons/fi";
+import { FiChevronDown, FiCheck, FiGlobe } from "react-icons/fi";
 import { SupportedLocale } from "@/features/i18n/i18nConfig";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
@@ -50,7 +50,7 @@ export const CLIENT_LANGUAGES: LanguageItem[] = [
 
 interface LanguageSwitcherProps {
   className?: string;
-  variant?: "header" | "mobile";
+  variant?: "header" | "mobile" | "circle";
   onSelectLanguage?: () => void;
 }
 
@@ -115,11 +115,10 @@ export default function LanguageSwitcher({
                 key={lang.locale}
                 type="button"
                 onClick={() => handleSelect(lang.locale)}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition border cursor-pointer ${
-                  isSelected
-                    ? "bg-[#013E51] text-white border-[#013E51] shadow-xs"
-                    : "bg-[#FAF7F2] text-[#013E51] border-gray-200 hover:border-[#013E51]/40"
-                }`}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition border cursor-pointer ${isSelected
+                  ? "bg-[#101C49] text-white border-[#101C49] shadow-xs"
+                  : "bg-[#FAF7F2] text-[#101C49] border-gray-200 hover:border-[#101C49]/40"
+                  }`}
               >
                 <span className="relative w-5 h-3.5 rounded-[2px] overflow-hidden shrink-0 border border-black/10">
                   <Image
@@ -131,11 +130,70 @@ export default function LanguageSwitcher({
                   />
                 </span>
                 <span className="truncate">{lang.name}</span>
-                {isSelected && <FiCheck className="w-3.5 h-3.5 ml-auto text-[#E8B34A]" />}
+                {isSelected && <FiCheck className="w-3.5 h-3.5 ml-auto text-[#FDE61A]" />}
               </button>
             );
           })}
         </div>
+      </div>
+    );
+  }
+
+  if (variant === "circle") {
+    return (
+      <div ref={containerRef} className={`relative ${className}`}>
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={`Current language: ${activeLang.name}. Click to change language.`}
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAF0FC] text-[#101C49] hover:bg-[#F7F8FC] flex items-center justify-center transition-colors cursor-pointer shadow-xs"
+        >
+          <FiGlobe className="w-5 h-5 text-[#101C49]" />
+        </button>
+
+        {isOpen && (
+          <div
+            role="listbox"
+            aria-label="Available languages"
+            className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl border border-gray-100 shadow-[0px_12px_36px_rgba(16,28,73,0.12)] p-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150"
+          >
+            <div className="px-3 py-1.5 border-b border-gray-100 text-[10px] font-bold uppercase tracking-wider text-[#888888] font-sans">
+              Select Language
+            </div>
+            <div className="pt-1 space-y-0.5">
+              {CLIENT_LANGUAGES.map((lang) => {
+                const isSelected = lang.locale === locale;
+                return (
+                  <button
+                    key={lang.locale}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelect(lang.locale)}
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-sans font-semibold transition cursor-pointer ${isSelected
+                      ? "bg-[#101C49] text-white shadow-xs"
+                      : "text-[#101C49] hover:bg-[#EAF0FC]"
+                      }`}
+                  >
+                    <span className="relative w-5 h-3.5 rounded-[2px] overflow-hidden shrink-0 border border-black/10">
+                      <Image
+                        src={lang.flagPath}
+                        alt={lang.name}
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </span>
+                    <span className="truncate">{lang.name}</span>
+                    {isSelected && <FiCheck className="w-3.5 h-3.5 ml-auto text-[#FDE61A]" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -148,7 +206,7 @@ export default function LanguageSwitcher({
         aria-label={`Current language: ${activeLang.name}. Click to change language.`}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className="h-10 sm:h-11 px-3 sm:px-3.5 rounded-full border border-gray-200 hover:border-[#013E51]/40 bg-white hover:bg-[#FAF7F2]/80 text-[#013E51] flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-2xs"
+        className="h-10 sm:h-11 px-3 sm:px-3.5 rounded-full border border-gray-200 hover:border-[#101C49]/40 bg-white hover:bg-[#FAF7F2]/80 text-[#101C49] flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-2xs"
       >
         <span className="relative w-5 h-3.5 rounded-[2px] overflow-hidden shrink-0 border border-black/15 shadow-2xs">
           <Image
@@ -159,13 +217,12 @@ export default function LanguageSwitcher({
             unoptimized
           />
         </span>
-        <span className="font-[family-name:var(--font-lato)] text-xs sm:text-[13px] font-semibold text-[#013E51] tracking-wide">
+        <span className="font-sans text-xs sm:text-[13px] font-semibold text-[#101C49] tracking-wide">
           {activeLang.name}
         </span>
         <FiChevronDown
-          className={`w-3.5 h-3.5 text-[#013E51]/60 transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-[#013E51]" : ""
-          }`}
+          className={`w-3.5 h-3.5 text-[#101C49]/60 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#101C49]" : ""
+            }`}
         />
       </button>
 
@@ -188,11 +245,10 @@ export default function LanguageSwitcher({
                   role="option"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(lang.locale)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                    isSelected
-                      ? "bg-[#013E51]/8 text-[#013E51] font-bold"
-                      : "text-gray-700 hover:bg-[#FAF7F2] hover:text-[#013E51]"
-                  }`}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isSelected
+                    ? "bg-[#101C49]/8 text-[#101C49] font-bold"
+                    : "text-gray-700 hover:bg-[#FAF7F2] hover:text-[#101C49]"
+                    }`}
                 >
                   <span className="relative w-5 h-3.5 rounded-[2px] overflow-hidden shrink-0 border border-black/10">
                     <Image
@@ -208,7 +264,7 @@ export default function LanguageSwitcher({
                     {lang.code}
                   </span>
                   {isSelected && (
-                    <FiCheck className="w-3.5 h-3.5 text-[#013E51] shrink-0" />
+                    <FiCheck className="w-3.5 h-3.5 text-[#101C49] shrink-0" />
                   )}
                 </button>
               );

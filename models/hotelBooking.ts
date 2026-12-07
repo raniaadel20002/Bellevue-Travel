@@ -36,9 +36,14 @@ export interface HotelBookingApiItem {
 
 export interface CreateHotelBookingRoomPayload {
   ratePlanId: number;
-  adults: number;
-  children: number;
-  infants: number;
+  roomPlanId?: number;
+  roomViewId?: number;
+  numberOfAdults?: number;
+  numberOfChildren?: number;
+  numberOfInfants?: number;
+  adults?: number;
+  children?: number;
+  infants?: number;
 }
 
 export interface CreateHotelBookingPayload {

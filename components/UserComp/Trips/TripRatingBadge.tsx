@@ -22,27 +22,28 @@ export default function TripRatingBadge({ tripId }: TripRatingBadgeProps) {
   if (isLoading) {
     return (
       <span className="flex items-center gap-1.5 animate-pulse whitespace-nowrap shrink-0">
-        <span className="w-4 h-4 bg-gray-200 rounded-full shrink-0" />
-        <span className="w-14 h-4 bg-gray-200 rounded-sm" />
+        <span className="w-3.5 h-3.5 bg-gray-200 rounded-full shrink-0" />
+        <span className="w-12 h-3.5 bg-gray-200 rounded-sm" />
       </span>
     );
   }
 
   if (count === 0) {
     return (
-      <span className="inline-flex items-center text-xs text-[#888888] font-medium whitespace-nowrap shrink-0">
-        {noReviewsText}
+      <span className="inline-flex items-center gap-1 text-xs text-[#888888] font-medium whitespace-nowrap shrink-0">
+        <FaStar className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+        <span>{noReviewsText}</span>
       </span>
     );
   }
 
   return (
-    <span className="flex items-center gap-1 sm:gap-1.5 font-[family-name:var(--font-lato)] whitespace-nowrap shrink-0">
-      <FaStar className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#E8B34A] shrink-0" />
-      <span className="font-bold text-[#013E51] text-sm sm:text-base leading-none">
+    <span className="flex items-center gap-1 font-sans whitespace-nowrap shrink-0 text-xs">
+      <FaStar className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
+      <span className="font-bold text-[#20283A] leading-none">
         {rating}
       </span>
-      <span className="text-[#666666] text-xs sm:text-sm font-medium leading-none whitespace-nowrap">
+      <span className="text-[#5B6B73] font-normal leading-none whitespace-nowrap">
         ({count} {reviewLabel})
       </span>
     </span>

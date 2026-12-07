@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { FiSearch, FiX } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { usePublicTripsQuery } from "@/features/trips/usePublicTrips";
@@ -13,7 +14,7 @@ import TripsPagination from "./TripsPagination";
 const PAGE_SIZE = 6;
 
 export default function TripsPage() {
-  const { locale } = useLocale();
+  const { locale, dictionary } = useLocale();
   const searchParams = useSearchParams();
 
   const initialTypeId = searchParams.get("type")
@@ -51,11 +52,21 @@ export default function TripsPage() {
   useEffect(() => {
     const qSearch = searchParams.get("q") || "";
     setFilters({
-      typeId: searchParams.get("type") ? Number(searchParams.get("type")) : undefined,
-      destinationId: searchParams.get("dest") ? Number(searchParams.get("dest")) : undefined,
-      category: searchParams.get("cat") ? Number(searchParams.get("cat")) : undefined,
-      minPrice: searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined,
-      maxPrice: searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined,
+      typeId: searchParams.get("type")
+        ? Number(searchParams.get("type"))
+        : undefined,
+      destinationId: searchParams.get("dest")
+        ? Number(searchParams.get("dest"))
+        : undefined,
+      category: searchParams.get("cat")
+        ? Number(searchParams.get("cat"))
+        : undefined,
+      minPrice: searchParams.get("minPrice")
+        ? Number(searchParams.get("minPrice"))
+        : undefined,
+      maxPrice: searchParams.get("maxPrice")
+        ? Number(searchParams.get("maxPrice"))
+        : undefined,
       search: qSearch,
     });
     setDebouncedSearch(qSearch);
@@ -115,36 +126,73 @@ export default function TripsPage() {
     }
   };
 
+  const searchPlaceholder =
+    dictionary.tripsPage?.filters?.search || "Search";
+
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
+    <div className="w-full bg-[#F7F8FC] min-h-screen">
       {/* Hero Banner */}
       <TripsHeroBanner />
 
       {/* Main Content Area */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-8 sm:py-12 lg:py-16 space-y-6 sm:space-y-8 lg:space-y-10">
-        {/* Filters Panel */}
-        <TripsFiltersPanel
-          filters={filters}
-          onChange={handleFilterChange}
-          onReset={handleResetFilters}
-        />
-
-        {/* Trips Grid */}
-        <TripsGrid
-          trips={paginatedTrips}
-          isLoading={isLoading}
-          onClearFilters={handleResetFilters}
-        />
-
-        {/* Pagination Controls */}
-        {!isLoading && totalPages > 1 && (
-          <TripsPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-8 xl:gap-8">
+          {/* Left Sidebar Filter */}
+          <TripsFiltersPanel
+            filters={filters}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
           />
-        )}
-      </main>
-    </div>
+
+          {/* Right Content Area */}
+          <div className="flex-1 min-w-0 w-full">
+            {/* Right-aligned Pill Search Input matching Figma Trips.png */}
+            <div className="flex justify-end mb-6 sm:mb-8">
+              <div className="relative w-full sm:w-[290px] md:w-[290px] h-[46px] bg-white border border-[#C9D3EC] rounded-full px-4 flex items-center shadow-2xs transition-colors focus-within:border-[#1A3399]">
+                <FiSearch className="w-4 h-4 text-[#101C49] shrink-0 mr-2.5 pointer-events-none"/>
+                <input
+                  type="text"
+                  placeholder={searchPlaceholder}
+                  value={filters.search}
+                  onChange={(e) =>
+                    handleFilterChange({ ...filters, search: e.target.value })
+                  }
+                  aria-label={searchPlaceholder}
+                  className="w-full h-full bg-transparent text-sm text-[#182B38] placeholder:text-[#182B38] outline-none font-sans"
+                />
+                {filters.search && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleFilterChange({ ...filters, search: "" })
+                    }
+                    aria-label="Clear search"
+                    className="text-gray-400 hover:text-gray-600 cursor-pointer ml-1 p-1"
+                  >
+                    <FiX className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Trips Grid */}
+            <TripsGrid
+              trips={paginatedTrips}
+              isLoading={isLoading}
+              onClearFilters={handleResetFilters}
+            />
+
+            {/* Pagination Controls */}
+            {!isLoading && totalPages > 1 && (
+              <TripsPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            )}
+          </div>
+        </div>
+      </main >
+    </div >
   );
 }

@@ -22,7 +22,7 @@ export default function DestinationsTable({
 }: DestinationsTableProps) {
   if (isLoading) {
     return (
-      <div className="w-full bg-white rounded-[24px] p-8 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+      <div className="w-full bg-white rounded-[24px] p-8 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-16 bg-gray-50 rounded-xl w-full" />
@@ -35,14 +35,14 @@ export default function DestinationsTable({
 
   if (items.length === 0) {
     return (
-      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-3">
-          <FiMapPin className="w-7 h-7 text-[#013E51]" />
+      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mb-3">
+          <FiMapPin className="w-7 h-7 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Destinations Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mt-1">
           No destinations match your search or filter criteria. Try a different query or add a new destination.
         </p>
       </div>
@@ -50,7 +50,7 @@ export default function DestinationsTable({
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[760px] text-left border-collapse table-auto sm:table-fixed">
           <thead>
@@ -63,7 +63,7 @@ export default function DestinationsTable({
               <th className="py-4 px-6 text-right w-36 sm:w-[14%]">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const fullImageUrl = resolveApiImageUrl(item.imageUrl);
 
@@ -72,11 +72,11 @@ export default function DestinationsTable({
                   key={item.id}
                   className="hover:bg-[#FAF7F2]/40 transition-colors group"
                 >
-                  <td className="py-4 px-6 font-bold text-[#013E51]">
+                  <td className="py-4 px-6 font-bold text-[#101C49]">
                     #{item.id}
                   </td>
                   <td className="py-4 px-6">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#101C49]/10 shrink-0">
                       {fullImageUrl ? (
                         <Image
                           src={fullImageUrl}
@@ -94,14 +94,14 @@ export default function DestinationsTable({
                     </div>
                   </td>
                   <td className="py-4 px-6">
-                    <span className="font-semibold text-[#013E51] text-sm sm:text-base">
+                    <span className="font-semibold text-[#101C49] text-sm sm:text-base">
                       {item.name || "(Unnamed Destination)"}
                     </span>
                   </td>
                   <td className="py-4 px-6">
                     {item.isFeatured ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E8B34A]/15 text-[#976D17] border border-[#E8B34A]/30">
-                        <FiStar className="w-3.5 h-3.5 fill-[#E8B34A]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FDE61A]/15 text-[#976D17] border border-[#FDE61A]/30">
+                        <FiStar className="w-3.5 h-3.5 fill-[#FDE61A]" />
                         <span>Featured</span>
                       </span>
                     ) : (
@@ -111,7 +111,7 @@ export default function DestinationsTable({
                     )}
                   </td>
                   <td className="py-4 px-6">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold text-[#013E51] bg-[#013E51]/5 border border-[#013E51]/10">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold text-[#101C49] bg-[#101C49]/5 border border-[#101C49]/10">
                       {item.tripsCount ?? 0} {item.tripsCount === 1 ? "Trip" : "Trips"}
                     </span>
                   </td>
@@ -121,7 +121,7 @@ export default function DestinationsTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         title="Edit Names & Details"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
@@ -130,7 +130,7 @@ export default function DestinationsTable({
                         type="button"
                         onClick={() => onEditImage(item)}
                         title="Edit Photo Alone"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#013E51] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#101C49] transition cursor-pointer"
                       >
                         <FiImage className="w-4 h-4" />
                       </button>

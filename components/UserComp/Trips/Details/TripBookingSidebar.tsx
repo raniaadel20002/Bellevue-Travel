@@ -4,12 +4,13 @@ import React, { useMemo } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FiCalendar, FiArrowRight, FiX, FiMapPin, FiShield, FiAlertCircle } from "react-icons/fi";
+import { FiCheck, FiArrowRight, FiAlertCircle } from "react-icons/fi";
 import { TripApiItem } from "@/models/trip";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
+import { useSettingsMap } from "@/features/settings/useSettings";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import TripDatePicker from "@/components/UserComp/Common/TripDatePicker";
 import {
@@ -20,6 +21,7 @@ import {
 import { TripGuestStepper } from "./TripGuestStepper";
 import TripOnContactNotice from "./TripOnContactNotice";
 import TripPriceBreakdownRows from "./TripPriceBreakdownRows";
+import TripSidebarSelectedServices from "./TripSidebarSelectedServices";
 import { toast } from "sonner";
 
 interface TripBookingSidebarProps {
@@ -55,6 +57,9 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
 }) => {
   const router = useRouter();
   const addCustomConfiguredTrip = useCartStore((s) => s.addCustomConfiguredTrip);
+  const { getValue } = useSettingsMap();
+  const whatsappNumber = getValue("contact.whatsapp").replace(/\D/g, "") || "201004829104";
+  const d = dict as unknown as Record<string, string>;
 
   const isOnContact = (trip.adultPrice ?? 0) <= 0;
   const isPrivate = trip.categoryName?.trim().toLowerCase().includes("private");
@@ -81,26 +86,33 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   );
 
   const grandTotal = adultTotal + childTotal + infantTotal + transferPrice + servicesTotal;
+  const currencyCode = (trip.currencyName || "EUR").toUpperCase();
+  const currencySymbol =
+    currencyCode === "USD" ? "$" : currencyCode === "GBP" ? "£" : "€";
 
   const primaryImage =
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
-    "/Trips/heroTrips.png";
-  const imageSrc = resolveApiImageUrl(primaryImage) || "/Trips/heroTrips.png";
+    "/Trips/hero.jpg";
+  const imageSrc = resolveApiImageUrl(primaryImage) || "/Trips/hero.jpg";
 
   const whatsappUrl = useMemo(() => {
     const lines = [
-      `Hello Egypt Travel Swiss! I would like to inquire about:`,
+      "Hello Bellevue Travel! I would like to inquire about:",
       `*Trip:* ${trip.name}`,
       `*Type:* ${isPrivate ? "Private" : "Group"}`,
       `*Date:* ${leaveDate || "Not chosen yet"}`,
       `*Guests:* ${noAdult} Adults, ${noChild} Children, ${noInf} Infants`,
     ];
-    if (isPrivate && privateTransfer) lines.push(`*Private Transfer:* ${privateTransfer.vehicleName} (${transferPrice} €)`);
-    if (selectedServices.length > 0) lines.push(`*Extra Services:* ${selectedServices.map((s) => s.name).join(", ")}`);
-    lines.push(`Please let me know the full price and availability details.`);
-    return `https://wa.me/201004829104?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices]);
+    if (isPrivate && privateTransfer) {
+      lines.push(`*Private Transfer:* ${privateTransfer.vehicleName} (${transferPrice} €)`);
+    }
+    if (selectedServices.length > 0) {
+      lines.push(`*Extra Services:* ${selectedServices.map((s) => s.name).join(", ")}`);
+    }
+    lines.push("Please let me know the full price and availability details.");
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }, [trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices, whatsappNumber]);
 
   const todayStr = useMemo(() => new Date().toISOString().split("T")[0], []);
   const isDateValid = isDateAvailableForTrip(leaveDate, trip.availableDays);
@@ -144,32 +156,32 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   };
 
   return (
-    <div className="sticky top-24 bg-white rounded-[24px] p-6 sm:p-7 border border-[#E8B34A]/35 shadow-xl space-y-5 font-[family-name:var(--font-lato)]">
-      {/* Header */}
-      <div className="flex items-center gap-3.5 pb-4 border-b border-gray-100">
-        <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border border-[#E8B34A]/30">
-          <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover" />
+    <div className="sticky top-24 bg-white rounded-[28px] p-6 border border-[#E3E8F5] space-y-5 font-sans">
+      <h2 className="font-heading text-[26px] font-bold text-[#101C49]">
+        {dict.bookingSummary}
+      </h2>
+
+      {/* Trip Thumbnail & Name */}
+      <div className="flex items-center justify-between gap-3 p-2 bg-[#F7F8FC] w-full min-h-20 rounded-[16px]">
+        <div className="relative w-12 h-12  shrink-0">
+          <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover rounded-[8px]" />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51] truncate">
+          <h3 className="font-sans text-[12px]  font-extrabold text-[#101C49] line-clamp-3">
             {trip.name}
-          </h2>
+          </h3>
           {(trip.destinationInfo?.name || trip.destination) && (
-            <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5 truncate">
-              <FiMapPin className="text-[#E8B34A] shrink-0" />
-              <span>{trip.destinationInfo?.name || trip.destination}</span>
-            </div>
+            <p className="text-[12px] text-[#5B6580] line-clamp-3">
+              {trip.destinationInfo?.name || trip.destination}
+            </p>
           )}
         </div>
       </div>
 
       {/* Date Picker */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold text-[#013E51]">
-          <span className="flex items-center gap-1.5"><FiCalendar className="text-[#E8B34A]" />{dict.selectDate}</span>
-          <span className="text-[11px] text-[#013E51] font-semibold bg-[#E8B34A]/20 px-2.5 py-0.5 rounded-full">
-            {availableDaysText === "Daily" ? dict.availableDaily : availableDaysText}
-          </span>
+      <div className="space-y-2">
+        <div className="font-sans text-[11px] font-extrabold  text-[#101C49] uppercase tracking-wider">
+          {dict.selectDate}
         </div>
         <TripDatePicker
           value={leaveDate}
@@ -177,11 +189,16 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
           availableDays={trip.availableDays}
           minDate={todayStr}
         />
+        <div className="flex items-center gap-1.5 text-[11px] text-[#1A3399] font-semibold">
+          <FiCheck className="w-3.5 h-3.5 shrink-0"/>
+          <span>{d.freeCancellationShort || "Free cancellation available"}</span>
+        </div>
         {!isDateValid && (
-          <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 leading-snug">
+          <div className="flex items-start gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 line-clamp-3">
             <FiAlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              Not operating on {selectedDayName}. Operating days: <strong>{availableDaysText}</strong>.
+              Not operating on {selectedDayName}. Operating days:{" "}
+              <strong>{availableDaysText}</strong>.
             </span>
           </div>
         )}
@@ -201,74 +218,68 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
         dict={dict}
       />
 
-      {/* Selected Services Itemized */}
-      {selectedServices.length > 0 && (
-        <div className="space-y-2 pt-2 border-t border-gray-100">
-          <div className="text-xs font-bold text-[#013E51]">{dict.selectedServices} ({selectedServices.length})</div>
-          <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
-            {selectedServices.map((srv) => (
-              <div key={srv.id} className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-xl bg-[#E8B34A]/10 text-slate-800">
-                <span className="truncate pr-2 font-medium">{srv.name}</span>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-bold text-[#013E51]">+{srv.adultPrice}&nbsp;&euro;</span>
-                  <button type="button" onClick={() => onRemoveService(srv.id)} className="text-slate-400 hover:text-red-500 transition-colors" title={dict.remove}>
-                    <FiX className="text-xs" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* On Contact WhatsApp Notice */}
-      {isOnContact && <TripOnContactNotice whatsappUrl={whatsappUrl} dict={dict} />}
-
-      {/* Pricing Breakdown Summary */}
-      <TripPriceBreakdownRows
-        isOnContact={isOnContact}
-        noAdult={noAdult}
-        adultTotal={adultTotal}
-        noChild={noChild}
-        childTotal={childTotal}
-        noInf={noInf}
-        infantTotal={infantTotal}
-        isPrivate={isPrivate}
-        transferPrice={transferPrice}
-        vehicleName={privateTransfer?.vehicleName}
-        servicesTotal={servicesTotal}
-        discountAmount={0}
+      {/* Selected Services */}
+      <TripSidebarSelectedServices
+        selectedServices={selectedServices}
+        onRemoveService={onRemoveService}
+        currencySymbol={currencySymbol}
         dict={dict}
       />
 
-      {/* Grand Total */}
-      <div className="pt-3 border-t border-gray-100 flex items-baseline justify-between">
-        <div>
-          <span className="text-xs text-slate-500 block">{dict.totalPrice}</span>
-          <span className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51]">
-            {grandTotal.toFixed(0)}&nbsp;&euro;
-          </span>
-        </div>
-        <span className="text-xs text-slate-500 font-medium">/ {dict.trip}</span>
-      </div>
+      {isOnContact ? (
+        <TripOnContactNotice whatsappUrl={whatsappUrl} dict={dict} />
+      ) : (
+        <>
+          {/* Price Breakdown */}
+          <TripPriceBreakdownRows
+            isOnContact={isOnContact}
+            noAdult={noAdult}
+            adultPrice={adultPrice}
+            adultTotal={adultTotal}
+            noChild={noChild}
+            childPrice={childPrice}
+            childTotal={childTotal}
+            noInf={noInf}
+            infantPrice={infantPrice}
+            infantTotal={infantTotal}
+            isPrivate={isPrivate}
+            transferPrice={transferPrice}
+            vehicleName={privateTransfer?.vehicleName}
+            servicesTotal={servicesTotal}
+            discountAmount={0}
+            currencySymbol={currencySymbol}
+            dict={dict}
+          />
 
-      {/* Proceed to Book CTA */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        onClick={handleBookNow}
-        className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
-      >
-        <span>{dict.proceedToBook}</span>
-        <FiArrowRight className="text-base" />
-      </motion.button>
+          {/* Total Price Box */}
+          <div className="rounded-2xl bg-[#F7F8FC] px-4 py-3.5  flex items-center justify-between border border-[#E3E8F5]">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#101C49]">
+              {dict.totalPrice}
+            </span>
+            <span className="text-2xl sm:text-3xl font-extrabold text-[#101C49]">
+              {currencySymbol}
+              {grandTotal.toFixed(0)}
+            </span>
+          </div>
 
-      {/* Cancellation Guarantee Badge */}
-      <div className="flex items-start gap-2.5 pt-1 text-xs text-slate-500 leading-relaxed">
-        <FiShield className="text-[#E8B34A] text-base shrink-0 mt-0.5" />
-        <span>{dict.freeCancellationNotice}</span>
-      </div>
+          {/* Proceed to Book CTA */}
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.99 }}
+            onClick={handleBookNow}
+            className="w-full py-3.5 px-6 rounded-full bg-[#FDE61A] hover:bg-[#ebd415] text-[#101C49] font-extrabold text-sm tracking-wide hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>{dict.proceedToBook}</span>
+            <FiArrowRight className="text-base" />
+          </motion.button>
+
+          {/* Disclaimer */}
+          <p className="text-[11px] text-center text-[#5B6580] leading-relaxed">
+            {dict.freeCancellationNotice}
+          </p>
+        </>
+      )}
     </div>
   );
 };

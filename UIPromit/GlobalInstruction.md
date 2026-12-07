@@ -1,30 +1,34 @@
-# EGYPT DREAMS – Global UI Instructions
+# BELLEVUE TRAVEL – Global UI Instructions
 
-This is a new UI implementation project. Your task is to build the website UI based on the provided Figma designs, following the existing project structure and architecture.
+Redesign the entire existing website based on the provided Figma designs.
 
-- Read and strictly follow `AGENTS.md` before starting.
-- Build the required pages, sections, and reusable components according to Figma.
-- Follow the defined architecture and folder structure. Do not create unnecessary or duplicate JS/JSX/TSX files.
-- Screenshots and cropped images provided in `PromptsUi` are VISUAL REFERENCES ONLY. NEVER recreate them as pages, routes, components, or files.
-- Use the provided Figma designs as the source of truth for all UI layouts, styling, and content.
-- Keep everything responsive across desktop, tablet, and mobile.
+### Before Starting
+- Read `AGENTS.md` and inspect the existing project structure, architecture, and functionality.
+- Understand existing components and integrations before editing.
 
-**Global Design System:**
+### Implementation Rules
+- Apply all provided Figma designs across the entire website in one workflow. Do not stop after one page or section.
+- Match Figma accurately, including layouts, spacing, dimensions, typography, colors, and visual details.
+- Make the website fully responsive across desktop, tablet, and mobile.
+- Preserve existing architecture, routing, backend, APIs, authentication, business logic, integrations, and functionality.
+- UI redesign only. No rebuilding, unnecessary refactoring, or backend modifications.
+- Use existing components, assets, icons, and localization system.
+- All added or modified UI text must be translated into every existing project language.
+- Do not invent content, dummy data, assets, or sections.
+- Sections without Figma designs must remain unchanged.
+- Avoid unnecessary or duplicate files.
+- If any feature has no existing backend API or backend support, do not implement fake or frontend-only functionality. Notify me clearly about the missing feature and required API endpoint.
 
-- Headings: `Cormorant Garamond`
-- Body: `Lato`
-- Colors: `#FFFFFF` `#000000` `#888888` `#F7EDE1` `#E8B34A` `#013E51`
-- Gradients:
-  - `linear-gradient(180deg, #FFFFFF 0%, #013E51 90%)`
-  - `linear-gradient(180deg, rgba(1, 62, 81, 0) 35%, rgba(1, 62, 81, 0.92) 100%)`
-- Card radius: 18px, 20px, 24px, 25px, 28px, 30px, 32px.
-- Border: `0.5px solid #888888`
-- Box shadow: `0px 2px 12px 0px #00000026`
-- These are default styles, not strict limits. Follow section-specific Figma designs when they introduce or override colors and styles.
-- All cards must be clickable, not just their buttons.
-- Use only provided project/design icons. Never import or download external icons.
-- If a required icon or asset is missing, do not invent or import one. Ask me first and wait for approval.
+### Design System
+- Headings: `Playfair Display`
+- Body: `Manrope`
+- Colors: `#F7F8FC`, `#000000`, `#101C49`, `#5B6580`, `#FFFFFF`, `#EAF0FC`, `#182B38`, `#DCE5F9`, `#1A3399`, `#FDE61A`,`#888888`
+- Use the provided gradients and follow section-specific Figma values for card radii (16px–32px).
 
-**Important – Frontend Only:**
+### Execution
+- Work independently across all designed pages and sections without waiting for approval between them.
+- Make only necessary changes and preserve all existing functionality.
+- If a missing asset or unclear requirement blocks implementation, ask before making assumptions.
+- Stop and explain only changes that carry significant risk before proceeding.
 
-You are not permitted to create any backend components on your own initiative. Work exclusively on the frontend; delete any backend code you have created that I did not explicitly request. Wait for my instructions before making any backend modifications, and do not touch any existing backend code.
+**Priority: Accurate Figma implementation, complete website coverage, and preservation of existing functionality.**

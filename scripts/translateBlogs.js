@@ -1,6 +1,6 @@
 const axios = require("axios");
 
-const BASE_URL = "https://touristy.runasp.net";
+const BASE_URL = "https://belvu.runasp.net";
 const TOKEN = "YOUR_JWT_TOKEN_HERE"; // Replace with your actual token
 
 const api = axios.create({
@@ -154,7 +154,7 @@ const TRANSLATION_DICT = {
 // Translation helper with word boundary and case preservation
 function translateText(text, targetLang) {
   if (!text || typeof text !== "string") return text;
-  
+
   let translated = text;
 
   // Sort by length (longest first) to handle multi-word phrases before single words

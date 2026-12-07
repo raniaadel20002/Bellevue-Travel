@@ -45,16 +45,15 @@ export default function IconPickerField({
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen(true)}
-        className={`w-full inline-flex items-center justify-between gap-2.5 rounded-xl border border-gray-200 bg-white text-left transition cursor-pointer hover:border-[#013E51]/40 hover:bg-[#FAF7F2]/40 focus:outline-none focus:ring-1 focus:ring-[#013E51] disabled:opacity-50 disabled:cursor-not-allowed ${
-          compact ? "px-3 py-1.5" : "px-3.5 py-2.5"
-        }`}
+        className={`w-full inline-flex items-center justify-between gap-2.5 rounded-xl border border-gray-200 bg-white text-left transition cursor-pointer hover:border-[#101C49]/40 hover:bg-[#FAF7F2]/40 focus:outline-none focus:ring-1 focus:ring-[#101C49] disabled:opacity-50 disabled:cursor-not-allowed ${compact ? "px-3 py-1.5" : "px-3.5 py-2.5"
+          }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#013E51]/10 flex items-center justify-center shrink-0">
-            <DynamicIcon name={effectiveKey} className="w-3.5 h-3.5 text-[#013E51]" />
+          <div className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#101C49]/10 flex items-center justify-center shrink-0">
+            <DynamicIcon name={effectiveKey} className="w-3.5 h-3.5 text-[#101C49]" />
           </div>
           <div className="min-w-0">
-            <span className="block text-xs font-bold text-[#013E51] truncate">
+            <span className="block text-xs font-bold text-[#101C49] truncate">
               {currentOption?.label || "Default Icon"}
             </span>
             {!compact && (
@@ -67,7 +66,7 @@ export default function IconPickerField({
         </div>
 
         <div className="flex items-center gap-1 shrink-0 text-gray-400">
-          <span className="text-[11px] font-bold text-[#013E51] hidden sm:inline">
+          <span className="text-[11px] font-bold text-[#101C49] hidden sm:inline">
             Choose
           </span>
           <FiChevronDown className="w-3.5 h-3.5" />

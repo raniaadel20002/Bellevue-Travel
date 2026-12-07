@@ -16,7 +16,7 @@ export default function BookingPaginationBar({
   if (count === 0) return null;
 
   return (
-    <div className="flex items-center justify-between text-xs text-gray-500 bg-white p-4 rounded-2xl border border-[#013E51]/10">
+    <div className="flex items-center justify-between text-xs text-gray-500 bg-white p-4 rounded-2xl border border-[#101C49]/10">
       <span>
         Showing Page {pageNumber} ({count} reservations loaded)
       </span>
@@ -25,7 +25,7 @@ export default function BookingPaginationBar({
           type="button"
           disabled={pageNumber <= 1}
           onClick={onPrev}
-          className="px-3 py-1.5 rounded-xl border border-gray-200 text-xs font-bold text-[#013E51] hover:bg-[#FAF7F2] transition disabled:opacity-40 cursor-pointer"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 text-xs font-bold text-[#101C49] hover:bg-[#FAF7F2] transition disabled:opacity-40 cursor-pointer"
         >
           Previous
         </button>
@@ -33,7 +33,7 @@ export default function BookingPaginationBar({
           type="button"
           disabled={count < pageSize}
           onClick={onNext}
-          className="px-3 py-1.5 rounded-xl border border-gray-200 text-xs font-bold text-[#013E51] hover:bg-[#FAF7F2] transition disabled:opacity-40 cursor-pointer"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 text-xs font-bold text-[#101C49] hover:bg-[#FAF7F2] transition disabled:opacity-40 cursor-pointer"
         >
           Next
         </button>

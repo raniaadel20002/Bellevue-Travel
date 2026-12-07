@@ -76,12 +76,12 @@ export default function TransferBookingSuccessCard({
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.15, ease: BRAND_EASE }}
-      className="bg-white rounded-[28px] sm:rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 border-t-4 border-t-[#E8B34A] space-y-6 overflow-hidden"
+      className="bg-white rounded-[28px] sm:rounded-3xl p-6 sm:p-8 shadow-sm border border-[#101C49]/10 border-t-4 border-t-[#FDE61A] space-y-6 overflow-hidden"
     >
       {/* Header: Vehicle Name, Reference ID & Status Badge */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#101C49] text-[#FDE61A] flex items-center justify-center shrink-0 shadow-xs">
             <FaCar className="w-5 h-5" />
           </div>
           <div>
@@ -90,12 +90,12 @@ export default function TransferBookingSuccessCard({
                 {t.eyebrow}
               </span>
               {shortId && (
-                <span className="font-mono text-xs font-bold text-[#013E51] bg-[#FAF7F2] px-2 py-0.5 rounded-md border border-gray-200">
+                <span className="font-mono text-xs font-bold text-[#101C49] bg-[#FAF7F2] px-2 py-0.5 rounded-md border border-gray-200">
                   {shortId}
                 </span>
               )}
             </div>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] tracking-tight">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] tracking-tight">
               {vehicleName || "Private Luxury Vehicle"}
             </h2>
           </div>
@@ -107,14 +107,14 @@ export default function TransferBookingSuccessCard({
             <FaClock className="w-3 h-3" />
             {status}
           </span>
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#013E51] text-[#E8B34A] shadow-2xs">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#101C49] text-[#FDE61A] shadow-2xs">
             {isRoundTrip ? "Round Trip" : "One Way"}
           </span>
         </div>
       </div>
 
       {/* Premium Boarding-Pass Style Route Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FAF7F2] via-white to-[#FAF7F2] p-5 sm:p-6 border border-[#013E51]/10">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FAF7F2] via-white to-[#FAF7F2] p-5 sm:p-6 border border-[#101C49]/10">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-5 sm:gap-6">
           {/* Origin / Pickup Point */}
           <div className="space-y-1">
@@ -123,7 +123,7 @@ export default function TransferBookingSuccessCard({
             </span>
             <div className="flex items-center gap-2.5">
               <span className="w-3 h-3 rounded-full bg-[#19B8A5] shrink-0 ring-4 ring-[#19B8A5]/20" />
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
                 {fromLocation || "Pickup Point"}
               </h3>
             </div>
@@ -136,21 +136,21 @@ export default function TransferBookingSuccessCard({
 
           {/* Connector with Round-Trip (⇄) or One-Way (→) Indicator */}
           <div className="flex flex-col items-center justify-center gap-1.5 py-1 md:py-0">
-            <div className="flex items-center gap-1 text-[#013E51]/30">
-              <span className="w-8 sm:w-12 border-b-2 border-dashed border-[#013E51]/20" />
+            <div className="flex items-center gap-1 text-[#101C49]/30">
+              <span className="w-8 sm:w-12 border-b-2 border-dashed border-[#101C49]/20" />
               <div
-                className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-2xs flex items-center justify-center text-[#E8B34A]"
+                className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-2xs flex items-center justify-center text-[#FDE61A]"
                 title={isRoundTrip ? "Round Trip" : "One Way"}
               >
                 {isRoundTrip ? (
-                  <FaExchangeAlt className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FaExchangeAlt className="w-3.5 h-3.5 text-[#FDE61A]" />
                 ) : (
-                  <FaArrowRight className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-[#FDE61A]" />
                 )}
               </div>
-              <span className="w-8 sm:w-12 border-b-2 border-dashed border-[#013E51]/20" />
+              <span className="w-8 sm:w-12 border-b-2 border-dashed border-[#101C49]/20" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#101C49]/60">
               {isRoundTrip ? "Round Trip" : "One Way"}
             </span>
           </div>
@@ -161,10 +161,10 @@ export default function TransferBookingSuccessCard({
               {t.destination}
             </span>
             <div className="flex items-center md:justify-end gap-2.5">
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
                 {toLocation || "Destination"}
               </h3>
-              <span className="w-3 h-3 rounded-full bg-[#E8B34A] shrink-0 ring-4 ring-[#E8B34A]/20" />
+              <span className="w-3 h-3 rounded-full bg-[#FDE61A] shrink-0 ring-4 ring-[#FDE61A]/20" />
             </div>
             {isRoundTrip && returnDate && (
               <p className="text-xs text-[#555555] font-medium pr-5.5">
@@ -180,10 +180,10 @@ export default function TransferBookingSuccessCard({
         {/* Metric 1: Departure Schedule */}
         <div className="p-4 rounded-2xl bg-white border border-gray-100 shadow-2xs space-y-1.5 hover:border-gray-200 transition">
           <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            <FaCalendarAlt className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FaCalendarAlt className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>{t.schedule}</span>
           </div>
-          <span className="font-bold text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-sm text-[#101C49] block truncate">
             {tripDate || "Confirmed"} {tripTime ? `at ${tripTime}` : ""}
           </span>
         </div>
@@ -191,10 +191,10 @@ export default function TransferBookingSuccessCard({
         {/* Metric 2: Passenger Count */}
         <div className="p-4 rounded-2xl bg-white border border-gray-100 shadow-2xs space-y-1.5 hover:border-gray-200 transition">
           <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            <FaUsers className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FaUsers className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>{t.passengers}</span>
           </div>
-          <span className="font-bold text-sm text-[#013E51] block">
+          <span className="font-bold text-sm text-[#101C49] block">
             {totalPersons} Guests ({adults} Adults{Number(children) > 0 ? `, ${children} Children` : ""})
           </span>
         </div>
@@ -202,10 +202,10 @@ export default function TransferBookingSuccessCard({
         {/* Metric 3: Primary Contact */}
         <div className="p-4 rounded-2xl bg-white border border-gray-100 shadow-2xs space-y-1.5 hover:border-gray-200 transition">
           <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            <FaUser className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FaUser className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>Primary Contact</span>
           </div>
-          <span className="font-bold text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-sm text-[#101C49] block truncate">
             {customerName} {phoneNumber ? `• ${phoneNumber}` : ""}
           </span>
         </div>
@@ -213,10 +213,10 @@ export default function TransferBookingSuccessCard({
         {/* Metric 4: Total Price */}
         <div className="p-4 rounded-2xl bg-white border border-gray-100 shadow-2xs space-y-1.5 hover:border-gray-200 transition">
           <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            <FaTag className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FaTag className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>{t.totalFare}</span>
           </div>
-          <span className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51] block truncate">
+          <span className="font-heading text-xl font-bold text-[#101C49] block truncate">
             &euro;{numericPrice.toFixed(2)} {currency}
           </span>
         </div>
@@ -224,13 +224,13 @@ export default function TransferBookingSuccessCard({
 
       {/* Special Requests / Flight Note (Only if provided) */}
       {notes && (
-        <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/10 flex items-start gap-3">
-          <FaFileAlt className="w-4 h-4 text-[#E8B34A] mt-0.5 shrink-0" />
+        <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#101C49]/10 flex items-start gap-3">
+          <FaFileAlt className="w-4 h-4 text-[#FDE61A] mt-0.5 shrink-0" />
           <div className="space-y-0.5">
             <span className="text-[10px] font-bold text-[#888888] uppercase tracking-wider block">
               {t.notes}
             </span>
-            <p className="text-xs font-semibold text-[#013E51]">
+            <p className="text-xs font-semibold text-[#101C49]">
               &ldquo;{notes}&rdquo;
             </p>
           </div>
@@ -238,12 +238,12 @@ export default function TransferBookingSuccessCard({
       )}
 
       {/* Driver Meet & Greet Guidance Notice */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#013E51]/5 border border-[#013E51]/15 text-xs text-[#013E51] font-medium leading-relaxed flex items-center gap-3.5">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[#101C49]/5 border border-[#101C49]/15 text-xs text-[#101C49] font-medium leading-relaxed flex items-center gap-3.5">
         <div className="w-8 h-8 rounded-full bg-[#19B8A5]/20 flex items-center justify-center shrink-0 text-[#19B8A5]">
           <FaCheckCircle className="w-4 h-4" />
         </div>
         <div>
-          <span className="font-bold text-[#013E51] block text-xs mb-0.5">
+          <span className="font-bold text-[#101C49] block text-xs mb-0.5">
             VIP Chauffeur Service Included
           </span>
           <span className="text-[#555555]">{t.note}</span>

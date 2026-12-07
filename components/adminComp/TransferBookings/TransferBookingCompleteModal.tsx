@@ -28,16 +28,16 @@ export default function TransferBookingCompleteModal({
   const previewPayload =
     booking && booking.fromLocationId && booking.toLocationId
       ? {
-          fromLocationId: booking.fromLocationId,
-          toLocationId: booking.toLocationId,
-          adults: booking.adults || 1,
-          children: booking.children || 0,
-          tripType:
-            booking.tripType?.toLowerCase().includes("round")
-              ? TransferTripTypeEnum.RoundTrip
-              : TransferTripTypeEnum.OneWay,
-          additionalHours: Number(additionalHours) || 0,
-        }
+        fromLocationId: booking.fromLocationId,
+        toLocationId: booking.toLocationId,
+        adults: booking.adults || 1,
+        children: booking.children || 0,
+        tripType:
+          booking.tripType?.toLowerCase().includes("round")
+            ? TransferTripTypeEnum.RoundTrip
+            : TransferTripTypeEnum.OneWay,
+        additionalHours: Number(additionalHours) || 0,
+      }
       : null;
 
   const { data: previewData, isLoading: isPreviewLoading } =
@@ -72,7 +72,7 @@ export default function TransferBookingCompleteModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans">
       {/* Backdrop */}
       <div
         aria-hidden="true"
@@ -82,7 +82,7 @@ export default function TransferBookingCompleteModal({
       {/* Modal Card */}
       <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#013E51] text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#101C49] text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FiCheckCircle className="w-5 h-5 text-emerald-400" />
             <h3 className="font-bold text-base">Complete Transfer Booking</h3>
@@ -101,31 +101,31 @@ export default function TransferBookingCompleteModal({
           <div className="bg-[#F8F9FA] p-3 rounded-xl border border-gray-100 text-xs space-y-1.5">
             <div className="flex justify-between">
               <span className="text-gray-500">Booking ID:</span>
-              <span className="font-mono font-bold text-[#013E51]">
+              <span className="font-mono font-bold text-[#101C49]">
                 #{booking.id.slice(0, 8)}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Customer:</span>
-              <span className="font-bold text-[#013E51]">{booking.customerName}</span>
+              <span className="font-bold text-[#101C49]">{booking.customerName}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Vehicle:</span>
-              <span className="font-bold text-[#013E51]">
+              <span className="font-bold text-[#101C49]">
                 {booking.vehicleName || "Transfer Vehicle"}
               </span>
             </div>
             <div className="flex justify-between pt-1 border-t border-gray-200/60">
               <span className="text-gray-500">Base Price (EUR):</span>
-              <span className="font-bold text-[#013E51]">
+              <span className="font-bold text-[#101C49]">
                 &euro;{Number(currentFinalEur).toFixed(2)}
               </span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-              <FiClock className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <label className="block text-xs font-bold text-[#101C49] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <FiClock className="w-3.5 h-3.5 text-[#FDE61A]" />
               <span>Additional Waiting Hours (if any)</span>
             </label>
             <input
@@ -134,7 +134,7 @@ export default function TransferBookingCompleteModal({
               max={48}
               value={additionalHours}
               onChange={(e) => setAdditionalHours(Math.max(0, Number(e.target.value)))}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm text-[#013E51] focus:outline-hidden focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49] focus:ring-1 focus:ring-[#101C49]"
             />
             <p className="text-[11px] text-gray-500 mt-1">
               Enter any extra waiting or service hours to be added to the final completed invoice.
@@ -146,25 +146,25 @@ export default function TransferBookingCompleteModal({
             <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/70 text-xs space-y-1.5">
               <div className="flex items-center justify-between text-amber-900 font-bold">
                 <span className="flex items-center gap-1">
-                  <FiDollarSign className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiDollarSign className="w-3.5 h-3.5 text-[#FDE61A]" />
                   <span>Waiting Hours Cost:</span>
                 </span>
                 <span>
                   {isPreviewLoading
                     ? "Calculating..."
                     : previewAddCostEur !== undefined
-                    ? `+€${Number(previewAddCostEur).toFixed(2)}`
-                    : "Included in invoice"}
+                      ? `+€${Number(previewAddCostEur).toFixed(2)}`
+                      : "Included in invoice"}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#013E51] font-extrabold text-sm pt-1 border-t border-amber-200/60">
+              <div className="flex items-center justify-between text-[#101C49] font-extrabold text-sm pt-1 border-t border-amber-200/60">
                 <span>Updated Final Total:</span>
                 <span>
                   {isPreviewLoading
                     ? "Calculating..."
                     : previewFinalEur !== undefined
-                    ? `€${Number(previewFinalEur).toFixed(2)}`
-                    : `€${Number(currentFinalEur).toFixed(2)}`}
+                      ? `€${Number(previewFinalEur).toFixed(2)}`
+                      : `€${Number(currentFinalEur).toFixed(2)}`}
                 </span>
               </div>
             </div>

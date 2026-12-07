@@ -16,7 +16,7 @@ export default function DivingCourseBookingsTable({
 }: DivingCourseBookingsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="h-16 bg-gray-100 rounded-xl animate-pulse" />
         ))}
@@ -26,7 +26,7 @@ export default function DivingCourseBookingsTable({
 
   if (bookings.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         <p className="text-gray-500 font-semibold text-sm">
           No diving course bookings found matching your criteria.
         </p>
@@ -35,10 +35,10 @@ export default function DivingCourseBookingsTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#013E51] font-bold uppercase text-[11px] tracking-wider">
+          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#101C49] font-bold uppercase text-[11px] tracking-wider">
             <tr>
               <th className="py-3.5 px-4">Booking</th>
               <th className="py-3.5 px-4">Customer</th>
@@ -65,7 +65,7 @@ export default function DivingCourseBookingsTable({
                 >
                   {/* Booking ID & Creation */}
                   <td className="py-3.5 px-4">
-                    <span className="font-mono text-xs font-bold text-[#013E51] block">
+                    <span className="font-mono text-xs font-bold text-[#101C49] block">
                       #{booking.id.slice(0, 8)}
                     </span>
                     <span className="text-[11px] text-gray-400 block">
@@ -78,7 +78,7 @@ export default function DivingCourseBookingsTable({
                   {/* Customer Info */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-0.5">
-                      <div className="flex items-center gap-1.5 font-bold text-[#013E51]">
+                      <div className="flex items-center gap-1.5 font-bold text-[#101C49]">
                         <FiUser className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                         <span>{booking.fullName}</span>
                       </div>
@@ -95,8 +95,8 @@ export default function DivingCourseBookingsTable({
 
                   {/* Hotel & Room */}
                   <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#013E51] text-xs">
-                      <FiMapPin className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                    <div className="flex items-center gap-1.5 font-semibold text-[#101C49] text-xs">
+                      <FiMapPin className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
                       <span>{booking.hotelName || "-"}</span>
                     </div>
                     <span className="text-[11px] text-gray-500 block pt-0.5">
@@ -107,7 +107,7 @@ export default function DivingCourseBookingsTable({
                   {/* Courses & Booking Date */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-1">
-                      <div className="font-semibold text-[#013E51] text-xs">
+                      <div className="font-semibold text-[#101C49] text-xs">
                         {primaryItem?.courseName || "Diving Course"}
                         {(booking.items?.length || 0) > 1 && (
                           <span className="ml-1 text-[11px] font-normal text-gray-400">
@@ -130,7 +130,7 @@ export default function DivingCourseBookingsTable({
 
                   {/* Pricing (EUR) */}
                   <td className="py-3.5 px-4">
-                    <span className="font-bold text-[#013E51] text-xs sm:text-sm block whitespace-nowrap">
+                    <span className="font-bold text-[#101C49] text-xs sm:text-sm block whitespace-nowrap">
                       {formatPriceEur(booking.totalPrice)}
                     </span>
                     <span className="text-[11px] text-gray-500 block">
@@ -157,7 +157,7 @@ export default function DivingCourseBookingsTable({
                       type="button"
                       onClick={() => onViewDetails(booking)}
                       title="View Details"
-                      className="p-1.5 rounded-lg border border-gray-200 text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
                     >
                       <FiEye className="w-4 h-4" />
                     </button>

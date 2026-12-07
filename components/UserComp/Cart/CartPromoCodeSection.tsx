@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FiTag, FiCheck, FiX, FiLoader } from "react-icons/fi";
+import { FiTag, FiX, FiLoader } from "react-icons/fi";
 import { toast } from "sonner";
 import { PromoCodeItem } from "@/models/promoCode";
 import { getPromoCodeByCode } from "@/clientApi/promoCodesApi";
@@ -77,11 +77,11 @@ export default function CartPromoCodeSection({
   }
 
   return (
-    <div className="space-y-1.5">
-      <label className="block text-xs font-bold text-[#013E51]">
+    <div className="space-y-2">
+      <label className="block text-xs font-bold text-[#101C49]">
         <span className="flex items-center gap-1.5">
-          <FiTag className="text-[#E8B34A]" />
-          {t?.promoCode || "Promo Code"}
+          <FiTag className="text-[#1A3399]" />
+          {t?.promoCode || "Promo code"}
         </span>
       </label>
       <div className="flex items-center gap-2">
@@ -96,19 +96,15 @@ export default function CartPromoCodeSection({
             }
           }}
           placeholder={t?.enterPromoCode || "Enter promo code"}
-          className="flex-1 px-3.5 py-2 rounded-xl border border-gray-200 bg-[#F8F9FA] text-xs text-slate-800 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-[#013E51] focus:border-[#013E51] transition-all"
+          className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-[#F7F8FC] text-xs text-[#101C49] placeholder:text-[#5B6580]/60 focus:outline-hidden focus:bg-white focus:border-[#1A3399] transition-all"
         />
         <button
           type="button"
           onClick={() => handleApply()}
           disabled={!code.trim() || isLoading}
-          className="px-4 py-2 rounded-xl bg-[#013E51] hover:bg-[#024f67] disabled:opacity-40 text-white font-bold text-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
+          className="px-4 py-2.5 rounded-xl bg-[#EAF0FC] hover:bg-[#DCE5F9] disabled:opacity-50 text-[#1A3399] font-bold text-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
         >
-          {isLoading ? (
-            <FiLoader className="w-3.5 h-3.5 animate-spin" />
-          ) : (
-            <FiCheck className="w-3.5 h-3.5" />
-          )}
+          {isLoading && <FiLoader className="w-3.5 h-3.5 animate-spin" />}
           <span>{t?.apply || "Apply"}</span>
         </button>
       </div>

@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { FiStar, FiEdit3, FiMessageSquare } from "react-icons/fi";
-import { FaQuoteLeft } from "react-icons/fa";
+import {
+  FiStar,
+  FiMessageSquare,
+  FiArrowLeft,
+  FiArrowRight,
+} from "react-icons/fi";
 import { TripReviewItem } from "@/models/review";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { TripReviewModal } from "./TripReviewModal";
@@ -17,30 +21,28 @@ interface TripReviewsSectionProps {
   dict: Dictionary["tripDetails"];
 }
 
+function getInitials(firstName?: string, lastName?: string): string {
+  const f = (firstName || "").trim()[0] || "";
+  const l = (lastName || "").trim()[0] || "";
+  return (f + l).toUpperCase() || "TR";
+}
+
 export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
   tripId,
   tripTitle,
   averageRating = 0,
   totalReviews = 0,
   reviews = [],
-  isLoading = false,
   dict,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [pageIndex, setPageIndex] = useState(0);
+  const d = dict as unknown as Record<string, string>;
 
   const displayRating = averageRating > 0 ? averageRating.toFixed(1) : "0.0";
   const displayTotal = totalReviews > 0 ? totalReviews : reviews.length;
 
   const distribution = useMemo(() => {
-    if (reviews.length === 0) {
-      return [
-        { star: 5, pct: 0, count: 0 },
-        { star: 4, pct: 0, count: 0 },
-        { star: 3, pct: 0, count: 0 },
-        { star: 2, pct: 0, count: 0 },
-        { star: 1, pct: 0, count: 0 },
-      ];
-    }
     const counts = [0, 0, 0, 0, 0];
     reviews.forEach((r) => {
       const idx = Math.max(1, Math.min(5, Math.round(r.rate || 5))) - 1;
@@ -50,170 +52,179 @@ export const TripReviewsSection: React.FC<TripReviewsSectionProps> = ({
     return [5, 4, 3, 2, 1].map((star) => ({
       star,
       count: counts[star - 1],
-      pct: Math.round((counts[star - 1] / total) * 100),
+      pct: total > 0 ? Math.round((counts[star - 1] / total) * 100) : 0,
     }));
   }, [reviews]);
 
-  const featuredReview = reviews[0] || null;
-  const secondaryReviews = reviews.slice(1, 3);
+  const pageSize = 3;
+  const totalPages = Math.max(1, Math.ceil(reviews.length / pageSize));
+  const visibleReviews = reviews.slice(
+    pageIndex * pageSize,
+    pageIndex * pageSize + pageSize
+  );
 
   return (
-    <section className="mt-14 pt-10 border-t border-slate-200 font-[family-name:var(--font-lato)]">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Rating Overview Card */}
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-6">
-          <div>
-            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51]">
-              {dict.reviews}
-            </h3>
-            <div className="flex items-baseline gap-2 mt-3">
-              <span className="text-4xl font-[family-name:var(--font-cormorant)] font-bold text-[#013E51]">
-                {displayRating}
-              </span>
-              <span className="text-base text-slate-400 font-medium">/ 5</span>
+    <section className="mt-16 sm:mt-20 font-sans">
+      {/* Header Row */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#101C49]">
+            {dict.reviews}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#5B6580] mt-1">
+            {d.reviewsSubtitle ||
+              "Verified feedback from travellers who joined our trips and courses."}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-[#101C49] font-bold text-xs hover:border-[#1A3399] hover:text-[#1A3399] transition-colors cursor-pointer shadow-2xs"
+        >
+          {dict.writeReview}
+        </button>
+      </div>
+
+      {/* Rating Summary Card */}
+      <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-slate-200/70 shadow-[0px_4px_20px_rgba(16,28,73,0.04)] mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          {/* Big Score Box */}
+          <div className="md:col-span-4 bg-[#EEF2FC] rounded-2xl p-6 text-center space-y-2 border border-[#DCE5F9]">
+            <div className="text-4xl sm:text-5xl font-bold text-[#101C49]">
+              {displayRating}
             </div>
-            <div className="flex items-center gap-1 mt-1 text-[#E8B34A]">
+            <div className="flex items-center justify-center gap-1 text-[#FDE61A]">
               {[1, 2, 3, 4, 5].map((s) => (
                 <FiStar
                   key={s}
-                  className={`text-base ${
+                  className={`w-4 h-4 ${
                     displayTotal > 0 && s <= Math.round(Number(displayRating))
-                      ? "fill-[#E8B34A]"
+                      ? "fill-[#FDE61A]"
                       : "text-slate-200"
                   }`}
                 />
               ))}
-              <span className="text-xs text-slate-500 ml-2">
-                {dict.basedOnReviews} ({displayTotal})
-              </span>
             </div>
+            <p className="text-xs text-[#5B6580]">
+              {dict.basedOnReviews} ({displayTotal})
+            </p>
           </div>
 
           {/* Distribution Bars */}
-          <div className="space-y-2.5 pt-4 border-t border-slate-100">
+          <div className="md:col-span-8 space-y-2.5">
             {distribution.map((item) => (
               <div key={item.star} className="flex items-center gap-3 text-xs">
-                <span className="w-14 text-slate-600 font-medium shrink-0">
-                  {item.star} {dict.stars}
+                <span className="w-4 text-[#101C49] font-bold text-right shrink-0">
+                  {item.star}
                 </span>
                 <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-[#E8B34A] rounded-full transition-all duration-500"
+                    className="h-full bg-[#1A3399] rounded-full transition-all duration-500"
                     style={{ width: `${item.pct}%` }}
                   />
                 </div>
-                <span className="w-8 text-right text-slate-400 font-mono text-[11px] shrink-0">
-                  {item.pct}%
+                <span className="w-10 text-right text-[#5B6580] text-[11px] shrink-0">
+                  {item.count}
                 </span>
               </div>
             ))}
           </div>
-
-          {/* Write a Review CTA */}
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="w-full py-3 px-5 rounded-2xl border-2 border-[#E8B34A] text-[#013E51] font-bold text-xs uppercase tracking-wider hover:bg-[#E8B34A]/10 transition-colors flex items-center justify-center gap-2"
-          >
-            <FiEdit3 className="text-sm text-[#013E51]" />
-            <span>{dict.writeReview}</span>
-          </button>
         </div>
+      </div>
 
-        {/* Right Testimonial Reviews Grid */}
-        <div className="lg:col-span-7 space-y-5">
-          {featuredReview ? (
-            <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-7 border border-[#E8B34A]/25 relative">
-              <FaQuoteLeft className="text-[#E8B34A]/30 text-4xl absolute top-5 right-6 pointer-events-none" />
-              <div className="flex items-center gap-1 text-[#E8B34A] mb-3">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <FiStar
-                    key={s}
-                    className={`text-sm ${
-                      s <= (featuredReview.rate || 5)
-                        ? "fill-[#E8B34A]"
-                        : "text-slate-300"
+      {/* Review Cards Grid */}
+      {visibleReviews.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {visibleReviews.map((rev, idx) => {
+              const avatarCls =
+                idx % 3 === 2
+                  ? "bg-[#FDE61A] text-[#101C49]"
+                  : idx % 3 === 1
+                    ? "bg-[#101C49] text-white"
+                    : "bg-[#1A3399] text-white";
+              return (
+              <div
+                key={rev.id}
+                className="bg-[#F0F4FC] rounded-[20px] p-5 sm:p-6 border border-[#DCE5F9] space-y-3"
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${avatarCls}`}>
+                    {getInitials(rev.firstName, rev.lastName)}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-bold text-[#101C49] truncate">
+                      {rev.firstName} {rev.lastName}
+                    </div>
+                    <div className="text-[11px] text-[#5B6580] truncate">
+                      {rev.createdAt
+                        ? new Date(rev.createdAt).toLocaleDateString()
+                        : "Verified Traveler"}
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-[#5B6580] leading-relaxed line-clamp-4">
+                  {rev.comment}
+                </p>
+              </div>
+              );
+            })}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="mt-6 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setPageIndex((p) => Math.max(0, p - 1))}
+                disabled={pageIndex === 0}
+                aria-label="Previous reviews"
+                className="w-9 h-9 rounded-full bg-white border border-slate-200 text-[#101C49] flex items-center justify-center disabled:opacity-40 cursor-pointer"
+              >
+                <FiArrowLeft className="w-4 h-4" />
+              </button>
+
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: totalPages }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setPageIndex(idx)}
+                    aria-label={`Reviews page ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      pageIndex === idx
+                        ? "w-6 bg-[#1A3399]"
+                        : "w-2 bg-slate-300"
                     }`}
                   />
                 ))}
               </div>
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed italic pr-6 mb-4">
-                &ldquo;{featuredReview.comment}&rdquo;
-              </p>
-              <div className="flex items-center gap-3 pt-3 border-t border-slate-200/60">
-                <div className="w-9 h-9 rounded-full bg-[#013E51] text-[#E8B34A] flex items-center justify-center font-bold text-xs">
-                  {featuredReview.firstName ? featuredReview.firstName[0] : "T"}
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900">
-                    {featuredReview.firstName} {featuredReview.lastName}
-                  </div>
-                  <div className="text-[11px] text-slate-400">
-                    {featuredReview.createdAt
-                      ? new Date(featuredReview.createdAt).toLocaleDateString()
-                      : "Verified Traveler"}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="bg-white rounded-3xl p-8 border border-[#E8B34A]/25 text-center space-y-3">
-              <FiMessageSquare className="text-4xl text-[#E8B34A] mx-auto" />
-              <h4 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51]">
-                {dict.noReviewsYet}
-              </h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                {dict.beFirstReview}
-              </p>
-            </div>
-          )}
 
-          {/* Secondary Reviews */}
-          {secondaryReviews.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {secondaryReviews.map((rev) => (
-                <div
-                  key={rev.id}
-                  className="bg-white rounded-2xl p-5 border border-slate-100 shadow-xs space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#E8B34A]/20 text-[#013E51] flex items-center justify-center font-bold text-xs">
-                        {rev.firstName ? rev.firstName[0] : "T"}
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-slate-900 truncate">
-                          {rev.firstName} {rev.lastName}
-                        </div>
-                        <div className="text-[10px] text-slate-400">
-                          {rev.createdAt
-                            ? new Date(rev.createdAt).toLocaleDateString()
-                            : "Verified"}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-0.5 text-[#E8B34A]">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <FiStar
-                          key={s}
-                          className={`text-xs ${
-                            s <= (rev.rate || 5)
-                              ? "fill-[#E8B34A]"
-                              : "text-slate-200"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                    {rev.comment}
-                  </p>
-                </div>
-              ))}
+              <button
+                type="button"
+                onClick={() =>
+                  setPageIndex((p) => Math.min(totalPages - 1, p + 1))
+                }
+                disabled={pageIndex >= totalPages - 1}
+                aria-label="Next reviews"
+                className="w-9 h-9 rounded-full bg-[#1A3399] text-white flex items-center justify-center disabled:opacity-40 cursor-pointer"
+              >
+                <FiArrowRight className="w-4 h-4" />
+              </button>
             </div>
           )}
+        </>
+      ) : (
+        <div className="bg-white rounded-[24px] p-8 border border-slate-200/70 text-center space-y-3">
+          <FiMessageSquare className="text-3xl text-[#1A3399] mx-auto" />
+          <h3 className="font-heading text-xl font-bold text-[#101C49]">
+            {dict.noReviewsYet}
+          </h3>
+          <p className="text-xs text-[#5B6580] max-w-sm mx-auto">
+            {dict.beFirstReview}
+          </p>
         </div>
-      </div>
+      )}
 
       {/* Review Modal */}
       <TripReviewModal

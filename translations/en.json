@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Bellevue Travel",
     "home": "Home",
     "destinations": "Destinations",
     "trips": "Trips",
@@ -14,76 +14,71 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "EDITORIAL PROFILE",
-      "heading": "Crafted for the Red Sea & Timeless Egypt",
-      "description": "A coastal travel house uniting reef exploration, desert horizons, and attentive local coordination across Egypt.",
-      "pills": [
-        "Who We Are",
-        "What We Offer",
-        "Vision & Mission",
-        "Journey Concepts"
-      ]
+      "eyebrow": "BEYOND ORDINARY TRAVEL",
+      "heading": "Every Journey, Thoughtfully Connected",
+      "description": "Whether you are heading out to sea, discovering ancient landmarks, or booking transfers and stays across Egypt, our team handles every detail from arrival to departure."
     },
     "whoWeAre": {
-      "heading": "Who We Are",
-      "para1": "We are a team of coastal coordinators, diving educators, and destination planners who call the Red Sea home. Every trip we arrange is grounded in first-hand knowledge of local waters, seasonal winds, desert trails, and trusted hospitality partners across Egypt.",
-      "para2": "Rather than treating travel as a rigid checklist, we focus on calm pacing, honest guidance, desert safety, and cultural preparation—so guests can step onto a boat, into a canyon, or into a coastal suite with complete confidence.",
-      "tags": [
-        "Local Red Sea Operations",
-        "Safety-Minded Planning",
-        "Personal Guest Support"
+      "breadcrumbHome": "Home",
+      "breadcrumbAbout": "About Us",
+      "mainTitle": "About Us",
+      "eyebrow": "WHO WE ARE",
+      "heading": "Your Trusted Partner in Discovering Authentic Egypt",
+      "description": "Founded on the sun-drenched shores of Hurghada, Bellevue Travel connects curious travelers with the living soul of Egypt, from vibrant Red Sea coral sanctuaries in Marsa Alam to timeless temple corridors along the Nile in Luxor and Cairo. Our goal is to make every excursion effortless, transparent, and deeply memorable.",
+      "bullets": [
+        "Licensed Egyptian Tour Operator",
+        "Certified Red Sea & Nile Guides",
+        "24/7 Local Concierge Support"
       ]
     },
     "mission": {
       "heading": "Our Mission",
-      "statement": "Deliver safe, well-structured, and transparent journeys from first inquiry to final departure.",
-      "points": [
-        "Prioritize safety with certified instructors, maintained gear, and clear briefings.",
-        "Keep schedules organized with dependable pickups and direct local coordination.",
-        "Communicate inclusions, options, and pricing openly with zero ambiguity."
-      ],
-      "footer": "Actionable Standards on Every Land & Sea Route"
+      "description": "To guide our travelers through every step of their journey with honesty, safety, and local care, delivering curated small-group sea trips, accredited PADI/SSI diving courses and seamless transfers, no hidden fees."
     },
     "whatWeOffer": {
       "heading": "What We Offer",
-      "description": "Six core pillars designed to cover every part of an Egyptian journey—from reef outings and diving courses to stays and transfers.",
-      "pillars": [
+      "subtitle": "End-to-end Red Sea adventures, cultural expeditions, and seamless travel logistics tailored around you.",
+      "items": [
         {
-          "title": "Experiences & Trips",
-          "description": "Guided snorkeling outings, island boat days, desert safaris, and iconic coastal stops for comfort and ease."
+          "id": "trips",
+          "icon": "/About/oi.svg",
+          "title": "Red Sea & Safari Trips",
+          "description": "Snorkeling with sea turtles, island boat charters, and sunset desert quad safaris."
         },
         {
-          "title": "Red Sea Destinations",
-          "description": "Discover vibrant bays, calm lagoons, and iconic coastal stops across Hurghada, Marsa Alam, and neighboring shores."
+          "id": "diving",
+          "icon": "/About/oi (1).svg",
+          "title": "PADI & SSI Diving Courses",
+          "description": "Beginner Discover Scuba sessions to internationally accredited open water certifications."
         },
         {
-          "title": "Certified Diving Courses",
-          "description": "Structured introductory dives and recognized certification paths led by experienced instructors at uncrowded sites."
+          "id": "cultural",
+          "icon": "/About/oi (2).svg",
+          "title": "Cultural & Nile Tours",
+          "description": "Private Egyptologist-led journeys through Luxor, Karnak, Giza, and Aswan."
         },
         {
-          "title": "Curated Accommodations",
-          "description": "Handpicked resorts and hotels with clear rate plans and flexible room occupancy for solo guests, couples, and families."
-        },
-        {
-          "title": "Private Transfers",
-          "description": "Dependable airport pickups, hotel-to-marina connections, and smooth point-to-point transport across destinations."
-        },
-        {
-          "title": "Tailored Offers & Packages",
-          "description": "Thoughtfully combined stays, sea excursions, and transfers crafted for effortless value throughout your visit."
+          "id": "transfers",
+          "icon": "/About/oi (3).svg",
+          "title": "Transfers & Flight Desk",
+          "description": "Punctual private airport transfers, hotel pickups, and domestic or charter flight support."
         }
       ]
     },
     "vision": {
       "heading": "Our Vision",
-      "statement": "A Red Sea and Egypt where thriving reefs, living heritage, and thoughtful hospitality endure together.",
-      "description": "We look toward a future where travel deepens respect for fragile coral habitats, desert landscapes, and local communities—leaving every place we visit healthier and every guest more connected to Egypt.",
-      "footer": "Long-Term Stewardship & Responsible Discovery"
+      "description": "To set the benchmark for sustainable, heartfelt Egyptian hospitality, bridging reef conservation, authentic cultural storytelling, and modern travel comfort so every guest leaves with a lifelong bond to Egypt."
+    },
+    "stats": {
+      "yearsExperience": "YEARS EXPERIENCE",
+      "happyTravelers": "HAPPY TRAVELERS",
+      "curatedTrips": "CURATED TRIPS & COURSES",
+      "certifiedGuides": "CERTIFIED GUIDES & INSTRUCTORS"
     }
   },
   "contact": {
     "hero": {
-      "heading": "Get in Touch Along the Red Sea",
+      "heading": "We're Here To Help",
       "description": "Plan Red Sea excursions, hotel stays, and private transfers with our Hurghada team. Direct local support in five languages every day.",
       "location": "Hurghada El Kawther, Egypt"
     },
@@ -101,9 +96,9 @@
       "copiedToClipboard": "copied to clipboard"
     },
     "form": {
-      "heading": "Send a Message",
+      "heading": "How Can We Help You?",
       "fullName": "Full Name",
-      "email": "Email",
+      "email": "Email Address",
       "phoneWhatsApp": "Phone / WhatsApp",
       "subject": "Subject",
       "message": "Message",
@@ -119,17 +114,44 @@
         "Private Transfer",
         "Diving Courses",
         "General Inquiry"
-      ]
+      ],
+      "subtitle": "send a message and we will respond as soon as possible",
+      "firstName": "First Name",
+      "firstNamePlaceholder": "e.g. Ahmed",
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "e.g. Hassan",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+20 100 000 0000",
+      "emailPlaceholder": "name@example.com",
+      "sendInquiry": "Send Inquiry",
+      "privacy": "Your information is kept strictly confidential and protected under our privacy terms."
     },
     "map": {
-      "heading": "Hurghada Marina",
+      "heading": "Our Office Locations",
       "address": "Hurghada Marina Boulevard, Red Sea, Egypt",
-      "openInMaps": "Open in Google Maps"
+      "openInMaps": "Open in Google Maps",
+      "subtitle": "Visit us in Hurghada for face-to-face Service booking or any help",
+      "redSeaOffice": "RED SEA OFFICE",
+      "branchTitle": "Hurghada Promenade Branch",
+      "branchAddress": "Suite 402, Sea View Plaza, Promenade Road, Hurghada, Egypt"
+    },
+    "info": {
+      "eyebrow": "DIRECT REACH",
+      "heading": "Our Contact Information",
+      "description": "Have questions about Red Sea excursions, diving experiences, or private transfers? Connect with our dedicated travel team through any of the channels below and let us help you plan your perfect getaway.",
+      "phoneLabel": "PHONE NUMBERS",
+      "phoneValue": "+20 123 456 7890",
+      "emailLabel": "EMAIL ADDRESSES",
+      "emailValue": "info@bellevuetravel.com",
+      "officeLabel": "OUR OFFICES",
+      "officeValue": "Red Sea Coast: Hurghada Promenade, Egypt",
+      "hoursLabel": "WORKING HOURS",
+      "hoursValue": "Monday - Saturday: 9:00 AM - 9:00 PM"
     }
   },
   "destinations": {
     "header": {
-      "title": "Explore Our Destinations",
+      "title": "Our Destinations",
       "subtitle": "From ancient wonders to natural paradises"
     },
     "banner": {
@@ -149,8 +171,10 @@
   "accommodation": {
     "hero": {
       "eyebrow": "Stay With Us",
-      "heading": "Handpicked Hotels & Resorts in Egypt",
-      "description": "From peaceful Red Sea beachfronts to historic Nile palaces, discover exceptional comfort crafted for unforgettable journeys."
+      "heading": "Your Perfect Stay Starts Here",
+      "description": "Explore handpicked hotels and resorts, from relaxing beach escapes to unforgettable destinations across Egypt.",
+      "breadcrumbHome": "Home",
+      "breadcrumbAccommodation": "Accommodation"
     },
     "grid": {
       "eyebrow": "Stay With Us",
@@ -161,7 +185,8 @@
       "verifiedStay": "Verified Stay",
       "star": "Star",
       "details": "Details",
-      "inquire": "Inquire"
+      "inquire": "Inquire Now",
+      "stars": "Stars"
     },
     "states": {
       "loading": "Loading accommodations...",
@@ -180,17 +205,18 @@
       "heroSubtitle": "Luxury Beachfront Sanctuary & Suite Reservation",
       "selectRoomAndBook": "Select Room & Book",
       "aboutHeading": "About the Resort",
-      "facilitiesHeading": "Resort Facilities & Amenities",
+      "facilitiesHeading": "Resort Facilities",
+      "facilitiesSubtitle": "Everything you need for a relaxed Red Sea stay, included with your booking.",
       "otherStaysTitle": "Other Handpicked Stays",
       "otherStaysSubtitle": "Explore more luxury hotels & beachfront resorts in Egypt",
       "booking": {
-        "step1Heading": "Choose Your Rate Plan & Rooms",
+        "step1Heading": "Choose Your Rooms which suitable for you",
         "step1Subheading": "Select one or more rate plans and customize guests (Adults, Children, Infants) per room.",
         "plansInPrepTitle": "Rate Plans Currently In Preparation",
         "plansInPrepDesc": "Specific room package rates are being updated by our resort desk. You can still submit your stay request below and our team will quote your exact room rate.",
         "roomBadge": "1 x Room",
         "addRoom": "Add Room",
-        "selectedRoomsTitle": "Your Selected Rooms & Occupancy",
+        "selectedRoomsTitle": "Your Selected Rooms",
         "roomSingle": "Room",
         "roomPlural": "Rooms",
         "roomPrefix": "Room #",
@@ -202,15 +228,15 @@
         "infant": "Infant",
         "infants": "Infants",
         "step2Heading": "Guest Details & Stay Preferences",
-        "step2Subheading": "Complete your contact details and stay duration to finalize your hotel reservation.",
-        "checkInDate": "Check-in Date",
-        "duration": "Duration of Stay (Nights)",
+        "step2Subheading": "Complete your stay details to confirm your reservation.",
+        "checkInDate": "Check-in date",
+        "duration": "Duration of stay",
         "nightSingle": "Night",
         "nightPlural": "Nights",
-        "fullName": "Full Name (Primary Guest)",
-        "fullNamePlaceholder": "e.g. Sophie Laurent",
-        "email": "Email Address",
-        "whatsApp": "WhatsApp Number",
+        "fullName": "Full name",
+        "fullNamePlaceholder": "Sarah Mitchell",
+        "email": "Email address",
+        "whatsApp": "WhatsApp number",
         "nationality": "Nationality",
         "nationalityPlaceholder": "e.g. Egyptian, Swiss, German...",
         "phoneHelp": "Include country code for instant voucher & transfer coordination",
@@ -232,8 +258,10 @@
   "blog": {
     "hero": {
       "eyebrow": "Travel Blog",
-      "heading": "Stories, Tips & Inspiration",
-      "description": "Expert itineraries, diving guides, and local recommendations to help you plan and enjoy your journey through Egypt."
+      "heading": "Stories That Inspire Your Next Journey",
+      "description": "Explore travel guides, hidden gems, destination highlights, and expert tips to make every trip unforgettable. Get inspired by stories from around the world.",
+      "breadcrumbHome": "Home",
+      "breadcrumbBlogs": "Blogs"
     },
     "grid": {
       "eyebrow": "Travel Blog",
@@ -241,7 +269,6 @@
     },
     "card": {
       "readMore": "Read more",
-      "minRead": "MIN READ",
       "tags": {
         "travel": "TRAVEL",
         "diving": "DIVING",
@@ -265,7 +292,26 @@
       "notFoundDesc": "The article you are looking for does not exist or may have been removed.",
       "backToBlog": "Back to Blog",
       "moreArticles": "More Articles",
-      "continueExploring": "Continue exploring Egypt"
+      "continueExploring": "Continue exploring Egypt",
+      "breadcrumbHome": "Home",
+      "breadcrumbBlog": "Blog",
+      "share": "Share",
+      "linkCopied": "Link copied to clipboard",
+      "inThisGuide": "In This Guide",
+      "leaveCommentToc": "Leave a comment",
+      "relatedArticles": "Related Articles",
+      "commentHeading": "Leave a Comment or Question",
+      "commentSubtitle": "Planning a visit or have a question about this guide? Share your thoughts below.",
+      "commentFullName": "Full name",
+      "commentFullNamePlaceholder": "e.g. Clara Hoffmann",
+      "commentEmail": "Email address",
+      "commentEmailPlaceholder": "clara@example.com",
+      "commentMessage": "Message / comment",
+      "commentMessagePlaceholder": "Write your comment or question...",
+      "postComment": "Post Comment",
+      "commentSent": "Comment Sent",
+      "commentSuccess": "Thank you! Your comment has been received.",
+      "commentError": "Please fill in all required fields."
     }
   },
   "homePage": {
@@ -352,10 +398,29 @@
       "trips": "Trips"
     },
     "divingCourses": {
-      "eyebrow": "DIVING COURSES",
-      "heading": "Learn to Dive in the Red Sea",
-      "description": "Take your skills to the next level with certified instructors, top locations and international standards.",
-      "cta": "Explore Diving Courses",
+      "heading": "Diving Courses",
+      "subtitle": "Whether it is your first breath underwater or your next certification, we will get you diving the Red Sea.",
+      "stepsTitle": "Learn to Dive in Four Steps",
+      "step1Title": "Discover",
+      "step1Desc": "Intro to scuba and what to expect",
+      "step2Title": "Pool Training",
+      "step2Desc": "Practice skills in our safe pool session",
+      "step3Title": "Open Water",
+      "step3Desc": "Dive in open water with your instructor",
+      "step4Title": "Get Certified",
+      "step4Desc": "Earn your certification and dive anywhere",
+      "benefitsTitle": "Dive With Bellevue Travel",
+      "benefit1": "Experienced PADI certified instructors",
+      "benefit2": "Small groups for personalised attention",
+      "benefit3": "All gear provided, just bring your smile",
+      "card1Title": "Discover Scuba",
+      "card1Desc": "Beginner",
+      "card2Title": "Open Water",
+      "card2Desc": "Certification",
+      "card3Title": "Advanced Adventures",
+      "card3Desc": "Level up",
+      "startAdventure": "Start Your Adventure",
+      "cta": "Start Your Adventure",
       "from": "From"
     },
     "accommodation": {
@@ -363,6 +428,8 @@
       "heading": "Accommodation in Egypt",
       "subtitle": "Handpicked hotels & resorts, from the Red Sea to the Nile.",
       "viewAll": "View All",
+      "inquireNow": "Inquire Now",
+      "stars": "Stars",
       "errorLoading": "Unable to load accommodations at this time.",
       "browseAll": "Browse All Hotels",
       "noHotels": "No accommodations available at the moment."
@@ -375,7 +442,7 @@
       "toLabel": "To",
       "toPlaceholder": "Select Egyptian Airport",
       "departureLabel": "Departure",
-      "returnLabel": "Return (Optional)",
+      "returnLabel": "Return",
       "passengersLabel": "Passengers",
       "selectDatePlaceholder": "Select date",
       "passengerSingular": "Passenger",
@@ -384,17 +451,10 @@
     },
     "transfers": {
       "eyebrow": "TRANSFERS",
-      "heading": "Comfortable Airport & Private Transfers",
-      "description": "Arrive relaxed. Licensed drivers, modern air-conditioned vehicles and fixed prices – from airport pickups to inter-city rides.",
+      "heading": "Premium Transfers, Wherever You Go",
+      "description": "Experience smooth and reliable transfers with professional drivers, comfortable vehicles, and seamless journeys from airport pickups to your desired destination.",
       "bookTransfer": "Book a Transfer",
-      "vehicles": {
-        "car": "Car",
-        "carCapacity": "1–3 passengers",
-        "minibus": "Minibus",
-        "minibusCapacity": "4–7 passengers",
-        "bus": "Bus",
-        "busCapacity": "8–18 passengers"
-      }
+      "transfersOverview": "Transfers Overview"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -404,33 +464,41 @@
     },
     "reviews": {
       "eyebrow": "TRAVELER STORIES",
-      "heading": "What Our Travelers Say",
-      "divider": "Real experiences from guests who explored the Red Sea, the Nile and beyond with us.",
+      "heading": "Reviews",
+      "divider": "Verified feedback from travellers who joined our trips and courses.",
       "averageRating": "Average Rating",
       "basedOn": "Based on {{count}} reviews",
       "writeReview": "Write a Review",
       "loading": "Loading traveler reviews...",
       "noReviews": "No Reviews Submitted Yet",
-      "noReviewsDesc": "Be the first traveler to share your Egypt Travel Swiss journey with the community.",
+      "noReviewsDesc": "Be the first traveler to share your Bellevue Travel journey with the community.",
       "writeFirstReview": "Write First Review",
       "previousReviews": "Previous reviews",
       "nextReviews": "Next reviews",
-      "goToSlide": "Go to slide {{number}}"
+      "goToSlide": "Go to slide {{number}}",
+      "basedOnDefault": "Based on 2,300+ reviews"
     },
     "categories": {
       "heading": "Categories",
+      "description": "From golden dunes to coral reefs, pick the Red Sea experience that fits your trip.",
       "subtitle": "Everything for Your Egyptian Adventure",
       "viewAll": "View All Categories",
       "exploreTrips": "Explore Trips",
       "emptyTitle": "No categories available at the moment."
     },
     "bestTrips": {
+      "heading": "Best-Selling Trips",
       "titlePart1": "BEST",
       "titlePart2": "TRIPS",
-      "subtitle": "Our most loved experiences across Egypt, from the Red Sea reefs to the timeless wonders of the Nile.",
+      "subtitle": "Find your next favorite adventure among our top picks on the Red Sea.",
       "bookNow": "Book Now",
       "addToCart": "Add to Cart",
       "viewMore": "View More",
+      "private": "Private",
+      "group": "Group",
+      "review": "Review",
+      "reviews": "Reviews",
+      "noReviewsYet": "New",
       "perPerson": "/ person",
       "priceOnContact": "Price available on contact",
       "noTrips": "No trips available at the moment.",
@@ -472,7 +540,6 @@
     "blog": "Blog",
     "faq": "FAQ",
     "about": "About",
-    "aboutUs": "About Us",
     "contactUs": "Contact Us",
     "aboutAndInfo": "About & Information",
     "bookNow": "Book Now",
@@ -505,9 +572,9 @@
   },
   "divingCourses": {
     "hero": {
-      "eyebrow": "Diving Courses",
-      "title": "Learn to Dive in the Red Sea",
-      "subtitle": "Take your skills to the next level with certified instructors, top locations and international standards."
+      "eyebrow": "DIVING COURSES",
+      "title": "Start Your Diving Journey",
+      "subtitle": "Explore vibrant coral reefs and incredible marine life with expert diving instructors. From beginners to experienced divers, find your perfect underwater adventure."
     },
     "grid": {
       "eyebrow": "Explore Our Training Programs",
@@ -521,7 +588,7 @@
     },
     "card": {
       "startingFrom": "Starting From",
-      "perPerson": "/ person",
+      "perPerson": "/ diver",
       "details": "Course Details",
       "book": "Book Course"
     },
@@ -560,8 +627,8 @@
       ]
     },
     "bottomBanner": {
-      "eyebrow": "Not sure where to start?",
-      "heading": "Your Next Adventure Awaits",
+      "eyebrow": "Ready For Your Next Escape ?",
+      "heading": "Make Your Red Sea Experience Unforgettable",
       "cta": "Plan Your Trip"
     },
     "detail": {
@@ -572,7 +639,7 @@
       "padiBadge": "PADI & SSI CERTIFIED ACADEMY",
       "enrollCta": "Enroll in Course",
       "from": "From",
-      "facilitiesHeading": "Course Facilities & Training Standards",
+      "facilitiesHeading": "Course Facilities",
       "facilitiesSubtitle": "Every diving course includes international safety standards, certified guidance, and daily boat access across the Red Sea.",
       "aboutHeading": "About This Course",
       "instantEnrollment": "INSTANT ENROLLMENT",
@@ -614,7 +681,21 @@
       "reviewSuccessMessage": "Thank you! Your review has been submitted for moderation.",
       "backToCourses": "Back to Diving Courses",
       "notFoundTitle": "Diving Course Not Found",
-      "notFoundDesc": "The diving course you are looking for does not exist or has been moved."
+      "notFoundDesc": "The diving course you are looking for does not exist or has been moved.",
+      "dollarGoesHeading": "Where Every Dollar Goes (Per Diver)",
+      "dollarGoesTotalBadge": "Total: {amount} / diver",
+      "dollarGoesPerDiver": "per diver",
+      "dollarGoesTotalLabel": "Total Course Price per Diver",
+      "dollarGoesTotalDesc": "Includes all diving tools, official PADI/SSI certification fees, instructor coaching & Red Sea park taxes",
+      "dollarGoesAllIn": "PER DIVER • ALL-IN",
+      "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses."
+    },
+    "tabs": {
+      "all": "All Courses",
+      "firstTime": "First-Time & Beginner",
+      "core": "Core Certifications",
+      "advanced": "Advanced & Rescue",
+      "specialty": "Specialty & Pro"
     }
   },
   "bookingSuccess": {
@@ -627,7 +708,8 @@
       "title": "Your Booking is Confirmed!",
       "thankYouGuest": "Thank you, {name}.",
       "thankYou": "Thank you!",
-      "description": "Our Red Sea concierge team has registered your reservation details and will contact you directly to finalize your arrival."
+      "description": "Our Red Sea concierge team has registered your reservation details and will contact you directly to finalize your arrival.",
+      "confirmedOn": "Confirmed on"
     },
     "hotel": {
       "eyebrow": "Verified Reservation Details",
@@ -701,30 +783,30 @@
     },
     "actions": {
       "chatWhatsApp": "Chat with Concierge on WhatsApp",
-      "defaultInquiry": "Hello Egypt Travel Swiss, I just completed a booking inquiry for \"{title}\". Could you please confirm my reservation details?"
+      "defaultInquiry": "Hello Bellevue Travel, I just completed a booking inquiry for \"{title}\". Could you please confirm my reservation details?"
     }
   },
   "transfers": {
     "hero": {
-      "eyebrow": "Transfer Services",
-      "title": "Comfortable & Reliable Airport Transfers in Hurghada",
-      "description": "Professional private transfer service with licensed drivers and modern air-conditioned vehicles. Fixed transparent rates, meet and greet service included."
+      "eyebrow": "RED SEA & NILE TRANSFER DESK",
+      "title": "Private & Commercial Transfer Inquiry",
+      "description": "Arrange airport pickups, hotel transfers, and point-to-point rides to Hurghada, Cairo, Luxor and Marsa Alam, domestic Egypt transfers, or private chauffeur services with tailored vehicle and luggage arrangements."
     },
     "bookingForm": {
-      "heading": "Transfer Route & Travelers",
+      "heading": "Booking Form",
       "reset": "Reset",
-      "from": "Pickup Location",
-      "to": "Destination",
+      "from": "From",
+      "to": "To",
       "selectFrom": "Select Pickup Location",
       "selectTo": "Select Destination",
       "swap": "Swap pickup and destination",
       "adults": "Adults",
       "adult": "Adult",
-      "children": "Children (under 12)",
+      "children": "Children",
       "child": "Child",
-      "transferType": "Transfer Type",
-      "oneWay": "One Way",
-      "roundTrip": "Round Trip",
+      "transferType": "Trip type",
+      "oneWay": "One-way",
+      "roundTrip": "Round trip",
       "passengers": "Passengers",
       "noRoutesFound": "No configured routes between these locations. Our concierge can arrange custom transport on WhatsApp."
     },
@@ -744,11 +826,11 @@
     },
     "schedule": {
       "heading": "Trip Schedule",
-      "tripDate": "Pickup Date",
-      "tripTime": "Pickup Time",
-      "returnDate": "Return Date",
-      "returnTime": "Return Time",
-      "returnSection": "Return Journey Schedule",
+      "tripDate": "Pickup date",
+      "tripTime": "Pickup time",
+      "returnDate": "Return pickup date",
+      "returnTime": "Return pickup time",
+      "returnSection": "ROUND TRIP RETURN LEG",
       "additionalHours": "Additional Waiting / Excursion Hours",
       "additionalHoursHelp": "Add hours for supermarket stops, sightseeing, or extended standby.",
       "hours": "{count} Hours",
@@ -756,16 +838,16 @@
       "noExtraHours": "No extra hours"
     },
     "customer": {
-      "heading": "Customer & Contact Information",
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "e.g. John Smith",
+      "heading": "Customer Information",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Your full name",
       "nationality": "Phone Country Code",
       "selectNationality": "Select Country Dial Code",
-      "email": "Email Address",
+      "email": "Email address",
       "emailPlaceholder": "you@example.com",
-      "preferredContact": "Preferred Contact Channel",
-      "phone": "Phone / WhatsApp Number",
-      "phonePlaceholder": "+20 100 000 0000",
+      "preferredContact": "Preferred contact method",
+      "phone": "Phone / WhatsApp",
+      "phonePlaceholder": "+49 171 000 0000",
       "luggage": "Luggage Pieces",
       "methods": {
         "email": "Email",
@@ -775,26 +857,26 @@
       }
     },
     "notes": {
-      "heading": "Special Requests & Flight Info",
+      "heading": "Notes & Special Requests",
       "label": "Flight Number / Arrival Details / Special Notes",
-      "placeholder": "e.g. Flight WK 234 landing at 13:45, traveling with a baby stroller."
+      "placeholder": "Flight number, child safety seat request, hotel name or special assistance..."
     },
     "summary": {
       "heading": "Reservation Summary",
-      "vehicleType": "Vehicle Class",
+      "vehicleType": "Vehicle",
       "route": "Route",
-      "service": "Service",
+      "service": "Trip type",
       "oneWay": "One Way",
       "roundTrip": "Round Trip",
-      "schedule": "Schedule",
+      "schedule": "Pickup",
       "returnSchedule": "Return",
       "outboundPrice": "Outbound Route",
       "returnPrice": "Return Route",
       "roundTripDiscount": "Round-Trip Discount ({pct}%)",
       "extraHoursCost": "Extra Standby ({hours}h)",
-      "totalPrice": "Total Price",
-      "allTaxesIncluded": "EUR - All taxes, tolls & fees included",
-      "guarantees": "Best Rate Guarantee - Licensed Chauffeurs - Flight Delay Tracking",
+      "totalPrice": "Total price",
+      "allTaxesIncluded": "Fixed rate · all taxes included",
+      "guarantees": "Pay your driver or online · Free cancellation up to 24h",
       "submit": "Confirm Transfer Reservation",
       "submitting": "Processing Reservation...",
       "pricingUnavailable": "Price on Request - Please Contact Concierge",
@@ -816,18 +898,46 @@
       "title": "Need Custom Coordination or Group Logistics?",
       "description": "Our Red Sea desk assists with VIP convoys, inter-city travel (Cairo, Luxor), and last-minute airport pickups.",
       "button": "Chat with Concierge on WhatsApp"
-    }
+    },
+    "breadcrumbServices": "Services",
+    "breadcrumbTransfers": "Transfers",
+    "bookingFormSubtitle": "Select your pickup point, destination, passengers and journey type.",
+    "scheduleSubtitle": "Provide your scheduled landing or hotel pickup time.",
+    "customerSubtitle": "Your chauffeur will hold a name board at arrivals with this name.",
+    "notesSubtitle": "Anything our team should know before your pickup.",
+    "notesOptional": "Optional",
+    "bookingSummaryEyebrow": "BOOKING SUMMARY",
+    "yourTransferTitle": "Your Transfer",
+    "trust1Title": "On-time, every time",
+    "trust1Desc": "Drivers track your flight live.",
+    "trust2Title": "Licensed & insured",
+    "trust2Desc": "Professional, vetted drivers.",
+    "trust3Title": "Meet & greet",
+    "trust3Desc": "Name board at arrivals, help with bags."
   },
   "categoriesPage": {
-    "title": "Find Your Way to Wonder",
-    "subtitle": "Five ways to experience the extraordinary.",
+    "title": "Explore Egypt by Category",
+    "subtitle": "Choose your ideal Red Sea or Nile experience. Bookmark your favorite categories or tap any row to inspect top excursions and starting rates.",
     "homeHeading": "Categories",
     "homeSubtitle": "Everything for Your Egyptian Adventure",
     "viewAll": "View All Categories",
     "exploreTrips": "Explore Trips",
     "emptyTitle": "No categories available at the moment.",
     "errorTitle": "Unable to load trip categories.",
-    "retry": "Try Again"
+    "retry": "Try Again",
+    "breadcrumbHome": "Home",
+    "breadcrumbCategories": "Categories",
+    "badge": "Curated Activity Categories",
+    "items": {
+      "snorkeling": "Snorkeling",
+      "safari": "Safari",
+      "culture": "Culture",
+      "spa": "Spa",
+      "flying": "Flying",
+      "diving": "Diving",
+      "historical": "Historical",
+      "waterSports": "Water Sports"
+    }
   },
   "tripTypesPage": {
     "title": "Find Your Way to Wonder",
@@ -840,8 +950,8 @@
     "hero": {
       "breadcrumbHome": "Home",
       "breadcrumbTrips": "Trips",
-      "heading": "Your Next Journey Begins Here",
-      "subtitle": "Discover unforgettable trips, breathtaking destinations, and memorable experiences across the Red Sea and beyond."
+      "heading": "Explore Beyond The Ordinary",
+      "subtitle": "Discover extraordinary destinations, unforgettable adventures, and unique experiences waiting for you across the Red Sea."
     },
     "filters": {
       "searchPlaceholder": "Search trips...",
@@ -853,7 +963,16 @@
       "minPrice": "Min Price",
       "maxPrice": "Max Price",
       "priceRange": "Price Range",
-      "clearFilters": "Clear Filters"
+      "clearFilters": "Clear Filters",
+      "filter": "Filter",
+      "clearAllFilter": "Clear all filter",
+      "destination": "Destination",
+      "anyDestination": "Any Destination",
+      "categories": "Categories",
+      "tripTypes": "Trip Types",
+      "allTrips": "All Trips",
+      "to": "To",
+      "search": "Search"
     },
     "card": {
       "perPerson": "EUR / person",
@@ -960,7 +1079,24 @@
     "promoNotForTrip": "This promo code is not applicable to this trip",
     "discount": "Discount",
     "whatsappFullPriceNotice": "Please contact us on WhatsApp to know the full price.",
-    "contactOnWhatsapp": "Contact on WhatsApp"
+    "contactOnWhatsapp": "Contact on WhatsApp",
+    "tripDetailsTitle": "Trip Details",
+    "expandAll": "Expand All",
+    "collapseAll": "Collapse All",
+    "highlightsSubtitle": "Signature moments at this Trip",
+    "tripItinerary": "Trip Itinerary",
+    "itinerarySubtitle": "From the start to the end",
+    "includedExcluded": "What's Included & Excluded",
+    "inclusionsSubtitle": "Transparent breakdown of what your rate covers",
+    "bringSubtitle": "Pack smart and bring everything you need for a comfortable, unforgettable trip.",
+    "adultsAge": "13+ years",
+    "childAge": "6 - 12 years",
+    "infantAge": "0 - 5 years",
+    "freeCancellationShort": "Free cancellation available",
+    "faqHeading": "Frequently Asked Questions",
+    "faqSubtitle": "Can't find what you need? Our team replies within a few hours.",
+    "noTripFaqs": "No trip-specific FAQs are available yet.",
+    "reviewsSubtitle": "Verified feedback from travellers who joined our trips and courses."
   },
   "whyChooseUs": {
     "eyebrow": "OUR PROMISE",
@@ -974,7 +1110,16 @@
     "guidesTitle": "Professional Guides",
     "guidesSubtitle": "Local experts",
     "hotelsTitle": "Hand-Picked Hotels",
-    "hotelsSubtitle": "Top-rated stays"
+    "hotelsSubtitle": "Top-rated stays",
+    "title": "Why Choose Us",
+    "expertsTitle": "Local Red Sea Experts",
+    "expertsSubtitle": "Hand-picked guides who know every reef, dune and hidden bay.",
+    "priceTitle": "Best Price Guarantee",
+    "priceSubtitle": "Transparent pricing with no hidden fees, and we match any better offer.",
+    "certifiedTitle": "Safe & Certified",
+    "certifiedSubtitle": "PADI certified instructors, licensed operators and fully insured trips.",
+    "supportTitle": "24/7 Support",
+    "supportSubtitle": "Real people on WhatsApp before, during and after your trip."
   },
   "flightsPage": {
     "heroEyebrow": "RED SEA & NILE AIR DESK",
@@ -1046,16 +1191,16 @@
     "clearForm": "Clear Form",
     "submitRequest": "Submit Flight Request",
     "submitting": "Submitting Request...",
-    "sidebarTitle": "Your Inquiry",
+    "sidebarTitle": "Flight Summary",
     "legSingular": "LEG",
     "legPlural": "LEGS",
     "outboundSummary": "OUTBOUND DEPARTURE",
     "returnSummary": "RETURN FLIGHT",
-    "manifestSummary": "PASSENGER MANIFEST",
+    "manifestSummary": "Base fare",
     "totalLabel": "Total",
-    "totalBaggage": "TOTAL BAGGAGE ALLOWANCE",
+    "totalBaggage": "Baggage",
     "piecesAcrossManifest": "pieces across manifest",
-    "sidebarNotice": "No payment needed now. Our air desk replies within 24 hours.",
+    "sidebarNotice": "No payment now · Free changes within 48h",
     "trust1Title": "Reply within 24 hours",
     "trust1Desc": "Our air desk confirms availability and fares quickly.",
     "trust2Title": "Private charter experts",
@@ -1082,14 +1227,25 @@
     "validationDates": "Please select departure date and return date (after departure).",
     "validationPassengers": "Please enter full name and passport number for all passengers.",
     "successToast": "Your flight inquiry has been submitted successfully!",
-    "errorToast": "Unable to submit flight request. Please check your details."
+    "errorToast": "Unable to submit flight request. Please check your details.",
+    "yourEnquiry": "YOUR ENQUIRY",
+    "requestStatusTitle": "Request Status",
+    "requestStatusSubtitle": "Track your inquiry from submission to e-ticket.",
+    "statusStep1Title": "Inquiry sent",
+    "statusStep1Sub": "Submit your details",
+    "statusStep2Title": "Quote ready",
+    "statusStep2Sub": "Within a few hours",
+    "statusStep3Title": "Confirm request",
+    "statusStep3Sub": "Approve itinerary",
+    "statusStep4Title": "E-ticket issued",
+    "statusStep4Sub": "Within 24h"
   },
   "cartPage": {
     "breadcrumbHome": "Home",
     "breadcrumbTrips": "Trips",
     "breadcrumbCart": "Cart",
     "title": "Trip Cart & Booking",
-    "description": "Review your selected excursions, choose departure dates, and complete your multi-trip booking in one seamless step.",
+    "description": "Review your excursions, choose departure dates and complete your booking.",
     "emptyTitle": "Your Cart is Empty",
     "emptyDesc": "You haven't added any trips or excursions to your cart yet. Explore our collection of handpicked adventures across Egypt.",
     "exploreTrips": "Explore Trips",
@@ -1132,7 +1288,7 @@
     "tripsCount": "{count} Trip(s)",
     "noPrepayment": "No prepayment required. Secure confirmation via WhatsApp concierge.",
     "proceedToBooking": "Proceed to Booking",
-    "bookingFormBreadcrumb": "Booking Form",
+    "bookingFormBreadcrumb": "Checkout",
     "bookingFormPageTitle": "Complete Your Booking",
     "bookingFormPageDesc": "Enter your lead guest and hotel pickup details to confirm your itinerary and dispatch your booking voucher.",
     "backToCart": "Back to Cart",

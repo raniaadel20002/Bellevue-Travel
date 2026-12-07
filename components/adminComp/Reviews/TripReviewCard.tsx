@@ -21,48 +21,47 @@ export default function TripReviewCard({
       <div className="flex-1 min-w-0">
         {/* Header row: ID, Name, Stars */}
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="text-[10px] font-bold text-[#888888] bg-[#013E51]/5 px-2 py-0.5 rounded-md">
+          <span className="text-[10px] font-bold text-[#888888] bg-[#101C49]/5 px-2 py-0.5 rounded-md">
             #{item.id}
           </span>
-          <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#013E51]">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-[#101C49]">
             {item.firstName} {item.lastName}
           </h3>
           <div className="flex items-center gap-0.5 ml-1">
             {Array.from({ length: 5 }).map((_, s) => (
               <FiStar
                 key={s}
-                className={`w-3.5 h-3.5 ${
-                  s < item.rate
-                    ? "fill-[#E8B34A] text-[#E8B34A]"
-                    : "text-gray-300"
-                }`}
+                className={`w-3.5 h-3.5 ${s < item.rate
+                  ? "fill-[#FDE61A] text-[#FDE61A]"
+                  : "text-gray-300"
+                  }`}
               />
             ))}
           </div>
         </div>
 
         {/* Comment */}
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/80 leading-relaxed mb-3">
+        <p className="font-sans text-xs sm:text-sm text-[#101C49] leading-relaxed mb-3">
           {item.comment}
         </p>
 
         {/* Trip Association Info Card */}
-        <div className="bg-[#FAF7F2] rounded-xl p-3 border border-[#013E51]/10 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <div className="bg-[#FAF7F2] rounded-xl p-3 border border-[#101C49]/10 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           {item.tripName && (
-            <span className="flex items-center gap-1.5 font-bold text-[#013E51]">
-              <FiCompass className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <span className="flex items-center gap-1.5 font-bold text-[#101C49]">
+              <FiCompass className="w-3.5 h-3.5 text-[#FDE61A]" />
               <span>{item.tripName}</span>
             </span>
           )}
           {item.destination && (
-            <span className="flex items-center gap-1 text-[#013E51]/70">
-              <FiMapPin className="w-3 h-3 text-[#013E51]/50" />
+            <span className="flex items-center gap-1 text-[#101C49]/70">
+              <FiMapPin className="w-3 h-3 text-[#101C49]/50" />
               <span>{item.destination}</span>
             </span>
           )}
           {item.tripTypeName && (
-            <span className="flex items-center gap-1 text-[#013E51]/70">
-              <FiTag className="w-3 h-3 text-[#013E51]/50" />
+            <span className="flex items-center gap-1 text-[#101C49]/70">
+              <FiTag className="w-3 h-3 text-[#101C49]/50" />
               <span>{item.tripTypeName}</span>
             </span>
           )}
@@ -79,16 +78,16 @@ export default function TripReviewCard({
         </div>
 
         {/* Reviewer Meta (Email & Date only, NO phone number) */}
-        <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#888888] font-[family-name:var(--font-lato)]">
+        <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#888888] font-sans">
           {item.email && (
             <span className="flex items-center gap-1">
-              <FiMail className="w-3 h-3 text-[#013E51]/50" />
+              <FiMail className="w-3 h-3 text-[#101C49]/50" />
               <span>{item.email}</span>
             </span>
           )}
           {formattedDate && (
             <span className="flex items-center gap-1">
-              <FiCalendar className="w-3 h-3 text-[#013E51]/50" />
+              <FiCalendar className="w-3 h-3 text-[#101C49]/50" />
               <span>{formattedDate}</span>
             </span>
           )}

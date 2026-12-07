@@ -30,12 +30,12 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Destinations' \
+  'https://belvu.runasp.net/api/Destinations' \
   -H 'accept: text/plain' \
   -H 'Accept-Language: en' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE'
 Request URL
-https://touristy.runasp.net/api/Destinations
+https://belvu.runasp.net/api/Destinations
 Server response
 Code	Details
 200	
@@ -188,7 +188,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/Destinations' \
+  'https://belvu.runasp.net/api/Destinations' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE' \
   -H 'Content-Type: multipart/form-data' \
@@ -200,7 +200,7 @@ curl -X 'POST' \
   -F 'IsFeatured=true' \
   -F 'imageFile=@North Coast.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/Destinations
+https://belvu.runasp.net/api/Destinations
 Server response
 Code	Details
 200	
@@ -354,7 +354,7 @@ Responses
 Curl
 
 curl -X 'PUT' \
-  'https://touristy.runasp.net/api/Destinations' \
+  'https://belvu.runasp.net/api/Destinations' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE' \
   -H 'Content-Type: multipart/form-data' \
@@ -367,7 +367,7 @@ curl -X 'PUT' \
   -F 'IsFeatured=true' \
   -F 'imageFile='
 Request URL
-https://touristy.runasp.net/api/Destinations
+https://belvu.runasp.net/api/Destinations
 Server response
 Code	Details
 200	
@@ -491,12 +491,12 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Destinations/1' \
+  'https://belvu.runasp.net/api/Destinations/1' \
   -H 'accept: text/plain' \
   -H 'Accept-Language: en' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE'
 Request URL
-https://touristy.runasp.net/api/Destinations/1
+https://belvu.runasp.net/api/Destinations/1
 Server response
 Code	Details
 200	
@@ -615,11 +615,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/Destinations/1' \
+  'https://belvu.runasp.net/api/Destinations/1' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE'
 Request URL
-https://touristy.runasp.net/api/Destinations/1
+https://belvu.runasp.net/api/Destinations/1
 Server response
 Code	Details
 200	
@@ -735,13 +735,13 @@ Responses
 Curl
 
 curl -X 'PUT' \
-  'https://touristy.runasp.net/api/Destinations/1/image' \
+  'https://belvu.runasp.net/api/Destinations/1/image' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE' \
   -H 'Content-Type: multipart/form-data' \
   -F 'imageFile=@Sheikh Zayed.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/Destinations/1/image
+https://belvu.runasp.net/api/Destinations/1/image
 Server response
 Code	Details
 200	
@@ -861,11 +861,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/Destinations/1/image' \
+  'https://belvu.runasp.net/api/Destinations/1/image' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTA1Mzc1fQ.KIsWHOgLlwV8iiM4d-UeZvBzd0ESqRj0NomD6fpfLCE'
 Request URL
-https://touristy.runasp.net/api/Destinations/1/image
+https://belvu.runasp.net/api/Destinations/1/image
 Server response
 Code	Details
 200	

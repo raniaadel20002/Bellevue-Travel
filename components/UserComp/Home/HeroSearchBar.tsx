@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { FiSearch } from "react-icons/fi";
 import {
   HeroSearchTab,
   useHeroSearch,
@@ -67,42 +68,35 @@ export default function HeroSearchBar() {
     handleSearch,
   } = useHeroSearch();
 
-  const getSubmitText = () => {
-    if (activeTab === "activities") return t.activities.submit;
-    if (activeTab === "accommodation") return t.accommodation.submit;
-    if (activeTab === "flights") return t.flights.submit;
-    return t.transfer.submit;
-  };
-
   return (
     <div className="w-full max-w-[1320px] mx-auto">
-      {/* Category Tabs */}
-      <div className="flex w-fit max-w-full items-center gap-1.5 sm:gap-2 overflow-x-auto bg-white rounded-[20px] sm:rounded-t-[24px] sm:rounded-b-none px-3 sm:px-4 pt-2 pb-0">
-        {TAB_IDS.map((id) => {
-          const isActive = activeTab === id;
-          return (
-            <motion.button
-              key={id}
-              type="button"
-              whileTap={shouldReduce ? undefined : { scale: 0.96 }}
-              onClick={() => setActiveTab(id)}
-              className={`shrink-0 px-3.5 sm:px-5 h-[38px] sm:h-[42px] rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? "bg-[#013E51] text-white shadow-xs"
-                  : "text-[#013E51] hover:text-[#E8B34A]"
-              }`}
-            >
-              {t.tabs[id]}
-            </motion.button>
-          );
-        })}
-      </div>
-
       {/* Main Search Filter Form Card */}
-      <div className="bg-white rounded-[24px] sm:rounded-b-[24px] sm:rounded-tr-[24px] sm:rounded-tl-none p-4 sm:p-[18px] shadow-[0px_16px_40px_0px_rgba(0,0,0,0.14)]">
+      <div className="bg-white rounded-[24px] p-5 sm:p-7 shadow-[0px_16px_40px_0px_#013E5126] border border-[#EAF0FC]">
+        {/* Category Tabs: Horizontal on Desktop, 2x2 Grid on Mobile */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 font-sans">
+          {TAB_IDS.map((id) => {
+            const isActive = activeTab === id;
+            return (
+              <motion.button
+                key={id}
+                type="button"
+                whileTap={shouldReduce ? undefined : { scale: 0.97 }}
+                onClick={() => setActiveTab(id)}
+                className={`w-full sm:w-auto px-4 sm:px-7 py-2.5 sm:py-3 rounded-[30px] text-xs sm:text-base font-semibold font-sans transition-all whitespace-nowrap cursor-pointer text-center ${isActive
+                  ? "bg-[#101C49] text-white shadow-xs"
+                  : "bg-[#EAF0FC] sm:bg-transparent text-[#101C49] hover:text-[#1A3399] hover:bg-[#EAF0FC]"
+                  }`}
+              >
+                {t.tabs[id]}
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* Input Fields Row: 2x2 Grid on Mobile/Tablet, 5 Columns on Desktop */}
         <form
           onSubmit={handleSearch}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end"
+          className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 items-center mt-4 sm:mt-6 font-sans"
         >
           {activeTab === "activities" && (
             <HeroActivitiesFields
@@ -164,14 +158,15 @@ export default function HeroSearchBar() {
             />
           )}
 
-          {/* Submit Action Button */}
+          {/* Submit Action Button matching Figma */}
           <motion.button
             type="submit"
             whileHover={shouldReduce ? undefined : { scale: 1.02 }}
             whileTap={shouldReduce ? undefined : { scale: 0.98 }}
-            className="w-full h-[52px] rounded-xl bg-[#E8B34A] hover:bg-[#d8a339] text-[#013E51] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors flex items-center justify-center cursor-pointer shadow-sm"
+            className="w-full h-[56px] sm:h-[64px] rounded-[16px] bg-[#FDE61A] text-[#101C49] font-bold text-sm sm:text-base font-sans transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs col-span-2 lg:col-span-1 border-[0.6px] border-[#888888]"
           >
-            {getSubmitText()}
+            <FiSearch className="w-5 h-5 text-[#101C49] stroke-[2.5]" />
+            <span>Search</span>
           </motion.button>
         </form>
       </div>

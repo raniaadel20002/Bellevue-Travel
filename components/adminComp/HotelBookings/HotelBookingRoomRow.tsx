@@ -30,7 +30,7 @@ export default function HotelBookingRoomRow({
   onChange,
 }: HotelBookingRoomRowProps) {
   return (
-    <div className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3 relative font-[family-name:var(--font-lato)]">
+    <div className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3 relative font-sans">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-bold text-gray-500 uppercase">
           Room #{index + 1}
@@ -54,7 +54,7 @@ export default function HotelBookingRoomRow({
           required
           value={room.ratePlanId || ""}
           onChange={(e) => onChange(index, "ratePlanId", Number(e.target.value))}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
         >
           <option value="">
             {ratePlans.length > 0
@@ -82,7 +82,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "adults", Math.max(1, Number(e.target.value) || 1))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
           />
         </div>
 
@@ -97,7 +97,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "children", Math.max(0, Number(e.target.value) || 0))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
           />
         </div>
 
@@ -112,7 +112,7 @@ export default function HotelBookingRoomRow({
             onChange={(e) =>
               onChange(index, "infants", Math.max(0, Number(e.target.value) || 0))
             }
-            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
           />
         </div>
       </div>

@@ -42,7 +42,7 @@ export default function DivingCourseBookingItemRow({
   };
 
   return (
-    <div className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3 relative font-[family-name:var(--font-lato)]">
+    <div className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3 relative font-sans">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-bold text-gray-500 uppercase">
           Item #{index + 1}
@@ -66,7 +66,7 @@ export default function DivingCourseBookingItemRow({
           required
           value={item.divingCourseId}
           onChange={(e) => onChange(index, "divingCourseId", e.target.value)}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
         >
           <option value="">Choose a diving course...</option>
           {courses.map((course) => {
@@ -97,7 +97,7 @@ export default function DivingCourseBookingItemRow({
             min={tomorrowStr}
             value={item.bookingDate}
             onChange={(e) => onChange(index, "bookingDate", e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           />
         </div>
         <div>
@@ -116,7 +116,7 @@ export default function DivingCourseBookingItemRow({
                 Math.max(1, Number(e.target.value) || 1)
               )
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
           />
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function DivingCourseBookingItemRow({
       {selectedCourse && (
         <div className="pt-1 text-[11px] text-gray-500 flex justify-between">
           <span>Subtotal:</span>
-          <span className="font-bold text-[#013E51]">
+          <span className="font-bold text-[#101C49]">
             {formatPriceEur(selectedCourse.price * item.numberOfParticipants)}
           </span>
         </div>

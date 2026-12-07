@@ -120,6 +120,28 @@ export interface RatePlansQueryParams {
   Language?: string;
 }
 
+export interface HotelViewSimpleItem {
+  id: number;
+  name: string;
+}
+
+export interface RoomPlanApiItem {
+  id: number;
+  name: string;
+  description: string;
+  maxAdultPerson: number;
+}
+
+export interface CreateRoomPlanPayload {
+  name: string;
+  description: string;
+  maxAdultPerson: number;
+}
+
+export interface UpdateRoomPlanPayload extends CreateRoomPlanPayload {
+  id: number;
+}
+
 export interface HotelApiItem {
   id: number;
   name: string;
@@ -131,6 +153,7 @@ export interface HotelApiItem {
   facilities: HotelFacilityApiItem[];
   images: HotelImageApiItem[];
   ratePlans: HotelRatePlanApiItem[];
+  hotelViews?: HotelViewSimpleItem[];
 }
 
 export interface HotelMultiLangDetails {

@@ -1,22 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { FiArrowRight, FiChevronDown, FiCheck } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+import { FiSend, FiLock, FiCheck } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-
-const CONTACT_WHATSAPP_NUMBER = "201004829104";
+import { useSettingsMap } from "@/features/settings/useSettings";
 
 export default function ContactForm() {
-  const { dictionary: dict } = useLocale();
-  const f = dict.contact.form;
+  const { dictionary } = useLocale();
+  const { getValue } = useSettingsMap();
+  const whatsappNumber = getValue("contact.whatsapp").replace(/\D/g, "") || "201004829104";
+  const f = dictionary.contact.form;
+  const formDict = f as unknown as Record<string, string>;
 
   const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
+    firstName: "",
+    lastName: "",
     phone: "",
-    subjectIndex: 0,
+    email: "",
     message: "",
   });
 
@@ -26,189 +27,189 @@ export default function ContactForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.fullName.trim() || !formData.email.trim() || !formData.message.trim()) {
+    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+
+    if (!fullName || !formData.email.trim() || !formData.message.trim()) {
       toast.error(f.errorRequired);
       return;
     }
 
     setIsSubmitting(true);
 
-    const selectedSubject = f.subjects[formData.subjectIndex] || "General Inquiry";
-
     const textLines = [
-      "*New Contact Inquiry - Egypt Travel Swiss*",
+      "*New Contact Inquiry - Bellevue Travel*",
       "",
-      `*Name:* ${formData.fullName.trim()}`,
+      `*First Name:* ${formData.firstName.trim()}`,
+      `*Last Name:* ${formData.lastName.trim() || "Not provided"}`,
       `*Email:* ${formData.email.trim()}`,
       `*Phone:* ${formData.phone.trim() || "Not provided"}`,
-      `*Subject:* ${selectedSubject}`,
       "",
       "*Message:*",
       formData.message.trim(),
     ];
 
     const encodedText = encodeURIComponent(textLines.join("\n"));
-    const whatsappUrl = `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
 
     if (typeof window !== "undefined") {
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     }
 
     setIsSubmitting(false);
-    setIsSent(true);
-    toast.success(f.successMessage);
-
-    setFormData({
-      fullName: "",
-      email: "",
-      phone: "",
-      subjectIndex: 0,
-      message: "",
-    });
-
-    setTimeout(() => setIsSent(false), 4000);
   };
 
   return (
-    <div className="bg-white rounded-[24px] p-7 sm:p-9 lg:p-10 border-[1px] border-[#E8B34A] flex flex-col justify-between">
-      <div>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#013E51] tracking-tight leading-tight mb-6">
+    <div className="bg-white rounded-[24px] p-6 sm:p-8 lg:p-10 border-1 border-[#E1E7E3]">
+      {/* Form Header */}
+      <div className="mb-6 sm:mb-7">
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#101C49] tracking-tight leading-tight mb-1.5">
           {f.heading}
         </h2>
+        <p className="font-sans text-xs sm:text-sm text-[#888888]">
+          {formDict.subtitle ||
+            "send a message and we will respond as soon as possible"}
+        </p>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          {/* Full Name */}
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        {/* Row 1: First Name & Last Name */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
-              htmlFor="fullName"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+              htmlFor="firstName"
+              className="block font-sans text-xs font-bold text-[#101C49] mb-1.5"
             >
-              {f.fullName}
+              {formDict.firstName || "First Name"} *
             </label>
             <input
-              id="fullName"
+              id="firstName"
               type="text"
               required
-              placeholder="Nadia Mansour"
-              value={formData.fullName}
+              placeholder={formDict.firstNamePlaceholder || "e.g. Ahmed"}
+              value={formData.firstName}
               onChange={(e) =>
-                setFormData({ ...formData, fullName: e.target.value })
+                setFormData({ ...formData, firstName: e.target.value })
               }
-              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
+              className="w-full px-4 py-3 rounded-[12px] sm:rounded-[14px] bg-[#F8FAFC] border border-slate-200/90 text-sm font-sans text-[#101C49] placeholder:text-[#5B6580]/50 focus:bg-white focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] outline-none transition-all"
             />
           </div>
 
-          {/* Email & Phone Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
-              >
-                {f.email}
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                placeholder="nadia@example.com"
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="phone"
-                className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
-              >
-                {f.phoneWhatsApp}
-              </label>
-              <input
-                id="phone"
-                type="tel"
-                placeholder="+20 100 000 0000"
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-                className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all"
-              />
-            </div>
-          </div>
-
-          {/* Subject Dropdown */}
           <div>
             <label
-              htmlFor="subject"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
+              htmlFor="lastName"
+              className="block font-sans text-xs font-bold text-[#101C49] mb-1.5"
             >
-              {f.subject}
+              {formDict.lastName || "Last Name"} *
             </label>
-            <div className="relative">
-              <select
-                id="subject"
-                value={formData.subjectIndex}
-                onChange={(e) =>
-                  setFormData({ ...formData, subjectIndex: Number(e.target.value) })
-                }
-                className="w-full px-4 py-3 sm:py-3.5 pr-10 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer transition-all"
-              >
-                {f.subjects.map((opt, i) => (
-                  <option key={i} value={i}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-              <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/70 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Message Area */}
-          <div>
-            <label
-              htmlFor="message"
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] mb-1.5"
-            >
-              {f.message}
-            </label>
-            <textarea
-              id="message"
-              rows={4}
+            <input
+              id="lastName"
+              type="text"
               required
-              placeholder={f.messagePlaceholder}
-              value={formData.message}
+              placeholder={formDict.lastNamePlaceholder || "e.g. Hassan"}
+              value={formData.lastName}
               onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
+                setFormData({ ...formData, lastName: e.target.value })
               }
-              className="w-full px-4 py-3 sm:py-3.5 rounded-[14px] bg-[#F7F7F7] border border-gray-200/90 text-sm font-[family-name:var(--font-lato)] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:bg-white focus:ring-1 focus:ring-[#013E51] outline-hidden transition-all resize-y min-h-[110px]"
+              className="w-full px-4 py-3 rounded-[12px] sm:rounded-[14px] bg-[#F8FAFC] border border-slate-200/90 text-sm font-sans text-[#101C49] placeholder:text-[#5B6580]/50 focus:bg-white focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] outline-none transition-all"
+            />
+          </div>
+        </div>
+
+        {/* Row 2: Phone Number & Email Address */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label
+              htmlFor="phone"
+              className="block font-sans text-xs font-bold text-[#101C49] mb-1.5"
+            >
+              {formDict.phone || "Phone Number"} *
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              required
+              placeholder={formDict.phonePlaceholder || "+20 100 000 0000"}
+              value={formData.phone}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value })
+              }
+              className="w-full px-4 py-3 rounded-[12px] sm:rounded-[14px] bg-[#F8FAFC] border border-slate-200/90 text-sm font-sans text-[#101C49] placeholder:text-[#5B6580]/50 focus:bg-white focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] outline-none transition-all"
             />
           </div>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full mt-3 py-3.5 sm:py-4 px-8 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md disabled:opacity-70 cursor-pointer"
+          <div>
+            <label
+              htmlFor="email"
+              className="block font-sans text-xs font-bold text-[#101C49] mb-1.5"
+            >
+              {formDict.email || "Email Address"} *
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder={formDict.emailPlaceholder || "name@example.com"}
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
+              className="w-full px-4 py-3 rounded-[12px] bg-[#F8FAFC] border border-[#E1E7E3] text-sm font-sans text-[#101C49] placeholder:text-[#888888] focus:bg-white focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] outline-none transition-all"
+            />
+          </div>
+        </div>
+
+        {/* Row 3: Message */}
+        <div>
+          <label
+            htmlFor="message"
+            className="block font-sans text-xs font-bold text-[#101C49] mb-1.5"
           >
-            {isSent ? (
-              <>
-                <FiCheck className="w-4 h-4 text-[#25D366]" />
-                <span>{f.sent}</span>
-              </>
-            ) : (
-              <>
-                <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                <span>{isSubmitting ? f.sending : f.send}</span>
-                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </>
-            )}
-          </button>
-        </form>
-      </div>
+            {f.message} *
+          </label>
+          <textarea
+            id="message"
+            rows={4}
+            required
+            placeholder={
+              f.messagePlaceholder ||
+              "Tell us about your travel dates, resort, or questions..."
+            }
+            value={formData.message}
+            onChange={(e) =>
+              setFormData({ ...formData, message: e.target.value })
+            }
+            className="w-full px-4 py-3 rounded-[12px] bg-[#F8FAFC] border border-[#E1E7E3] text-sm font-sans text-[#101C49] placeholder:text-[#888888] focus:bg-white focus:border-[#1A3399] focus:ring-1 focus:ring-[#1A3399] outline-none transition-all resize-none"
+          />
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full bg-[#1A3399] text-white font-sans font-semibold text-sm sm:text-base py-3.5 sm:py-4 px-6 rounded-[12px] transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-70"
+        >
+          {isSent ? (
+            <>
+              <FiCheck className="w-4 h-4 text-emerald-400" />
+              <span>{f.sent}</span>
+            </>
+          ) : (
+            <>
+              <span>{formDict.sendInquiry || "Send Inquiry"}</span>
+              <FiSend className="w-4 h-4 transform " />
+            </>
+          )}
+        </button>
+
+        {/* Privacy Note */}
+        <div className="flex items-center justify-center gap-1.5 text-xs text-[#888888] pt-1">
+          <FiLock className="w-3.5 h-3.5 text-[#888888] shrink-0" />
+          <span>
+            {formDict.privacy ||
+              "Your information is kept strictly confidential and protected under our privacy terms."}
+          </span>
+        </div>
+      </form>
     </div>
   );
 }

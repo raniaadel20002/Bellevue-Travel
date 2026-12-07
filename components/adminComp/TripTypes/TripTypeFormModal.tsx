@@ -101,12 +101,12 @@ export default function TripTypeFormModal({
         const activeNames = names.En
           ? names
           : {
-              En: item.name,
-              Fr: item.name,
-              Ru: item.name,
-              Ro: item.name,
-              It: item.name,
-            };
+            En: item.name,
+            Fr: item.name,
+            Ru: item.name,
+            Ro: item.name,
+            It: item.name,
+          };
         await updateMutation.mutateAsync({
           id: item.id,
           names: activeNames,
@@ -190,7 +190,7 @@ export default function TripTypeFormModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
             >
               Done
             </button>
@@ -201,7 +201,7 @@ export default function TripTypeFormModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -209,16 +209,16 @@ export default function TripTypeFormModal({
               type="submit"
               form="triptype-drawer-form"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#FDE61A]" />
                   <span>{isEdit ? "Update Changes" : "Create Trip Type"}</span>
                 </>
               )}
@@ -228,29 +228,29 @@ export default function TripTypeFormModal({
       }
     >
       {isLoadingTranslations ? (
-        <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
-          <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
+        <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#101C49]">
+          <FiLoader className="w-6 h-6 animate-spin text-[#FDE61A]" />
           <span>Loading 5-language translations from Touristy server...</span>
         </div>
       ) : (
         <form id="triptype-drawer-form" onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101C49]">
               Cover Photo {mode === "create" ? "*" : "(Upload to replace)"}
             </label>
-            <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#013E51]/10 bg-[#FAF7F2]/40">
-              <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center">
+            <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#101C49]/10 bg-[#FAF7F2]/40">
+              <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#101C49]/15 shrink-0 flex items-center justify-center">
                 {previewUrl ? (
                   <Image src={previewUrl} alt="Preview" fill sizes="96px" className="object-cover" unoptimized />
                 ) : (
-                  <FiUploadCloud className="w-8 h-8 text-[#013E51]/40" />
+                  <FiUploadCloud className="w-8 h-8 text-[#101C49]/40" />
                 )}
               </div>
               <div className="flex-1">
                 <input type="file" accept="image/*" id="triptype-image-upload" onChange={handleFileChange} className="hidden" />
                 <label
                   htmlFor="triptype-image-upload"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#013E51]/15 text-xs font-bold uppercase tracking-wider text-[#013E51] bg-white hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#101C49]/15 text-xs font-bold uppercase tracking-wider text-[#101C49] bg-white hover:bg-[#101C49] hover:text-white transition cursor-pointer"
                 >
                   <FiUploadCloud className="w-4 h-4" />
                   <span>{previewUrl ? "Change Photo" : "Upload Photo"}</span>
@@ -262,14 +262,14 @@ export default function TripTypeFormModal({
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
                 {showEditableInputs ? "Names Across 5 Languages" : "Preserved Translations"}
               </label>
               {mode === "edit-image" && (
                 <button
                   type="button"
                   onClick={() => setEditTranslations((prev) => !prev)}
-                  className="text-[11px] font-bold text-[#013E51] hover:text-[#E8B34A] underline transition cursor-pointer"
+                  className="text-[11px] font-bold text-[#101C49] hover:text-[#FDE61A] underline transition cursor-pointer"
                 >
                   {editTranslations ? "Keep Read-Only" : "Edit Translations"}
                 </button>

@@ -127,14 +127,14 @@ export default function AdminTransferBookingsPage() {
         <button
           type="button"
           onClick={() => setIsCreateOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101C49] text-white text-xs sm:text-sm font-semibold hover:bg-[#024f67] transition-colors shadow-xs cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Transfer Booking</span>
         </button>
       }
     >
-      <div className="space-y-6 font-[family-name:var(--font-lato)]">
+      <div className="space-y-6 font-sans">
         {/* Metrics Grid */}
         <TransferBookingsMetricsGrid metrics={metrics} />
 
@@ -168,7 +168,7 @@ export default function AdminTransferBookingsPage() {
         />
 
         {/* Pagination Bar */}
-        <div className="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
+        <div className="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] text-xs text-gray-600">
           <span>Page {pageNumber}</span>
           <div className="flex items-center gap-2">
             <button

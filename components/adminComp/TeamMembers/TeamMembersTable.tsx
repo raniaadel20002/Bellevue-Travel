@@ -22,7 +22,7 @@ export default function TeamMembersTable({
 }: TeamMembersTableProps) {
   if (isLoading) {
     return (
-      <div className="w-full bg-white rounded-[24px] p-8 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+      <div className="w-full bg-white rounded-[24px] p-8 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-16 bg-gray-50 rounded-xl w-full" />
@@ -35,14 +35,14 @@ export default function TeamMembersTable({
 
   if (items.length === 0) {
     return (
-      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-3">
-          <FiUsers className="w-7 h-7 text-[#013E51]" />
+      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mb-3">
+          <FiUsers className="w-7 h-7 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Team Members Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mt-1">
           No team members match your criteria. Add staff profiles to display your team.
         </p>
       </div>
@@ -50,7 +50,7 @@ export default function TeamMembersTable({
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[700px] text-left border-collapse table-auto">
           <thead>
@@ -62,7 +62,7 @@ export default function TeamMembersTable({
               <th className="py-4 px-6 text-right w-36">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const fullImageUrl = resolveApiImageUrl(item.imageUrl);
 
@@ -72,7 +72,7 @@ export default function TeamMembersTable({
                   className="hover:bg-[#FAF7F2]/40 transition-colors group"
                 >
                   <td className="py-4 px-6">
-                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#101C49]/10 shrink-0">
                       {fullImageUrl ? (
                         <Image
                           src={fullImageUrl}
@@ -89,11 +89,11 @@ export default function TeamMembersTable({
                       )}
                     </div>
                   </td>
-                  <td className="py-4 px-6 font-semibold text-[#013E51] text-sm sm:text-base">
+                  <td className="py-4 px-6 font-semibold text-[#101C49] text-sm sm:text-base">
                     {item.name || "(Unnamed)"}
                   </td>
                   <td className="py-4 px-6">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-[#013E51] bg-[#FAF7F2] border border-[#013E51]/10">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-[#101C49] bg-[#FAF7F2] border border-[#101C49]/10">
                       {item.jobTitle || "Staff"}
                     </span>
                   </td>
@@ -106,7 +106,7 @@ export default function TeamMembersTable({
                         type="button"
                         onClick={() => onView(item)}
                         title="View Details"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#013E51] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#101C49] transition cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>
@@ -114,7 +114,7 @@ export default function TeamMembersTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         title="Edit Member"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>

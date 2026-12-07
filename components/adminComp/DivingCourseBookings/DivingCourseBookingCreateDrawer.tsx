@@ -149,7 +149,7 @@ export default function DivingCourseBookingCreateDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 overflow-hidden font-sans">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
@@ -158,9 +158,9 @@ export default function DivingCourseBookingCreateDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#101C49] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#FDE61A] font-bold block">
                 Reservations
               </span>
               <h2 className="text-lg font-bold">New Diving Course Booking</h2>
@@ -196,16 +196,16 @@ export default function DivingCourseBookingCreateDrawer({
             {/* Course Items */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
                   Course Items ({items.length})
                 </h3>
                 <button
                   type="button"
                   disabled={courses.length > 0 && items.length >= courses.length}
                   onClick={handleAddItem}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#013E51] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#101C49] hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+                  <FiPlus className="w-3.5 h-3.5 text-[#FDE61A]" />
                   <span>Add Course</span>
                 </button>
               </div>
@@ -233,14 +233,14 @@ export default function DivingCourseBookingCreateDrawer({
                 <span className="text-xs text-gray-500 block">
                   Estimated Total (EUR)
                 </span>
-                <span className="text-lg font-extrabold text-[#013E51] block">
+                <span className="text-lg font-extrabold text-[#101C49] block">
                   {formatPriceEur(estimatedTotal)}
                 </span>
                 <span className="text-[11px] text-gray-500">
                   50% Deposit: {formatPriceEur(estimatedDeposit)}
                 </span>
               </div>
-              <span className="text-2xl font-black text-[#E8B34A] leading-none">
+              <span className="text-2xl font-black text-[#FDE61A] leading-none">
                 &euro;
               </span>
             </div>
@@ -257,9 +257,9 @@ export default function DivingCourseBookingCreateDrawer({
               <button
                 type="submit"
                 disabled={createMutation.isPending}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
               >
-                <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+                <FiPlus className="w-4 h-4 text-[#FDE61A]" />
                 <span>
                   {createMutation.isPending ? "Creating..." : "Create Booking"}
                 </span>

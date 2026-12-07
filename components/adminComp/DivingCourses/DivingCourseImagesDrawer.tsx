@@ -110,16 +110,16 @@ export default function DivingCourseImagesDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#101C49]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/10 flex items-center justify-center text-[#101C49]">
               <FiImage className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#101C49]">
                 Course Gallery Photos
               </h2>
               <p className="text-xs text-[#888888] line-clamp-1">
@@ -132,7 +132,7 @@ export default function DivingCourseImagesDrawer({
             onClick={onClose}
             disabled={isUploading}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -141,7 +141,7 @@ export default function DivingCourseImagesDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-gray-300 hover:border-[#013E51] rounded-2xl p-6 text-center bg-[#FAF7F2]/50 hover:bg-[#FAF7F2] transition cursor-pointer flex flex-col items-center justify-center gap-2"
+            className="border-2 border-dashed border-gray-300 hover:border-[#101C49] rounded-2xl p-6 text-center bg-[#FAF7F2]/50 hover:bg-[#FAF7F2] transition cursor-pointer flex flex-col items-center justify-center gap-2"
           >
             <input
               ref={fileInputRef}
@@ -154,18 +154,18 @@ export default function DivingCourseImagesDrawer({
             />
             {isUploading ? (
               <>
-                <FiLoader className="w-8 h-8 text-[#013E51] animate-spin" />
-                <span className="text-xs font-bold text-[#013E51]">
+                <FiLoader className="w-8 h-8 text-[#101C49] animate-spin" />
+                <span className="text-xs font-bold text-[#101C49]">
                   Uploading photos...
                 </span>
               </>
             ) : (
               <>
-                <div className="w-12 h-12 rounded-full bg-white shadow-xs flex items-center justify-center text-[#013E51]">
+                <div className="w-12 h-12 rounded-full bg-white shadow-xs flex items-center justify-center text-[#101C49]">
                   <FiUploadCloud className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#013E51]">
+                  <p className="text-xs font-bold text-[#101C49]">
                     Click to browse and upload photos
                   </p>
                   <p className="text-[11px] text-gray-500">
@@ -205,19 +205,19 @@ export default function DivingCourseImagesDrawer({
 
         {isOrderDirty && (
           <div className="p-4 border-t border-gray-100 bg-[#FAF7F2] flex items-center justify-between shrink-0">
-            <span className="text-xs text-[#013E51] font-medium">
+            <span className="text-xs text-[#101C49] font-medium">
               Image order changed. Save order now?
             </span>
             <button
               type="button"
               onClick={handleSaveOrder}
               disabled={reorderMutation.isPending}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#101C49]/90 transition cursor-pointer disabled:opacity-50"
             >
               {reorderMutation.isPending ? (
                 <FiLoader className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#FDE61A]" />
               )}
               <span>Save Order</span>
             </button>

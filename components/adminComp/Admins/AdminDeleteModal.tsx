@@ -35,8 +35,8 @@ export default function AdminDeleteModal({
         };
         toast.error(
           errObj.response?.data?.Message ||
-            errObj.response?.data?.message ||
-            "Failed to delete administrator account."
+          errObj.response?.data?.message ||
+          "Failed to delete administrator account."
         );
       },
     });
@@ -49,18 +49,18 @@ export default function AdminDeleteModal({
       aria-label="Confirm Admin Deletion"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#01232e]/60 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#013E51]/10 space-y-5">
+      <div className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#101C49]/10 space-y-5">
         <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
           <FiAlertTriangle className="w-6 h-6" />
         </div>
 
         <div>
-          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+          <h3 className="font-heading text-2xl font-bold text-[#101C49]">
             Delete Administrator?
           </h3>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-1.5 leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#888888] mt-1.5 leading-relaxed">
             Are you sure you want to remove{" "}
-            <span className="font-bold text-[#013E51]">
+            <span className="font-bold text-[#101C49]">
               {admin.firstName} {admin.lastName}
             </span>{" "}
             ({admin.email})? This staff account will immediately lose all access to the admin portal.
@@ -71,7 +71,7 @@ export default function AdminDeleteModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-gray-50 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-gray-50 cursor-pointer"
           >
             Cancel
           </button>

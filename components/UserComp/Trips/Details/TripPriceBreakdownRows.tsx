@@ -7,86 +7,111 @@ import { Dictionary } from "@/features/i18n/i18nConfig";
 interface TripPriceBreakdownRowsProps {
   isOnContact: boolean;
   noAdult: number;
+  adultPrice?: number;
   adultTotal: number;
   noChild: number;
+  childPrice?: number;
   childTotal: number;
   noInf: number;
+  infantPrice?: number;
   infantTotal: number;
   isPrivate: boolean;
   transferPrice: number;
   vehicleName?: string;
   servicesTotal: number;
   discountAmount: number;
+  currencySymbol?: string;
   dict: Dictionary["tripDetails"];
 }
 
 export default function TripPriceBreakdownRows({
   isOnContact,
   noAdult,
+  adultPrice = 0,
   adultTotal,
   noChild,
+  childPrice = 0,
   childTotal,
   noInf,
   infantTotal,
   isPrivate,
   transferPrice,
   vehicleName,
-  servicesTotal,
   discountAmount,
+  currencySymbol = "€",
   dict,
 }: TripPriceBreakdownRowsProps) {
   return (
-    <div className="pt-3 border-t border-gray-100 space-y-1.5 text-xs text-slate-600">
+    <div className="pt-3 border-t border-[#E3E8F5] space-y-2 text-xs text-[#5B6580]">
+      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#101C49] mb-1">
+        {dict.priceBreakdown}
+      </div>
+
       {isOnContact ? (
-        <div className="flex justify-between font-semibold text-[#013E51]">
-          <span>{dict.adultsLabel} ({noAdult}x)</span>
+        <div className="flex justify-between font-semibold text-[#101C49]">
+          <span>
+            {dict.adultsLabel} ({noAdult}x)
+          </span>
           <span>{dict.onContact || "On contact"}</span>
         </div>
       ) : (
         <div className="flex justify-between">
-          <span>{dict.adultsLabel} ({noAdult}x)</span>
-          <span className="font-semibold text-slate-900">{adultTotal} &euro;</span>
+          <span>
+            {dict.adultsLabel} ({currencySymbol}
+            {adultPrice} &times; {noAdult})
+          </span>
+          <span className="font-extrabold text-[#101C49]">
+            {currencySymbol}
+            {adultTotal}
+          </span>
         </div>
       )}
 
       {!isOnContact && noChild > 0 && (
         <div className="flex justify-between">
-          <span>{dict.childrenLabel} ({noChild}x)</span>
-          <span className="font-semibold text-slate-900">{childTotal} &euro;</span>
+          <span>
+            {dict.childrenLabel} ({currencySymbol}
+            {childPrice} &times; {noChild})
+          </span>
+          <span className="font-extrabold text-[#101C49]">
+            {currencySymbol}
+            {childTotal}
+          </span>
         </div>
       )}
 
       {!isOnContact && noInf > 0 && (
         <div className="flex justify-between">
-          <span>{dict.infantsLabel} ({noInf}x)</span>
-          <span className="font-semibold text-slate-900">
-            {infantTotal > 0 ? `${infantTotal} €` : dict.free}
+          <span>
+            {dict.infantsLabel} ({currencySymbol}0 &times; {noInf})
+          </span>
+          <span className="font-extrabold text-[#101C49]">
+            {infantTotal > 0 ? `${currencySymbol}${infantTotal}` : dict.free}
           </span>
         </div>
       )}
 
       {isPrivate && transferPrice > 0 && (
-        <div className="flex justify-between text-[#013E51] font-semibold">
+        <div className="flex justify-between text-[#101C49] font-semibold">
           <span className="flex items-center gap-1">
-            <FiTruck className="text-[#E8B34A]" />
+            <FiTruck className="text-[#1A3399]" />
             {dict.privateTransfer || "Private Transfer"}
             {vehicleName ? ` (${vehicleName})` : ""}
           </span>
-          <span>+{transferPrice} &euro;</span>
-        </div>
-      )}
-
-      {servicesTotal > 0 && (
-        <div className="flex justify-between text-[#013E51] font-semibold">
-          <span>{dict.selectedServices}</span>
-          <span>+{servicesTotal} &euro;</span>
+          <span className="font-extrabold text-[#101C49]">
+            +{currencySymbol}
+            {transferPrice}
+          </span>
         </div>
       )}
 
       {discountAmount > 0 && (
-        <div className="flex justify-between text-emerald-700 font-bold">
+        <div className="flex justify-between text-emerald-600 font-semibold">
           <span>{dict.discount || "Discount"}</span>
-          <span>-{discountAmount.toFixed(0)} &euro;</span>
+          <span>
+            -{currencySymbol}
+            {discountAmount}
+          </span>
         </div>
       )}
     </div>

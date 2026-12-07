@@ -2,38 +2,29 @@
 
 import AboutHero from "./AboutHero";
 import AboutWhoWeAre from "./AboutWhoWeAre";
-import AboutMission from "./AboutMission";
+import AboutVisionMission from "./AboutVisionMission";
+import AboutStats from "./AboutStats";
 import AboutWhatWeOffer from "./AboutWhatWeOffer";
-import AboutVision from "./AboutVision";
-import FadeUp from "@/components/UserComp/Common/FadeUp";
 
 export default function AboutPage() {
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen">
-      {/* 1. Hero Section (Dark Teal) — no animation, visible on load */}
+    <div className="w-full bg-[#F7F8FC] min-h-screen text-[#101C49] font-sans">
+      {/* 1. Hero Section */}
       <AboutHero />
 
-      {/* 2. Main Body Container (Cream #F7EDE1) */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 space-y-6 sm:space-y-8">
-        {/* Who We Are Card */}
-        <FadeUp delay={0}>
-          <AboutWhoWeAre />
-        </FadeUp>
+      {/* 2. Main Content Container */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12 sm:py-16 space-y-12 sm:space-y-16">
+        {/* Who We Are Section with Breadcrumb & Team Photo */}
+        <AboutWhoWeAre />
 
-        {/* Our Mission + Beach Scene */}
-        <FadeUp delay={0.08}>
-          <AboutMission />
-        </FadeUp>
+        {/* Vision & Mission Side-by-Side Cards */}
+        <AboutVisionMission />
 
-        {/* What We Offer (6 Core Pillars) */}
-        <FadeUp delay={0.06}>
-          <AboutWhatWeOffer />
-        </FadeUp>
+        {/* 4-Item Statistics Banner */}
+        <AboutStats />
 
-        {/* Our Vision + Airplane Window View */}
-        <FadeUp delay={0.08}>
-          <AboutVision />
-        </FadeUp>
+        {/* What We Offer 4 Pillars Grid */}
+        <AboutWhatWeOffer />
       </div>
     </div>
   );

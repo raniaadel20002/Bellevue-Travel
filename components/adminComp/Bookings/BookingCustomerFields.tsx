@@ -43,8 +43,8 @@ export default function BookingCustomerFields({
     <div className="space-y-5">
       {/* Customer Information */}
       <div className="space-y-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-1.5 border-b border-gray-100 pb-2">
-          <FiUser className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <h4 className="text-xs font-bold uppercase tracking-wider text-[#101C49] flex items-center gap-1.5 border-b border-gray-100 pb-2">
+          <FiUser className="w-3.5 h-3.5 text-[#FDE61A]" />
           <span>Customer Profile</span>
         </h4>
 
@@ -57,7 +57,7 @@ export default function BookingCustomerFields({
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="e.g. Ahmed"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
@@ -69,7 +69,7 @@ export default function BookingCustomerFields({
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="e.g. Mohamed"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
@@ -81,7 +81,7 @@ export default function BookingCustomerFields({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. customer@example.com"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function BookingCustomerFields({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. +201001234567"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
@@ -105,7 +105,7 @@ export default function BookingCustomerFields({
               value={nationality}
               onChange={(e) => setNationality(e.target.value)}
               placeholder="e.g. Swiss, German, Egyptian"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function BookingCustomerFields({
 
       {/* Accommodation Info */}
       <div className="space-y-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-[#013E51] border-b border-gray-100 pb-2">
+        <h4 className="text-xs font-bold uppercase tracking-wider text-[#101C49] border-b border-gray-100 pb-2">
           Resort / Accommodation Details
         </h4>
 
@@ -126,7 +126,7 @@ export default function BookingCustomerFields({
               value={hotelName}
               onChange={(e) => setHotelName(e.target.value)}
               placeholder="e.g. Red Sea Paradise Resort"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
@@ -138,16 +138,16 @@ export default function BookingCustomerFields({
               value={roomNo}
               onChange={(e) => setRoomNo(e.target.value)}
               placeholder="e.g. 305"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
       </div>
 
       {/* Optional Promo Voucher Code */}
-      <div className="space-y-1 p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/15">
-        <label className="text-xs font-bold text-[#013E51] flex items-center gap-1.5">
-          <FiTag className="w-3.5 h-3.5 text-[#E8B34A]" />
+      <div className="space-y-1 p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#101C49]/15">
+        <label className="text-xs font-bold text-[#101C49] flex items-center gap-1.5">
+          <FiTag className="w-3.5 h-3.5 text-[#FDE61A]" />
           <span>Promo Code Voucher (Optional)</span>
         </label>
         <input
@@ -155,7 +155,7 @@ export default function BookingCustomerFields({
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="e.g. 821418 (6-digit numeric promo code)"
-          className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+          className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
         />
       </div>
     </div>

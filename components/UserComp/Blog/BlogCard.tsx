@@ -10,7 +10,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildBlogDetailsPath } from "@/shared/utils/slugify";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface BlogCardProps {
   post: BlogApiItem;
@@ -18,11 +18,11 @@ interface BlogCardProps {
   onRead?: (post: BlogApiItem) => void;
 }
 
-const DEFAULT_IMAGE = "/home/blog/dive-sites.jpg";
+const DEFAULT_IMAGE = "/Blog/hero.png";
 
 function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
   const text = `${post.title || ""} ${post.content || ""}`.toLowerCase();
-  
+
   if (
     text.includes("dive") ||
     text.includes("scuba") ||
@@ -30,7 +30,8 @@ function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
     text.includes("snorkeling")
   ) {
     return tags.diving;
-  } else if (
+  }
+  if (
     text.includes("cairo") ||
     text.includes("pyramid") ||
     text.includes("culture") ||
@@ -39,7 +40,8 @@ function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
     text.includes("luxor")
   ) {
     return tags.culture;
-  } else if (
+  }
+  if (
     text.includes("time") ||
     text.includes("when") ||
     text.includes("season") ||
@@ -48,39 +50,31 @@ function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
   ) {
     return tags.tips;
   }
-  
+
   return tags.travel;
 }
 
-function getReadTime(post: BlogApiItem): number {
-  const wordCount = (post.content || "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(3, Math.min(10, Math.ceil(wordCount / 200) || 5));
-}
 
 export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
-  const { locale, dictionary: dict } = useLocale();
+  const { locale, dictionary } = useLocale();
   const router = useRouter();
-  const reduced = useReducedMotion();
+  const shouldReduce = useReducedMotion();
 
   const imageSrc = post.imageUrl
     ? resolveApiImageUrl(post.imageUrl)
     : DEFAULT_IMAGE;
 
   const detailsPath = buildBlogDetailsPath(locale, post.id, post.title);
-  const tag = getBlogTag(post, dict.blog.card.tags);
-  const readTime = getReadTime(post);
+  const tag = getBlogTag(post, dictionary.blog.card.tags);
 
   const cardVariant = {
-    initial: { opacity: 0, y: reduced ? 0 : 24 },
+    initial: { opacity: 0, y: shouldReduce ? 0 : 20 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
+    viewport: { once: true, margin: "-60px" },
     transition: {
-      duration: reduced ? 0.1 : 0.5,
-      delay: reduced ? 0 : index * 0.08,
-      ease: EASE,
+      duration: shouldReduce ? 0.1 : 0.45,
+      delay: shouldReduce ? 0 : Math.min(index * 0.08, 0.4),
+      ease: BRAND_EASE,
     },
   };
 
@@ -96,19 +90,12 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
     <motion.article
       {...cardVariant}
       onClick={handleClick}
-      whileHover={
-        reduced
-          ? undefined
-          : {
-              y: -6,
-              transition: { duration: 0.3, ease: EASE },
-            }
-      }
-      className="group bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer"
+      whileHover={shouldReduce ? undefined : { y: -5 }}
+      className="group bg-white rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_8px_24px_0px_rgba(1,62,81,0.08)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer border border-slate-100"
     >
       <div>
         {/* Cover Image */}
-        <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] overflow-hidden bg-slate-100">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
           <Image
             src={imageSrc}
             alt={post.title}
@@ -119,14 +106,10 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
         </div>
 
         {/* Content Body */}
-        <div className="p-6 sm:p-7">
+        <div className="p-5 sm:p-6">
           {/* Eyebrow: TAG · X MIN READ */}
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#888888] tracking-wider uppercase mb-2.5 font-[family-name:var(--font-lato)]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#888888] tracking-wider mb-2.5 font-sans">
             <span>{tag}</span>
-            <span className="text-[#888888]/60">·</span>
-            <span>
-              {readTime} {dict.blog.card.minRead}
-            </span>
           </div>
 
           {/* Title */}
@@ -135,29 +118,29 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-[1.25] mb-3 group-hover:text-[#E8B34A] transition-colors line-clamp-2">
+            <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#101C49] leading-[1.25] mb-2.5 transition-colors line-clamp-2">
               {post.title}
             </h3>
           </Link>
 
           {/* Excerpt */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2">
+          <p className="font-sans text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2">
             {post.content}
           </p>
         </div>
       </div>
 
       {/* Read More Footer */}
-      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
         <Link
           href={detailsPath}
           onClick={(e) => {
             e.stopPropagation();
             if (onRead) onRead(post);
           }}
-          className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] inline-flex items-center gap-1.5 group-hover:text-[#E8B34A] transition-colors cursor-pointer"
+          className="w-full font-sans text-xs sm:text-sm font-bold text-[#101C49] inline-flex items-center gap-1.5 transition-colors cursor-pointer justify-end"
         >
-          <span>{dict.blog.card.readMore}</span>
+          <span>{dictionary.blog.card.readMore}</span>
           <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       </div>

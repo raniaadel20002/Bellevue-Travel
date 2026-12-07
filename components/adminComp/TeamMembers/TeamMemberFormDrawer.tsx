@@ -145,15 +145,15 @@ export default function TeamMemberFormDrawer({
         isCreate
           ? "New Team Member"
           : isView
-          ? "Team Member Details"
-          : "Edit Team Member"
+            ? "Team Member Details"
+            : "Edit Team Member"
       }
       subtitle={
         isCreate
           ? "Add a staff member profile, role title, and official portrait."
           : isView
-          ? "Review team member public credentials and role assignment."
-          : "Update name, job title, or replace profile portrait."
+            ? "Review team member public credentials and role assignment."
+            : "Update name, job title, or replace profile portrait."
       }
       footer={
         isView ? (
@@ -161,7 +161,7 @@ export default function TeamMemberFormDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
             >
               Close
             </button>
@@ -169,9 +169,9 @@ export default function TeamMemberFormDrawer({
               <button
                 type="button"
                 onClick={onSwitchToEdit}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
               >
-                <FiEdit2 className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiEdit2 className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>Edit Profile</span>
               </button>
             )}
@@ -182,7 +182,7 @@ export default function TeamMemberFormDrawer({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -190,16 +190,16 @@ export default function TeamMemberFormDrawer({
               type="submit"
               form="team-member-form"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+                  <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
                   <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FiCheck className="w-4 h-4 text-[#E8B34A]" />
+                  <FiCheck className="w-4 h-4 text-[#FDE61A]" />
                   <span>{isCreate ? "Create Member" : "Save Changes"}</span>
                 </>
               )}
@@ -210,8 +210,8 @@ export default function TeamMemberFormDrawer({
     >
       {isView && currentItem ? (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-[#FAF7F2]/60 border border-[#013E51]/10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center shadow-xs">
+          <div className="p-6 rounded-2xl bg-[#FAF7F2]/60 border border-[#101C49]/10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-white border border-[#101C49]/15 shrink-0 flex items-center justify-center shadow-xs">
               {fullImageUrl ? (
                 <Image
                   src={fullImageUrl}
@@ -226,10 +226,10 @@ export default function TeamMemberFormDrawer({
               )}
             </div>
             <div className="space-y-1">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#013E51]/10 text-[#013E51]">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#101C49]/10 text-[#101C49]">
                 {currentItem.jobTitle}
               </span>
-              <h3 className="text-xl font-bold text-[#013E51] font-[family-name:var(--font-cormorant)]">
+              <h3 className="text-xl font-bold text-[#101C49] font-heading">
                 {currentItem.name}
               </h3>
               <p className="text-[11px] font-mono text-gray-400 break-all">
@@ -251,7 +251,7 @@ export default function TeamMemberFormDrawer({
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101C49]">
                 Full Name *
               </label>
               <input
@@ -259,12 +259,12 @@ export default function TeamMemberFormDrawer({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Pola Nabil"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101C49]">
                 Job Title / Position *
               </label>
               <input
@@ -272,7 +272,7 @@ export default function TeamMemberFormDrawer({
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="e.g. Senior Tour Guide / Operation Manager"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
             </div>
           </div>

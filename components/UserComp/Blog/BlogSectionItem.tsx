@@ -16,29 +16,30 @@ export default function BlogSectionItem({
   const imageSrc = hasImage ? resolveApiImageUrl(section.imageUrl) : null;
 
   return (
-    <section className="mb-10 sm:mb-14">
-      {/* Section title */}
+    <section
+      id={`section-${section.id}`}
+      className="scroll-mt-28 pt-8 sm:pt-10 first:pt-6"
+    >
+      {/* Section image before or after depending on natural flow — Figma shows title, text, and rounded images */}
       {section.title && (
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] leading-snug mb-3.5">
+        <h2 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-bold text-[#101C49] leading-snug mb-3">
           {section.title}
         </h2>
       )}
 
-      {/* Section content */}
       {section.content && (
-        <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] text-[#374151] leading-[1.85] whitespace-pre-line mb-5">
+        <p className="font-sans text-sm sm:text-base text-[#5B6580] leading-[1.85] whitespace-pre-line mb-6">
           {section.content}
         </p>
       )}
 
-      {/* Section image */}
       {hasImage && imageSrc && (
-        <div className="relative w-full h-[220px] sm:h-[320px] md:h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm bg-slate-100">
+        <div className="relative w-full aspect-[16/10] min-h-[220px] sm:min-h-[300px] rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-xs bg-slate-100">
           <Image
             src={imageSrc}
             alt={section.title || `Section ${section.sectionNumber}`}
             fill
-            sizes="(max-width: 860px) 100vw, 860px"
+            sizes="(max-width: 860px) 100vw, 760px"
             className="object-cover object-center"
           />
         </div>

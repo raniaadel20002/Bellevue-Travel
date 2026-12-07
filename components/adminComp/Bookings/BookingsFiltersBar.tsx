@@ -53,7 +53,7 @@ export default function BookingsFiltersBar({
     phoneFilter.trim() !== "";
 
   return (
-    <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 space-y-4">
+    <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 space-y-4">
       {/* Top Row: Search & Status Tabs */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         {/* Search */}
@@ -63,7 +63,7 @@ export default function BookingsFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by customer name or email..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-hidden focus:border-[#013E51]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-hidden focus:border-[#101C49]"
           />
           <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
@@ -77,11 +77,10 @@ export default function BookingsFiltersBar({
                 key={String(tab.id)}
                 type="button"
                 onClick={() => onStatusChange(tab.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  isActive
-                    ? "bg-[#013E51] text-white shadow-xs"
-                    : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
-                }`}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isActive
+                  ? "bg-[#101C49] text-white shadow-xs"
+                  : "text-[#101C49]/70 hover:bg-[#FAF7F2]"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -91,7 +90,7 @@ export default function BookingsFiltersBar({
       </div>
 
       {/* Bottom Filter Row */}
-      <div className="pt-3 border-t border-[#013E51]/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+      <div className="pt-3 border-t border-[#101C49]/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
         {/* Excursion Trip Selector */}
         <div className="relative">
           <select
@@ -100,7 +99,7 @@ export default function BookingsFiltersBar({
               onTripIdChange(e.target.value === "all" ? "all" : Number(e.target.value))
             }
             aria-label="Filter by excursion"
-            className="w-full pl-3 pr-8 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51] cursor-pointer"
+            className="w-full pl-3 pr-8 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49] cursor-pointer"
           >
             <option value="all">All Excursions</option>
             {trips.map((t) => (
@@ -118,7 +117,7 @@ export default function BookingsFiltersBar({
             value={dateFilter}
             onChange={(e) => onDateChange(e.target.value)}
             aria-label="Filter by date"
-            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
           />
           <FiCalendar className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -130,7 +129,7 @@ export default function BookingsFiltersBar({
             value={nationalityFilter}
             onChange={(e) => onNationalityChange(e.target.value)}
             placeholder="Nationality..."
-            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] placeholder-gray-400 focus:outline-hidden focus:border-[#013E51]"
+            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] placeholder-gray-400 focus:outline-hidden focus:border-[#101C49]"
           />
           <FiUser className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -142,7 +141,7 @@ export default function BookingsFiltersBar({
             value={phoneFilter}
             onChange={(e) => onPhoneChange(e.target.value)}
             placeholder="Phone number..."
-            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#013E51] placeholder-gray-400 focus:outline-hidden focus:border-[#013E51]"
+            className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-white text-[#101C49] placeholder-gray-400 focus:outline-hidden focus:border-[#101C49]"
           />
           <FiPhone className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -153,9 +152,9 @@ export default function BookingsFiltersBar({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
             >
-              <FiRotateCcw className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <FiRotateCcw className="w-3.5 h-3.5 text-[#FDE61A]" />
               <span>Reset</span>
             </button>
           )}

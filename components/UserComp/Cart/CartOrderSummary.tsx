@@ -2,10 +2,11 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { FiTrash2, FiShoppingBag, FiInfo, FiArrowRight } from "react-icons/fi";
+import { FiTrash2, FiShoppingCart, FiInfo, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { CartPricingSummary } from "@/models/cart";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { useSettingsMap } from "@/features/settings/useSettings";
 import { useCartStore } from "@/features/cart/useCartStore";
 import CartPromoCodeSection from "./CartPromoCodeSection";
 
@@ -19,29 +20,31 @@ export default function CartOrderSummary({
   onClearCart,
 }: CartOrderSummaryProps) {
   const { locale, dictionary } = useLocale();
+  const { getValue } = useSettingsMap();
+  const whatsappNumber = getValue("contact.whatsapp").replace(/\D/g, "") || "201004829104";
   const t = dictionary.cartPage;
   const { items, promoCode, setPromoCode } = useCartStore();
 
   const whatsappInquiryUrl = useMemo(() => {
     const lines = [
-      "Hello Egypt Travel Swiss! I have excursions in my booking cart with 'Price on contact':",
+      "Hello Bellevue Travel! I have excursions in my booking cart with 'Price on contact':",
       ...items.map(
         (it) =>
           `- ${it.name} (${it.categoryLabel}) for ${it.noAdult} Adults, ${it.noChild} Children on ${it.leaveDate}`
       ),
       "Please let me know the full confirmed price for my booking.",
     ];
-    return `https://wa.me/201004829104?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [items]);
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }, [items, whatsappNumber]);
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)] sticky top-28">
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+    <div className="bg-white rounded-[24px] p-6 shadow-[0px_4px_24px_rgba(16,28,73,0.06)] border border-slate-100 space-y-5 font-sans sticky top-28">
+      <h3 className="font-heading text-2xl font-bold text-[#101C49]">
         {t?.summaryTitle || "Order Summary"}
       </h3>
 
       {/* Promo Code Box */}
-      <div className="pb-4 border-b border-gray-100">
+      <div className="pb-4 border-b border-slate-100">
         <CartPromoCodeSection
           appliedPromo={promoCode}
           onApplyPromo={setPromoCode}
@@ -49,20 +52,22 @@ export default function CartOrderSummary({
       </div>
 
       {/* Metrics Breakdown */}
-      <div className="space-y-3 text-sm text-[#013E51]/80">
+      <div className="space-y-2.5 text-xs sm:text-sm text-[#5B6580]">
         <div className="flex items-center justify-between">
-          <span>{t?.selectedExcursions || "Selected Excursions"}</span>
-          <span className="font-semibold text-[#013E51]">{summary.itemCount}</span>
+          <span>{t?.selectedExcursions || "Selected excursions"}</span>
+          <span className="font-bold text-[#101C49]">{summary.itemCount}</span>
         </div>
 
         <div className="flex items-center justify-between">
-          <span>{t?.totalTravelers || "Total Travelers"}</span>
-          <span className="font-semibold text-[#013E51]">{summary.totalTravelers}</span>
+          <span>{t?.totalTravelers || "Total travelers"}</span>
+          <span className="font-bold text-[#101C49]">
+            {summary.totalTravelers}
+          </span>
         </div>
 
         <div className="flex items-center justify-between">
           <span>{t?.subtotal || "Subtotal"}</span>
-          <span className="font-semibold text-[#013E51]">
+          <span className="font-bold text-[#101C49]">
             &euro;{summary.subtotal.toFixed(2)}
           </span>
         </div>
@@ -74,20 +79,21 @@ export default function CartOrderSummary({
           </div>
         )}
 
-        <div className="pt-3 border-t border-gray-100 flex items-baseline justify-between">
+        <div className="pt-3 border-t border-slate-100 flex items-baseline justify-between">
           <div>
-            <span className="font-bold text-base text-[#013E51] block">
+            <span className="font-bold text-sm text-[#101C49] block">
               {summary.hasOnContactTrip
                 ? "Partial Estimated Total"
-                : (t?.estimatedTotal || "Estimated Total")}
+                : t?.estimatedTotal || "Estimated total"}
             </span>
             {summary.hasOnContactTrip && (
               <span className="text-[11px] text-amber-700 font-semibold block">
-                {t?.includesOnContact || "Partial price (excludes items on contact)"}
+                {t?.includesOnContact ||
+                  "Partial price (excludes items on contact)"}
               </span>
             )}
           </div>
-          <span className="font-bold text-2xl text-[#013E51]">
+          <span className="font-heading font-bold text-2xl sm:text-[26px] text-[#1A3399]">
             {summary.hasOnContactTrip ? (
               summary.finalTotal > 0 ? (
                 <>
@@ -125,36 +131,38 @@ export default function CartOrderSummary({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold transition-colors shadow-xs"
           >
             <FaWhatsapp className="w-4 h-4" />
-            <span>{t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}</span>
+            <span>
+              {t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}
+            </span>
           </a>
         </div>
       )}
 
       {/* Actions */}
-      <div className="space-y-2.5 pt-2 border-t border-gray-100">
+      <div className="space-y-2.5 pt-2">
         <Link
           href={`/${locale}/bookings`}
-          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+          className="w-full py-3.5 px-4 rounded-full bg-[#FDE61A] hover:bg-[#ebd415] text-[#101C49] font-bold text-xs sm:text-sm tracking-wide shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 text-center"
         >
           <span>{t?.proceedToBooking || "Proceed to Booking"}</span>
-          <FiArrowRight className="w-4 h-4 text-[#013E51]" />
+          <FiArrowRight className="w-4 h-4 text-[#101C49]" />
         </Link>
 
         <Link
           href={`/${locale}/trips`}
-          className="w-full py-3 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 text-center shadow-xs"
+          className="w-full py-3 px-4 rounded-full bg-[#1A3399] hover:bg-[#101C49] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 text-center shadow-xs"
         >
-          <FiShoppingBag className="w-3.5 h-3.5" />
+          <FiShoppingCart className="w-3.5 h-3.5" />
           <span>{t?.addMoreTrips || "Add More Trips"}</span>
         </Link>
 
         <button
           type="button"
           onClick={onClearCart}
-          className="w-full py-2 px-4 rounded-xl text-xs text-[#888888] hover:text-red-600 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full pt-2 flex items-center justify-center gap-1.5 text-xs text-[#5B6580] hover:text-red-600 font-medium cursor-pointer transition-colors"
         >
           <FiTrash2 className="w-3.5 h-3.5" />
-          <span>{t?.clearCart || "Clear Cart"}</span>
+          <span>{t?.clearCart || "Clear cart"}</span>
         </button>
       </div>
     </div>

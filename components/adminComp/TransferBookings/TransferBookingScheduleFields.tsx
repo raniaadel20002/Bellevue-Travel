@@ -26,8 +26,8 @@ export default function TransferBookingScheduleFields({
   setTripDate,
 }: TransferBookingScheduleFieldsProps) {
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+    <div className="space-y-3 font-sans">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
         Schedule & Passengers
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -38,7 +38,7 @@ export default function TransferBookingScheduleFields({
             min={1}
             value={adults}
             onChange={(e) => setAdults(Math.max(1, Number(e.target.value)))}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -48,7 +48,7 @@ export default function TransferBookingScheduleFields({
             min={0}
             value={children}
             onChange={(e) => setChildren(Math.max(0, Number(e.target.value)))}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -58,7 +58,7 @@ export default function TransferBookingScheduleFields({
             min={0}
             value={luggageCount}
             onChange={(e) => setLuggageCount(Math.max(0, Number(e.target.value)))}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -67,7 +67,7 @@ export default function TransferBookingScheduleFields({
             value={tripTime}
             onChange={(e) => setTripTime(e.target.value)}
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             {TIME_OPTIONS.map((time) => (
               <option key={time} value={time}>
@@ -86,7 +86,7 @@ export default function TransferBookingScheduleFields({
             value={tripDate}
             onChange={(e) => setTripDate(e.target.value)}
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] cursor-pointer"
           />
         </div>
       </div>

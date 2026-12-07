@@ -34,7 +34,7 @@ export default function FlightBookingsTable({
 }: FlightBookingsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="h-16 bg-gray-100 rounded-xl animate-pulse" />
         ))}
@@ -44,7 +44,7 @@ export default function FlightBookingsTable({
 
   if (bookings.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         <p className="text-gray-500 font-semibold text-sm">
           No flight bookings found matching your criteria.
         </p>
@@ -53,10 +53,10 @@ export default function FlightBookingsTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#013E51] font-bold uppercase text-[11px] tracking-wider">
+          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#101C49] font-bold uppercase text-[11px] tracking-wider">
             <tr>
               <th className="py-3.5 px-4">Booking</th>
               <th className="py-3.5 px-4">Type & Trip</th>
@@ -84,7 +84,7 @@ export default function FlightBookingsTable({
                 >
                   {/* ID & Created Date */}
                   <td className="py-3.5 px-4">
-                    <span className="font-mono text-xs font-bold text-[#013E51] block">
+                    <span className="font-mono text-xs font-bold text-[#101C49] block">
                       #{booking.id}
                     </span>
                     <span className="text-[11px] text-gray-400 block">
@@ -114,9 +114,9 @@ export default function FlightBookingsTable({
 
                   {/* Route Summary */}
                   <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-1.5 font-bold text-[#013E51] text-xs">
+                    <div className="flex items-center gap-1.5 font-bold text-[#101C49] text-xs">
                       <span>{routeSummary.originLabel}</span>
-                      <FiArrowRight className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                      <FiArrowRight className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
                       <span>{routeSummary.destinationLabel}</span>
                     </div>
                   </td>
@@ -124,7 +124,7 @@ export default function FlightBookingsTable({
                   {/* Airports */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-0.5 text-xs">
-                      <div className="flex items-center gap-1 font-semibold text-[#013E51]">
+                      <div className="flex items-center gap-1 font-semibold text-[#101C49]">
                         <span>{booking.departureAirport || "-"}</span>
                         <FiArrowRight className="w-3 h-3 text-gray-400 shrink-0" />
                         <span>{booking.arrivalAirport || "-"}</span>
@@ -145,8 +145,8 @@ export default function FlightBookingsTable({
                   {/* Schedule */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-0.5 text-xs">
-                      <span className="flex items-center gap-1 font-semibold text-[#013E51]">
-                        <FiCalendar className="w-3 h-3 text-[#E8B34A] shrink-0" />
+                      <span className="flex items-center gap-1 font-semibold text-[#101C49]">
+                        <FiCalendar className="w-3 h-3 text-[#FDE61A] shrink-0" />
                         <span>
                           Dep:{" "}
                           {booking.departureDate
@@ -165,8 +165,8 @@ export default function FlightBookingsTable({
                   {/* Passengers */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-0.5">
-                      <div className="flex items-center gap-1.5 font-bold text-[#013E51] text-xs">
-                        <FiUsers className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                      <div className="flex items-center gap-1.5 font-bold text-[#101C49] text-xs">
+                        <FiUsers className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
                         <span>
                           {booking.numberOfPeople ||
                             booking.passengers?.length ||
@@ -189,7 +189,7 @@ export default function FlightBookingsTable({
                         type="button"
                         onClick={() => onViewDetails(booking)}
                         title="View Details"
-                        className="p-1.5 rounded-lg border border-gray-200 text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>

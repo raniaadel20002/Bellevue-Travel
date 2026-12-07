@@ -22,26 +22,25 @@ export default function TripServiceSelectCard({
   return (
     <div
       onClick={() => onToggle(service.id)}
-      className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
-        isSelected
-          ? "border-[#E8B34A] bg-[#FAF7F2] ring-1 ring-[#E8B34A]/50 shadow-xs"
-          : "border-gray-200 bg-white hover:border-gray-300"
-      }`}
+      className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${isSelected
+        ? "border-[#FDE61A] bg-[#FAF7F2] ring-1 ring-[#FDE61A]/50 shadow-xs"
+        : "border-gray-200 bg-white hover:border-gray-300"
+        }`}
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <button
           type="button"
           aria-label="Toggle selection"
-          className="text-lg shrink-0 text-[#013E51]"
+          className="text-lg shrink-0 text-[#101C49]"
         >
           {isSelected ? (
-            <FiCheckSquare className="w-5 h-5 text-[#013E51] fill-[#E8B34A]/20" />
+            <FiCheckSquare className="w-5 h-5 text-[#101C49] fill-[#FDE61A]/20" />
           ) : (
             <FiSquare className="w-5 h-5 text-gray-300" />
           )}
         </button>
 
-        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#101C49]/10 shrink-0">
           {fullUrl ? (
             <Image
               src={fullUrl}
@@ -60,7 +59,7 @@ export default function TripServiceSelectCard({
 
         <div className="min-w-0 space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-[#013E51] text-xs sm:text-sm truncate">
+            <span className="font-bold text-[#101C49] text-xs sm:text-sm truncate">
               {service.name || "(Unnamed Service)"}
             </span>
             <span className="text-[10px] font-mono text-gray-400">
@@ -76,7 +75,7 @@ export default function TripServiceSelectCard({
       </div>
 
       <div className="text-right shrink-0">
-        <span className="font-bold text-[#013E51] text-xs sm:text-sm block">
+        <span className="font-bold text-[#101C49] text-xs sm:text-sm block">
           €{service.adultPrice}
         </span>
         <span className="text-[10px] text-gray-400 block">

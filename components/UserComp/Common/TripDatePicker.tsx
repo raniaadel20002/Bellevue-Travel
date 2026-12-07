@@ -142,12 +142,12 @@ export default function TripDatePicker({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#F8F9FA] hover:bg-white text-sm text-[#013E51] focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A] focus:border-[#E8B34A] transition-all flex items-center justify-between text-left cursor-pointer"
+        className="w-full px-4 py-2.5 rounded-[14px] border border-[#E3E8F5] bg-[#F7F8FC] hover:bg-white text-sm text-[#101C49] transition-all flex items-center justify-between text-left cursor-pointer"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
         <span className="flex items-center gap-2 truncate">
-          <FiCalendar className="w-4 h-4 text-[#E8B34A] shrink-0" />
+          <FiCalendar className="w-4 h-4 text-[#FDE61A] shrink-0" />
           {value ? (
             <span className="font-semibold">
               {value} {selectedDayName ? `(${selectedDayName})` : ""}
@@ -156,14 +156,11 @@ export default function TripDatePicker({
             <span className="text-slate-400">{placeholder}</span>
           )}
         </span>
-        <span className="text-[11px] font-bold text-[#E8B34A] bg-[#E8B34A]/10 px-2 py-0.5 rounded-md shrink-0">
-          {availableDaysText === "Daily" ? "Daily" : availableDaysText}
-        </span>
       </button>
 
       {/* Calendar Dropdown Popover */}
       {isOpen && (
-        <div className="absolute top-full left-0 z-50 mt-2 w-full min-w-[290px] sm:min-w-[320px] bg-white rounded-2xl p-4 shadow-[0px_16px_40px_0px_#013E5124] border border-[#E8B34A]/35 space-y-3 font-[family-name:var(--font-lato)]">
+        <div className="absolute top-full left-0 z-50 mt-2 w-full min-w-[290px] sm:min-w-[320px] bg-white rounded-2xl p-4 shadow-[0px_16px_40px_0px_#013E5124] border border-[#FDE61A]/35 space-y-3 font-sans">
           {/* Month Header Navigation */}
           <div className="flex items-center justify-between pb-2 border-b border-gray-100">
             <button
@@ -171,12 +168,12 @@ export default function TripDatePicker({
               disabled={isPrevMonthDisabled}
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="p-1.5 rounded-lg text-[#013E51] hover:bg-slate-100 disabled:opacity-20 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#101C49] hover:bg-slate-100 disabled:opacity-20 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <FiChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="font-bold text-sm text-[#013E51]">
+            <span className="font-bold text-sm text-[#101C49]">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
 
@@ -184,7 +181,7 @@ export default function TripDatePicker({
               type="button"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="p-1.5 rounded-lg text-[#013E51] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#101C49] hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <FiChevronRight className="w-4 h-4" />
             </button>
@@ -228,16 +225,15 @@ export default function TripDatePicker({
                     !isOperating
                       ? `Not operating on ${getDayNameForDate(iso)}`
                       : isPast
-                      ? "Past date"
-                      : `Select ${iso}`
+                        ? "Past date"
+                        : `Select ${iso}`
                   }
-                  className={`h-8 w-8 mx-auto text-xs font-semibold rounded-xl flex items-center justify-center transition-all ${
-                    isSelected
-                      ? "bg-[#013E51] text-[#E8B34A] font-bold shadow-xs scale-105"
-                      : isSelectable
-                      ? "text-[#013E51] hover:bg-[#E8B34A]/20 cursor-pointer"
+                  className={`h-8 w-8 mx-auto text-xs font-semibold rounded-xl flex items-center justify-center transition-all ${isSelected
+                    ? "bg-[#101C49] text-[#FDE61A] font-bold shadow-xs scale-105"
+                    : isSelectable
+                      ? "text-[#101C49] hover:bg-[#FDE61A]/20 cursor-pointer"
                       : "text-slate-300 cursor-not-allowed opacity-35 bg-transparent"
-                  }`}
+                    }`}
                 >
                   {day}
                 </button>
@@ -248,7 +244,7 @@ export default function TripDatePicker({
           {/* Footer Schedule Note */}
           <div className="pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] text-slate-500">
             <span>Operating schedule:</span>
-            <span className="font-bold text-[#013E51]">
+            <span className="font-bold text-[#101C49]">
               {availableDaysText}
             </span>
           </div>

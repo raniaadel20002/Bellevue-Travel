@@ -131,11 +131,6 @@ export function useTripFormState({
 
   const handleCategoryChange = (newCategory: TripCategoryEnum) => {
     setCategory(newCategory);
-    if (newCategory === TripCategoryEnum.Private) {
-      setAdultPrice(0);
-      setChildPrice(0);
-      setInfPrice(0);
-    }
   };
 
   const handleDayToggle = (dayNo: number) => {
@@ -151,7 +146,6 @@ export function useTripFormState({
   };
 
   const buildPayload = (): CreateTripPayload => {
-    const isPrivate = category === TripCategoryEnum.Private;
     return {
       destinationId,
       tripTypeId,
@@ -159,9 +153,9 @@ export function useTripFormState({
       timeFrom,
       durationValue: Number(durationValue) || 1,
       durationType,
-      adultPrice: isPrivate ? 0 : Number(adultPrice) || 0,
-      childPrice: isPrivate ? 0 : Number(childPrice) || 0,
-      infPrice: isPrivate ? 0 : Number(infPrice) || 0,
+      adultPrice: Number(adultPrice) || 0,
+      childPrice: Number(childPrice) || 0,
+      infPrice: Number(infPrice) || 0,
       availabilityDayNo:
         availabilityDayNo.length > 0 ? availabilityDayNo : [0, 1, 2, 3, 4, 5, 6],
       name: normalizeTranslation(name),

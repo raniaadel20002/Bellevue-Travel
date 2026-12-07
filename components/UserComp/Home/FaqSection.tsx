@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { FiPlus, FiMinus, FiX } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
@@ -48,7 +48,7 @@ export default function FaqSection() {
   const showItems = !isLoading && !isError && questions.length > 0;
 
   return (
-    <section id="faq" className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#F7EDE1] overflow-hidden">
+    <section id="faq" className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#EAF0FC] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.85fr] gap-10 lg:gap-14 xl:gap-20 items-start">
           {/* Left Column: Heading, Subtitle & CTA */}
@@ -58,7 +58,7 @@ export default function FaqSection() {
               whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, ease: BRAND_EASE }}
-              className="block font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#708A93] mb-2 sm:mb-3"
+              className="block font-sans text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#888888] mb-2 sm:mb-3"
             >
               {dict.homePage.faq.eyebrow}
             </motion.span>
@@ -68,7 +68,7 @@ export default function FaqSection() {
               whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: 0.08, ease: BRAND_EASE }}
-              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-bold text-[#013E51] leading-[1.12] mb-4 sm:mb-5"
+              className="font-heading italic text-3xl sm:text-4xl lg:text-[48px] xl:text-[54px] font-bold text-[#101C49] leading-[1.12] mb-4 sm:mb-5"
             >
               {dict.homePage.faq.heading}
             </motion.h2>
@@ -78,7 +78,7 @@ export default function FaqSection() {
               whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: 0.1, ease: BRAND_EASE }}
-              className="font-[family-name:var(--font-lato)] text-xs sm:text-sm lg:text-base text-[#013E51]/75 font-normal leading-relaxed mb-7 sm:mb-9 max-w-sm"
+              className="font-sans text-xs sm:text-sm lg:text-base text-[#888888] font-normal leading-relaxed mb-7 sm:mb-9 max-w-sm"
             >
               {dict.homePage.faq.subtitle}
             </motion.p>
@@ -91,7 +91,7 @@ export default function FaqSection() {
             >
               <Link
                 href={`/${locale}/contact`}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-9 sm:py-4 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-colors text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-9 sm:py-4 rounded-full bg-[#1A3399] text-white font-sans font-bold text-sm sm:text-base transition-colors text-center"
               >
                 {dict.homePage.faq.contactUs}
               </Link>
@@ -116,7 +116,7 @@ export default function FaqSection() {
             {/* Error State */}
             {isError && !isLoading && (
               <div className="bg-white rounded-[20px] sm:rounded-[24px] p-6 shadow-[0px_4px_14px_0px_#013E510D] text-center">
-                <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
+                <p className="font-sans text-sm text-[#888888]">
                   Unable to load questions at this time.
                 </p>
               </div>
@@ -125,10 +125,10 @@ export default function FaqSection() {
             {/* Empty State */}
             {showEmpty && (
               <div className="bg-white rounded-[20px] sm:rounded-[24px] p-8 sm:p-10 shadow-[0px_4px_14px_0px_#013E510D] text-center">
-                <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
+                <p className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] mb-2">
                   No questions have been added yet.
                 </p>
-                <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888]">
+                <p className="font-sans text-xs sm:text-sm text-[#888888]">
                   Check back soon or reach out to us directly.
                 </p>
               </div>
@@ -157,15 +157,15 @@ export default function FaqSection() {
                       aria-expanded={isOpen}
                       className="w-full text-left p-5 sm:p-6 lg:px-7 flex items-center justify-between gap-4 cursor-pointer group"
                     >
-                      <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#E8B34A] transition-colors">
+                      <span className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] leading-snug transition-colors">
                         {item.text}
                       </span>
 
                       <span className="shrink-0 flex items-center justify-center w-7 h-7">
                         {isOpen ? (
-                          <FiMinus className="text-[#E07A5F] text-xl" />
+                          <FiX className="text-[#20283A] text-xl" />
                         ) : (
-                          <FiPlus className="text-gray-400 group-hover:text-[#013E51] transition-colors text-xl" />
+                          <FiPlus className="text-[#20283A] transition-colors text-xl" />
                         )}
                       </span>
                     </button>
@@ -178,7 +178,7 @@ export default function FaqSection() {
                         transition={{ duration: 0.3, ease: BRAND_EASE }}
                         className="px-5 pb-5 sm:px-7 sm:pb-6 pt-0"
                       >
-                        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
+                        <p className="font-sans text-xs sm:text-sm text-[#888888] leading-relaxed">
                           {item.answer}
                         </p>
                       </motion.div>

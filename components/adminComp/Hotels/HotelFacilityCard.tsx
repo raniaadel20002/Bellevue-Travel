@@ -76,15 +76,15 @@ export default function HotelFacilityCard({
       {/* Facility Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-lg bg-[#013E51] text-[#E8B34A] text-xs font-bold flex items-center justify-center">
+          <span className="w-6 h-6 rounded-lg bg-[#101C49] text-[#FDE61A] text-xs font-bold flex items-center justify-center">
             {index + 1}
           </span>
           <div className="flex items-center gap-2">
             <HotelFacilityIcon
               iconKey={facility.icon}
-              className="w-4 h-4 text-[#013E51]"
+              className="w-4 h-4 text-[#101C49]"
             />
-            <span className="text-xs font-bold text-[#013E51]">
+            <span className="text-xs font-bold text-[#101C49]">
               {facility.name.en || `Facility #${index + 1}`}
             </span>
           </div>
@@ -113,7 +113,7 @@ export default function HotelFacilityCard({
 
       {/* Facility Name (5 languages) */}
       <div className="space-y-2">
-        <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+        <label className="text-[11px] font-bold uppercase tracking-wider text-[#101C49] block">
           Facility Name (EN required, others fallback to EN)
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -135,7 +135,7 @@ export default function HotelFacilityCard({
                   value={facility.name[key] || ""}
                   onChange={(e) => handleNameChange(key, e.target.value)}
                   placeholder={`Facility name in ${lang.code}...`}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#101C49]"
                 />
               </div>
             );
@@ -146,13 +146,13 @@ export default function HotelFacilityCard({
       {/* Facility Values List */}
       <div className="space-y-2 pt-2 border-t border-gray-200/60">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+          <label className="text-[11px] font-bold uppercase tracking-wider text-[#101C49] block">
             Specific Highlights / Features ({facility.values.length})
           </label>
           <button
             type="button"
             onClick={handleAddValue}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#013E51]/20 bg-white text-[11px] font-bold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#101C49]/20 bg-white text-[11px] font-bold text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
           >
             <FiPlus className="w-3 h-3" />
             <span>Add Highlight</span>
@@ -189,7 +189,7 @@ export default function HotelFacilityCard({
                   value={val.en}
                   onChange={(e) => handleValueChange(vIdx, "en", e.target.value)}
                   placeholder="Feature in English (e.g. Private sandy beach)..."
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF7F2]/40 text-xs text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF7F2]/40 text-xs text-[#101C49] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#101C49]"
                 />
 
                 {/* Other 4 languages */}
@@ -210,7 +210,7 @@ export default function HotelFacilityCard({
                               handleValueChange(vIdx, k, e.target.value)
                             }
                             placeholder={lang.code}
-                            className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#013E51] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                            className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#101C49] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#101C49]"
                           />
                         </div>
                       );

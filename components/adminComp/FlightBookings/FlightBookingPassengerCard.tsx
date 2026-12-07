@@ -49,9 +49,9 @@ export default function FlightBookingPassengerCard({
   };
 
   return (
-    <div className="bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200 space-y-3.5 font-[family-name:var(--font-lato)]">
+    <div className="bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200 space-y-3.5 font-sans">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-[#013E51]">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#101C49]">
           Passenger #{index + 1}
         </span>
         {canRemove && (
@@ -80,7 +80,7 @@ export default function FlightBookingPassengerCard({
             }
             placeholder="Passenger full name"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
           />
         </div>
 
@@ -96,7 +96,7 @@ export default function FlightBookingPassengerCard({
             }
             placeholder="e.g. A12345678"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white font-mono"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white font-mono"
           />
         </div>
 
@@ -112,7 +112,7 @@ export default function FlightBookingPassengerCard({
                 passengerType: Number(e.target.value) as PassengerTypeEnum,
               })
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value={PassengerTypeEnum.Adult}>Adult</option>
             <option value={PassengerTypeEnum.Child}>Child</option>
@@ -125,15 +125,15 @@ export default function FlightBookingPassengerCard({
       <div className="pt-2 border-t border-gray-200/80 space-y-2.5">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-gray-600">
-            <FiBriefcase className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FiBriefcase className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>Baggage Items ({passenger.baggages.length})</span>
           </span>
           <button
             type="button"
             onClick={handleAddBaggage}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-[11px] font-bold text-[#013E51] hover:bg-gray-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-[11px] font-bold text-[#101C49] hover:bg-gray-100 transition-colors cursor-pointer"
           >
-            <FiPlus className="w-3 h-3 text-[#E8B34A]" />
+            <FiPlus className="w-3 h-3 text-[#FDE61A]" />
             <span>Add Baggage</span>
           </button>
         </div>
@@ -157,7 +157,7 @@ export default function FlightBookingPassengerCard({
                         baggageType: Number(e.target.value) as BaggageTypeEnum,
                       })
                     }
-                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
                   >
                     <option value={BaggageTypeEnum.CarryOn}>Carry-On</option>
                     <option value={BaggageTypeEnum.PersonalItem}>
@@ -186,7 +186,7 @@ export default function FlightBookingPassengerCard({
                         quantity: Math.max(1, Number(e.target.value)),
                       })
                     }
-                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#013E51]"
+                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#101C49]"
                   />
                 </div>
 
@@ -205,7 +205,7 @@ export default function FlightBookingPassengerCard({
                         weightPerItem: Math.max(0, Number(e.target.value)),
                       })
                     }
-                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#013E51]"
+                    className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs text-[#101C49]"
                   />
                 </div>
 

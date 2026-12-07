@@ -6,8 +6,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FiChevronRight, FiArrowLeft, FiAlertCircle } from "react-icons/fi";
 import { parseNumericIdFromSlug } from "@/shared/utils/slugify";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
-import { BackendLanguageCode } from "@/models/tripType";
-import { TripApiItem } from "@/models/trip";
 import { ServiceApiItem } from "@/models/service";
 import { useTripByIdQuery } from "@/features/trips/useTrips";
 import { useTripServicesQuery } from "@/features/services/useServiceImages";
@@ -24,11 +22,11 @@ import {
 
 import TripGalleryCard from "./TripGalleryCard";
 import TripOverviewCard from "./TripOverviewCard";
-import TripHighlightsCard from "./TripHighlightsCard";
 import TripPricingCard from "./TripPricingCard";
-import TripInclusionsSection from "./TripInclusionsSection";
+import TripDetailsAccordionCard from "./TripDetailsAccordionCard";
 import TripServicesSelector from "./TripServicesSelector";
 import TripBookingSidebar from "./TripBookingSidebar";
+import TripFaqSection from "./TripFaqSection";
 import TripReviewsSection from "./TripReviewsSection";
 
 interface TripDetailPageProps {
@@ -65,7 +63,6 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
   const tripId = parseNumericIdFromSlug(slug);
   const backendLanguage = localeToBackendLanguage(locale);
 
-  // Tomorrow's date formatted as default
   const defaultDateStr = useMemo(() => {
     const d = new Date();
     d.setDate(d.getDate() + 1);
@@ -128,7 +125,7 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
 
   if (isTripLoading) {
     return (
-      <main className="min-h-screen bg-[#FBF8F3]">
+      <main className="min-h-screen bg-[#F7F8FC]">
         <TripDetailSkeleton />
       </main>
     );
@@ -136,17 +133,17 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
 
   if (isTripError || !trip) {
     return (
-      <main className="min-h-screen bg-[#FBF8F3] flex flex-col items-center justify-center px-4 py-20 text-center font-[family-name:var(--font-lato)]">
-        <FiAlertCircle className="text-5xl text-[#E8B34A] mb-4" />
-        <h2 className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] mb-2">
+      <main className="min-h-screen bg-[#F7F8FC] flex flex-col items-center justify-center px-4 py-20 text-center font-sans">
+        <FiAlertCircle className="text-5xl text-[#FDE61A] mb-4" />
+        <h2 className="font-heading text-3xl font-bold text-[#101C49] mb-2">
           {dict.tripNotFound}
         </h2>
-        <p className="text-sm text-slate-500 mb-6 max-w-sm">
+        <p className="text-sm text-[#5B6580] mb-6 max-w-sm">
           {dict.tripNotFoundDesc}
         </p>
         <Link
           href={`/${locale}/trips`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#013E51] text-white font-semibold text-sm hover:bg-[#E8B34A] hover:text-[#013E51] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A3399] text-white font-semibold text-sm hover:bg-[#101C49] transition-colors"
         >
           <FiArrowLeft className="text-base" />
           <span>{dict.backToTrips}</span>
@@ -156,36 +153,36 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
   }
 
   return (
-    <main className="min-h-screen bg-[#FBF8F3] pb-20 font-[family-name:var(--font-lato)]">
+    <main className="min-h-screen bg-[#F7F8FC] pb-20 font-sans">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center flex-wrap gap-2 text-xs text-slate-500 mb-6"
+          className="flex items-center flex-wrap gap-2 text-xs text-[#5B6580] mb-6"
         >
           <Link
             href={`/${locale}`}
-            className="hover:text-[#E8B34A] transition-colors"
+            className="hover:text-[#101C49] transition-colors"
           >
             {dictionary.common.home}
           </Link>
           <FiChevronRight className="text-slate-400 text-xs shrink-0" />
           <Link
             href={`/${locale}/trips`}
-            className="hover:text-[#E8B34A] transition-colors"
+            className="hover:text-[#101C49] transition-colors"
           >
             {dict.breadcrumbExperiences}
           </Link>
           {trip.tripTypeName && (
             <>
               <FiChevronRight className="text-slate-400 text-xs shrink-0" />
-              <span className="text-slate-600 font-medium truncate max-w-[160px]">
+              <span className="text-[#5B6580] font-medium truncate max-w-[160px]">
                 {trip.tripTypeName}
               </span>
             </>
           )}
           <FiChevronRight className="text-slate-400 text-xs shrink-0" />
-          <span className="text-[#013E51] font-semibold truncate max-w-[240px]">
+          <span className="text-[#1A3399] font-semibold truncate max-w-[240px]">
             {trip.name}
           </span>
         </nav>
@@ -197,25 +194,16 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
             initial={shouldReduce ? false : { opacity: 0, y: 16 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="lg:col-span-8 space-y-8"
+            className="lg:col-span-8 space-y-6"
           >
-            {/* 1. Gallery with Lightbox & Badges */}
             <TripGalleryCard
               images={trip.images || []}
               tripName={trip.name}
-              categoryLabel={trip.categoryName || trip.tripTypeName}
+              trip={trip}
             />
 
-            {/* 2. Overview Card */}
             <TripOverviewCard trip={trip} dict={dict} />
 
-            {/* 3. Highlights Card */}
-            <TripHighlightsCard
-              highlights={trip.highlights || []}
-              dict={dict}
-            />
-
-            {/* 4. Pricing Box */}
             <TripPricingCard
               adultPrice={trip.adultPrice}
               childPrice={trip.childPrice}
@@ -226,19 +214,13 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
               dict={dict}
             />
 
-            {/* 5. Inclusions / Exclusions & What to bring */}
-            <TripInclusionsSection
-              whatToBring={trip.whatToBring}
-              includes={trip.includes}
-              excludes={trip.excludes}
-              dict={dict}
-            />
+            <TripDetailsAccordionCard trip={trip} dict={dict} />
 
-            {/* 6. Optional Add-on Services */}
             <TripServicesSelector
               services={tripServices || []}
               selectedServiceIds={selectedServices.map((s) => s.id)}
               onToggleService={handleToggleService}
+              currencyName={trip.currencyName}
               dict={dict}
             />
           </motion.div>
@@ -267,6 +249,9 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
             />
           </motion.aside>
         </div>
+
+        {/* Frequently Asked Questions Section */}
+        <TripFaqSection tripId={trip.id} />
 
         {/* Customer Reviews Section */}
         <TripReviewsSection

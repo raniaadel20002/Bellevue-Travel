@@ -1,6 +1,6 @@
 "use client";
 
-import { FiCalendar, FiClock, FiMinus, FiPlus } from "react-icons/fi";
+import { FiClock, FiMinus, FiPlus } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
 interface TransferScheduleFormProps {
@@ -38,148 +38,154 @@ export default function TransferScheduleForm({
 }: TransferScheduleFormProps) {
   const { dictionary: dict } = useLocale();
   const t = dict.transfers.schedule;
+  const tr = dict.transfers as unknown as Record<string, string>;
   const tomorrowStr = getTomorrowDateString();
 
   const hoursText =
     additionalHours === 0
       ? t.noExtraHours
       : additionalHours === 1
-      ? t.oneHour
-      : t.hours.replace("{count}", String(additionalHours));
+        ? t.oneHour
+        : t.hours.replace("{count}", String(additionalHours));
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] border border-[#013E51]/10">
+    <section className="w-full bg-white rounded-[24px] p-6 sm:p-8 border border-[#101C49]/[0.08] shadow-[0px_10px_28px_0px_#013E5114] space-y-5">
       {/* Step Header */}
-      <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-gray-100">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-[#E8B34A] flex items-center justify-center font-mono text-xs font-bold">
+      <div className="flex items-start gap-3.5">
+        <span className="w-7 h-7 rounded-full bg-[#1A3399] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
           3
         </span>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
-          {t.heading}
-        </h2>
+        <div>
+          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-[#101C49] leading-tight">
+            {t.heading}
+          </h2>
+          <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-0.5">
+            {tr.scheduleSubtitle ||
+              "Provide your scheduled landing or hotel pickup time."}
+          </p>
+        </div>
       </div>
 
-      <div className="space-y-6">
-        {/* Departure Schedule */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.tripDate} <span className="text-[#E8B34A]">*</span>
-            </label>
-            <div className="relative">
-              <input
-                type="date"
-                min={tomorrowStr}
-                value={tripDate}
-                onChange={(e) => onTripDateChange(e.target.value)}
-                onClick={(e) => e.currentTarget.showPicker?.()}
-                required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer"
-              />
-              <FiCalendar className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+      {/* Departure Schedule */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold text-[#101C49]">
+            {t.tripDate} *
+          </label>
+          <input
+            type="date"
+            min={tomorrowStr}
+            value={tripDate}
+            onChange={(e) => onTripDateChange(e.target.value)}
+            onClick={(e) => e.currentTarget.showPicker?.()}
+            required
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-[#F7F8FC] text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:bg-white focus:border-[#1A3399] cursor-pointer"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold text-[#101C49]">
+            {t.tripTime} *
+          </label>
+          <input
+            type="time"
+            value={tripTime}
+            onChange={(e) => onTripTimeChange(e.target.value)}
+            onClick={(e) => e.currentTarget.showPicker?.()}
+            required
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-[#F7F8FC] text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:bg-white focus:border-[#1A3399] cursor-pointer"
+          />
+        </div>
+      </div>
+
+      {/* Return Schedule (Round Trip) */}
+      {isRoundTrip && (
+        <div className="rounded-2xl bg-[#F7F8FC] border border-slate-200/80 p-4 sm:p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FDE61A] text-[#101C49] text-[10px] font-bold uppercase tracking-wider">
+              {t.returnSection}
+            </span>
+            <span className="text-xs text-[#5B6580]">
+              {t.returnDate} &amp; {t.returnTime}
+            </span>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-              {t.tripTime} <span className="text-[#E8B34A]">*</span>
-            </label>
-            <div className="relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-[#101C49]">
+                {t.returnDate} *
+              </label>
+              <input
+                type="date"
+                min={tripDate || tomorrowStr}
+                value={returnDate}
+                onChange={(e) => onReturnDateChange(e.target.value)}
+                onClick={(e) => e.currentTarget.showPicker?.()}
+                required={isRoundTrip}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:border-[#1A3399] cursor-pointer"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-[#101C49]">
+                {t.returnTime} *
+              </label>
               <input
                 type="time"
-                value={tripTime}
-                onChange={(e) => onTripTimeChange(e.target.value)}
+                value={returnTime}
+                onChange={(e) => onReturnTimeChange(e.target.value)}
                 onClick={(e) => e.currentTarget.showPicker?.()}
-                required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer"
+                required={isRoundTrip}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:border-[#1A3399] cursor-pointer"
               />
-              <FiClock className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
         </div>
+      )}
 
-        {/* Return Schedule (shown only if Round Trip) */}
-        {isRoundTrip && (
-          <div className="pt-4 border-t border-gray-100">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#E8B34A] block mb-3">
-              {t.returnSection}
+      {/* Additional Waiting / Excursion Hours Stepper */}
+      {isRoundTrip && (
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#EAF0FC] text-[#1A3399] flex items-center justify-center shrink-0">
+              <FiClock className="w-4 h-4" />
+            </div>
+            <div>
+              <label className="block text-xs sm:text-sm font-bold text-[#101C49]">
+                {t.additionalHours}
+              </label>
+              <p className="text-xs text-[#5B6580] mt-0.5">
+                {t.additionalHoursHelp}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                onAdditionalHoursChange(Math.max(0, additionalHours - 1))
+              }
+              disabled={additionalHours <= 0}
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-slate-200 text-xs font-bold text-[#101C49] disabled:opacity-40 cursor-pointer hover:bg-slate-50 transition"
+            >
+              <FiMinus className="w-3.5 h-3.5" />
+            </button>
+            <span className="min-w-28 text-center text-xs font-bold text-[#101C49] px-3 py-2 rounded-full bg-[#F7F8FC] border border-slate-200/80">
+              {hoursText}
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-                  {t.returnDate} <span className="text-[#E8B34A]">*</span>
-                </label>
-                <div className="relative">
-                  <input
-                    type="date"
-                    min={tripDate || tomorrowStr}
-                    value={returnDate}
-                    onChange={(e) => onReturnDateChange(e.target.value)}
-                    onClick={(e) => e.currentTarget.showPicker?.()}
-                    required={isRoundTrip}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer"
-                  />
-                  <FiCalendar className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-                  {t.returnTime} <span className="text-[#E8B34A]">*</span>
-                </label>
-                <div className="relative">
-                  <input
-                    type="time"
-                    value={returnTime}
-                    onChange={(e) => onReturnTimeChange(e.target.value)}
-                    onClick={(e) => e.currentTarget.showPicker?.()}
-                    required={isRoundTrip}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAF7F2] text-sm text-[#013E51] font-medium focus:outline-hidden focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51] cursor-pointer"
-                  />
-                  <FiClock className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onAdditionalHoursChange(Math.min(12, additionalHours + 1))
+              }
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-slate-200 text-xs font-bold text-[#101C49] cursor-pointer hover:bg-slate-50 transition"
+            >
+              <FiPlus className="w-3.5 h-3.5" />
+            </button>
           </div>
-        )}
-
-        {/* Additional Waiting / Standby Hours Stepper (Only for Round Trip) */}
-        {isRoundTrip && (
-          <div className="pt-4 border-t border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <label className="block text-xs sm:text-sm font-semibold text-[#013E51]">
-                  {t.additionalHours}
-                </label>
-                <p className="text-xs text-[#888888] mt-0.5">
-                  {t.additionalHoursHelp}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => onAdditionalHoursChange(Math.max(0, additionalHours - 1))}
-                  disabled={additionalHours <= 0}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#FAF7F2] border border-gray-200 text-sm font-bold text-[#013E51] disabled:opacity-40 cursor-pointer hover:bg-gray-100 transition"
-                >
-                  <FiMinus className="w-3.5 h-3.5" />
-                </button>
-                <span className="min-w-28 text-center text-xs sm:text-sm font-bold text-[#013E51] px-2 py-1.5 rounded-lg bg-[#FAF7F2]">
-                  {hoursText}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onAdditionalHoursChange(Math.min(12, additionalHours + 1))}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#FAF7F2] border border-gray-200 text-sm font-bold text-[#013E51] cursor-pointer hover:bg-gray-100 transition"
-                >
-                  <FiPlus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </section>
   );
 }

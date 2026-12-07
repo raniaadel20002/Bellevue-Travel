@@ -14,59 +14,63 @@ export default function TripsHeroBanner() {
   const t = dictionary.tripsPage?.hero || {
     breadcrumbHome: "Home",
     breadcrumbTrips: "Trips",
-    heading: "Your Next Journey Begins Here",
+    heading: "Explore Beyond The Ordinary",
     subtitle:
-      "Discover unforgettable trips, breathtaking destinations, and memorable experiences across the Red Sea and beyond.",
+      "Discover extraordinary destinations, unforgettable adventures, and unique experiences waiting for you across the Red Sea.",
   };
 
   return (
     <section className="relative w-full overflow-hidden shadow-[0px_16px_40px_0px_#013E512E]">
-      <div className="relative w-full h-[250px] sm:h-[300px] lg:h-[350px] xl:h-[360px] flex items-center overflow-hidden">
-        {/* Full Width Image (2160 x 687) with smooth scale */}
+      <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] flex items-center overflow-hidden">
+        {/* Right-aligned Background Image matching Figma Trips.png */}
         <motion.div
-          initial={shouldReduce ? undefined : { scale: 1.05 }}
+          initial={shouldReduce ? undefined : { scale: 1.04 }}
           animate={shouldReduce ? undefined : { scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute inset-0"
+          className="absolute inset-0 w-full h-full"
         >
           <Image
-            src="/Trips/heroTrips.png"
-            alt="Pyramids of Giza and Sphinx in Egypt"
+            src="/Trips/hero.jpg"
+            alt={t.heading}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 60vw"
             className="object-cover object-center"
           />
         </motion.div>
 
-        {/* Gradient Overlay */}
+        {/* Precision Left Gradient matching Figma Trips.png: Solid Navy on Left, Smooth Fade into Photo */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
-            background:
-              "linear-gradient(90deg, rgba(1, 62, 81, 0.9) 20.67%, rgba(1, 62, 81, 0.7) 58.65%, rgba(1, 62, 81, 0) 94.71%)",
+            background: `linear-gradient(
+      90deg,
+      rgba(16, 28, 73, 0.85) 20.67%,
+      rgba(16, 28, 73, 0.7) 58.65%,
+      rgba(16, 28, 73, 0) 94.71%
+    )`,
           }}
         />
 
-        {/* Content Container */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-4 sm:py-6 lg:py-8 text-white">
+        {/* Content Container aligned with Left Filter Panel */}
+        <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 text-white">
           {/* Breadcrumbs */}
           <motion.nav
             aria-label="Breadcrumb"
             initial={shouldReduce ? undefined : { opacity: 0, y: 12 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: BRAND_EASE }}
-            className="flex items-center gap-2 text-xs sm:text-sm font-[family-name:var(--font-lato)] mb-2 sm:mb-2.5 lg:mb-3"
+            className="flex items-center gap-2 text-xs sm:text-sm font-sans mb-3 sm:mb-4 lg:mb-5"
           >
             <Link
               href={`/${locale}`}
-              className="font-normal text-white/90 hover:text-white transition-colors"
+              className="font-sans text-white hover:text-white transition-colors"
             >
               {t.breadcrumbHome}
             </Link>
-            <FiChevronRight className="w-3.5 h-3.5 text-white/60" />
-            <span className="font-bold text-white">{t.breadcrumbTrips}</span>
+            <FiChevronRight className="w-3.5 h-3.5 text-white" />
+            <span className="font-semibold text-white">{t.breadcrumbTrips}</span>
           </motion.nav>
 
           {/* Heading */}
@@ -74,7 +78,7 @@ export default function TripsHeroBanner() {
             initial={shouldReduce ? undefined : { opacity: 0, y: 20 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-cormorant)] font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] leading-tight lg:leading-[48px] tracking-[0.5px] text-white max-w-3xl mb-1.5 sm:mb-2 lg:mb-2.5"
+            className="font-bold font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] leading-[1.14] tracking-[0.5px] text-white max-w-xl mb-3 sm:mb-4"
           >
             {t.heading}
           </motion.h1>
@@ -84,7 +88,7 @@ export default function TripsHeroBanner() {
             initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.16, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-lato)] font-normal text-xs sm:text-sm lg:text-base leading-relaxed text-white/90 max-w-2xl"
+            className="font-sans text-xs sm:text-sm lg:text-base leading-relaxed text-white max-w-lg"
           >
             {t.subtitle}
           </motion.p>

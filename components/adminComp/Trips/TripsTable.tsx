@@ -10,6 +10,7 @@ import {
   FiXCircle,
   FiClock,
   FiLayers,
+  FiHelpCircle,
 } from "react-icons/fi";
 import { FaCar } from "react-icons/fa";
 import { TripApiItem } from "@/models/trip";
@@ -21,6 +22,7 @@ interface TripsTableProps {
   onEdit: (item: TripApiItem) => void;
   onManageImages: (item: TripApiItem) => void;
   onManageServices: (item: TripApiItem) => void;
+  onManageFaqs: (item: TripApiItem) => void;
   onManagePrivateTransfers?: (item: TripApiItem) => void;
   onToggleStatus: (item: TripApiItem) => void;
 }
@@ -31,12 +33,13 @@ export default function TripsTable({
   onEdit,
   onManageImages,
   onManageServices,
+  onManageFaqs,
   onManagePrivateTransfers,
   onToggleStatus,
 }: TripsTableProps) {
   if (isLoading) {
     return (
-      <div className="w-full bg-white rounded-[24px] p-8 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+      <div className="w-full bg-white rounded-[24px] p-8 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-16 bg-gray-50 rounded-xl w-full" />
@@ -49,14 +52,14 @@ export default function TripsTable({
 
   if (items.length === 0) {
     return (
-      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-3">
-          <FiCompass className="w-7 h-7 text-[#013E51]" />
+      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mb-3">
+          <FiCompass className="w-7 h-7 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Excursions Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mt-1">
           No excursions match your search or filter criteria. Try adjusting your query or create a new excursion.
         </p>
       </div>
@@ -64,7 +67,7 @@ export default function TripsTable({
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[920px] text-left border-collapse table-auto">
           <thead>
@@ -78,7 +81,7 @@ export default function TripsTable({
               <th className="py-4 px-5 text-right w-36">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const primaryImg =
                 item.images?.find((img) => img.isPrimary) || item.images?.[0];
@@ -92,7 +95,7 @@ export default function TripsTable({
                 >
                   {/* ID & Marker */}
                   <td className="py-4 px-5">
-                    <div className="font-bold text-[#013E51]">#{item.id}</div>
+                    <div className="font-bold text-[#101C49]">#{item.id}</div>
                     {item.markerID && (
                       <div className="text-[11px] font-mono text-[#888888]">
                         {item.markerID}
@@ -102,7 +105,7 @@ export default function TripsTable({
 
                   {/* Photo */}
                   <td className="py-4 px-5">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#101C49]/10 shrink-0">
                       {fullImageUrl ? (
                         <Image
                           src={fullImageUrl}
@@ -127,12 +130,12 @@ export default function TripsTable({
 
                   {/* Title, Destination & Type */}
                   <td className="py-4 px-5">
-                    <div className="font-semibold text-[#013E51] text-sm sm:text-base line-clamp-1">
+                    <div className="font-semibold text-[#101C49] text-sm sm:text-base line-clamp-1">
                       {item.name || "(Unnamed Excursion)"}
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-[#888888]">
                       {item.destinationInfo?.name && (
-                        <span className="font-medium text-[#013E51]/80">
+                        <span className="font-medium text-[#101C49]">
                           {item.destinationInfo.name}
                         </span>
                       )}
@@ -140,7 +143,7 @@ export default function TripsTable({
                         <span>•</span>
                       )}
                       {item.tripTypeName && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#013E51]/5 text-[#013E51] font-semibold text-[11px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#101C49]/5 text-[#101C49] font-semibold text-[11px]">
                           {item.tripTypeName}
                         </span>
                       )}
@@ -151,11 +154,10 @@ export default function TripsTable({
                   <td className="py-4 px-5">
                     <div className="flex flex-col gap-1">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider w-fit ${
-                          item.categoryName?.toLowerCase() === "private"
-                            ? "bg-[#E8B34A]/15 text-[#976D17] border border-[#E8B34A]/30"
-                            : "bg-blue-50 text-blue-800 border border-blue-200"
-                        }`}
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider w-fit ${item.categoryName?.toLowerCase() === "private"
+                          ? "bg-[#FDE61A]/15 text-[#976D17] border border-[#FDE61A]/30"
+                          : "bg-blue-50 text-blue-800 border border-blue-200"
+                          }`}
                       >
                         {item.categoryName?.toLowerCase() === "private"
                           ? "Private"
@@ -179,7 +181,7 @@ export default function TripsTable({
                   <td className="py-4 px-5">
                     {Number(item.adultPrice) <= 0 ? (
                       <div className="space-y-1">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#E8B34A]/15 text-[#976D17] border border-[#E8B34A]/30">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FDE61A]/15 text-[#976D17] border border-[#FDE61A]/30">
                           Price on contact
                         </span>
                         {item.categoryName?.toLowerCase() === "private" && (
@@ -190,7 +192,7 @@ export default function TripsTable({
                       </div>
                     ) : item.categoryName?.toLowerCase() === "private" ? (
                       <div className="text-xs space-y-0.5">
-                        <div className="font-bold text-[#013E51]">
+                        <div className="font-bold text-[#101C49]">
                           Adult: €{item.adultPrice} + Transfer
                         </div>
                         <div className="text-gray-500 text-[11px]">
@@ -199,7 +201,7 @@ export default function TripsTable({
                       </div>
                     ) : (
                       <div className="text-xs space-y-0.5">
-                        <div className="font-bold text-[#013E51]">
+                        <div className="font-bold text-[#101C49]">
                           Adult: €{item.adultPrice}
                         </div>
                         <div className="text-gray-500 text-[11px]">
@@ -229,11 +231,21 @@ export default function TripsTable({
                     <div className="flex items-center justify-end gap-1">
                       <button
                         type="button"
+                        onClick={() => onManageFaqs(item)}
+                        title="Manage Trip FAQs"
+                        className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#101C49] bg-[#FAF7F2] hover:bg-[#FDE61A]/25 transition cursor-pointer"
+                      >
+                        <FiHelpCircle className="w-4 h-4" />
+                        <span>FAQs</span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => onManageServices(item)}
                         title="Manage Excursion Services"
-                        className="p-2 rounded-xl text-[#013E51] bg-[#FAF7F2] hover:bg-[#E8B34A]/25 transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] bg-[#FAF7F2] hover:bg-[#FDE61A]/25 transition cursor-pointer"
                       >
-                        <FiLayers className="w-4 h-4 text-[#013E51]" />
+                        <FiLayers className="w-4 h-4 text-[#101C49]" />
                       </button>
 
                       {item.categoryName?.toLowerCase() === "private" && onManagePrivateTransfers && (
@@ -241,7 +253,7 @@ export default function TripsTable({
                           type="button"
                           onClick={() => onManagePrivateTransfers(item)}
                           title="Manage Private Vehicle Transfer Pricing"
-                          className="p-2 rounded-xl text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-[#E8B34A] transition cursor-pointer"
+                          className="p-2 rounded-xl text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-[#FDE61A] transition cursor-pointer"
                         >
                           <FaCar className="w-4 h-4" />
                         </button>
@@ -251,7 +263,7 @@ export default function TripsTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         title="Edit Excursion Details"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
@@ -260,7 +272,7 @@ export default function TripsTable({
                         type="button"
                         onClick={() => onManageImages(item)}
                         title="Manage Gallery Images"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#013E51] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#101C49] transition cursor-pointer"
                       >
                         <FiImage className="w-4 h-4" />
                       </button>
@@ -273,11 +285,10 @@ export default function TripsTable({
                             ? "Deactivate Excursion"
                             : "Reactivate Excursion"
                         }
-                        className={`p-2 rounded-xl transition cursor-pointer ${
-                          item.isActive
-                            ? "text-amber-600 hover:bg-amber-50"
-                            : "text-emerald-600 hover:bg-emerald-50"
-                        }`}
+                        className={`p-2 rounded-xl transition cursor-pointer ${item.isActive
+                          ? "text-amber-600 hover:bg-amber-50"
+                          : "text-emerald-600 hover:bg-emerald-50"
+                          }`}
                       >
                         <FiPower className="w-4 h-4" />
                       </button>

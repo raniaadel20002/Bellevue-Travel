@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import { FiShoppingCart, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
@@ -59,30 +60,46 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldReduce = useReducedMotion();
 
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   useModalDismiss({
     isOpen: isMobileMenuOpen,
     onClose: () => setIsMobileMenuOpen(false),
   });
 
   const navLinks = [
-    { key: "home", label: dict.nav.home, href: `/${locale}` },
-    { key: "trips", label: dict.nav.trips, href: `/${locale}/trips` },
-    { key: "destinations", label: dict.nav.destinations, href: `/${locale}/destinations` },
-    { key: "divingCourses", label: dict.nav.divingCourses, href: `/${locale}/diving-courses` },
-    { key: "accommodation", label: dict.nav.accommodation, href: `/${locale}/accommodation` },
-    { key: "transfers", label: dict.nav.transfers, href: `/${locale}/transfers` },
-    { key: "flights", label: dict.nav.flights, href: `/${locale}/flights` },
+    { key: "home", label: dict.nav.home || "Home", href: `/${locale}` },
+    { key: "trips", label: dict.nav.trips || "Trips", href: `/${locale}/trips` },
+    { key: "destinations", label: dict.nav.destinations || "Destinations", href: `/${locale}/destinations` },
+    { key: "divingCourses", label: dict.nav.divingCourses || "Diving Courses", href: `/${locale}/diving-courses` },
+    { key: "accommodation", label: dict.nav.accommodation || "Accommodation", href: `/${locale}/accommodation` },
+    { key: "transfers", label: dict.nav.transfers || "Transfers", href: `/${locale}/transfers` },
+    { key: "flights", label: dict.nav.flights || "Flights", href: `/${locale}/flights` }
   ];
 
-  const aboutDropdownItems = [
-    { label: dict.nav.aboutUs, href: `/${locale}/about` },
-    { label: dict.nav.contactUs, href: `/${locale}/contact` },
-  ];
-
-  const isHomeActive = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const isHomeActive = pathname === `/${locale}` || pathname === `/${locale}/` || pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.05)]">
+    <header
+      className={`z-50 w-full transition-all duration-300 ${isHomeActive
+        ? `fixed top-0 left-0 right-0 ${!isScrolled
+          ? "bg-transparent border-none shadow-none"
+          : "bg-white border-b border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.05)]"
+        }`
+        : "sticky top-0 bg-white border-b border-[#888888]/20 shadow-[0px_2px_12px_0px_rgba(0,0,0,0.05)]"
+        }`}
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-20 sm:h-24 flex items-center justify-between">
         {/* Brand Logo */}
         <motion.div
@@ -90,32 +107,24 @@ export default function Navbar() {
           initial="hidden"
           animate="visible"
         >
-          <Link href={`/${locale}`} className="flex items-center gap-2.5 sm:gap-3.5 group">
+          <Link href={`/${locale}`} className="flex items-center gap-2.5 sm:gap-3 group outline-none focus:outline-none focus-visible:outline-none">
             <div className="shrink-0 flex items-center justify-center">
-              <svg
-                width="32"
-                height="28"
-                viewBox="0 0 36 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="sm:w-9 sm:h-8 drop-shadow-xs"
-              >
-                <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-              </svg>
+              <Image
+                src="/home/hero/logo.svg"
+                alt="Bellevue Travel"
+                width={36}
+                height={36}
+                className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+              />
             </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#013E51] uppercase transition-colors group-hover:text-[#024f67]">
-                Egypt Travel
-              </span>
-              <span className="font-[family-name:var(--font-lato)] text-[9px] sm:text-[10px] font-semibold tracking-[0.32em] text-[#E8B34A] uppercase -mt-0.5">
-                Swiss
-              </span>
-            </div>
+            <span className="font-heading italic text-xl sm:text-2xl font-bold tracking-tight text-[#101C49] transition-colors">
+              Bellevue Travel
+            </span>
           </Link>
         </motion.div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-7 2xl:gap-8 font-[family-name:var(--font-lato)] text-[15px]">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 2xl:gap-8 font-sans text-sm xl:text-[15px]">
           {navLinks.map((link, i) => {
             const isActive =
               link.key === "home"
@@ -132,84 +141,40 @@ export default function Navbar() {
               >
                 <Link
                   href={link.href}
-                  className={`transition-colors whitespace-nowrap ${
-                    isActive
-                      ? "text-[#E8B34A] font-semibold"
-                      : "text-[#013E51] font-medium hover:text-[#E8B34A]"
-                  }`}
+                  className={`transition-colors whitespace-nowrap ${isActive
+                    ? "text-[#FDE61A] font-bold"
+                    : "text-[#101C49] font-semibold hover:text-[#FDE61A]"
+                    }`}
                 >
                   {link.label}
                 </Link>
               </motion.div>
             );
           })}
-
-          {/* About Dropdown */}
-          <motion.div
-            custom={navLinks.length}
-            variants={shouldReduce ? undefined : navLinkVariants}
-            initial="hidden"
-            animate="visible"
-            className="relative"
-            onMouseEnter={() => setIsAboutOpen(true)}
-            onMouseLeave={() => setIsAboutOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setIsAboutOpen(!isAboutOpen)}
-              className="flex items-center gap-1.5 text-[#013E51] font-medium hover:text-[#E8B34A] transition-colors whitespace-nowrap py-2"
-            >
-              <span>{dict.nav.about}</span>
-              <FiChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  isAboutOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {isAboutOpen && (
-                <motion.div
-                  key="about-dropdown"
-                  variants={shouldReduce ? undefined : dropdownVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                  className="absolute left-0 top-full pt-1 z-50"
-                >
-                  <div className="w-44 bg-white rounded-xl border border-[#888888]/20 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.1)] py-2">
-                    {aboutDropdownItems.map((item) => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        onClick={() => setIsAboutOpen(false)}
-                        className="block px-4 py-2 text-sm text-[#013E51] hover:text-[#E8B34A] hover:bg-[#F7EDE1]/30 transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
         </nav>
 
         {/* Right CTA Actions */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
-          <LanguageSwitcher />
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <LanguageSwitcher variant="circle" />
 
           <Link
             href={`/${locale}/cart`}
             aria-label={dict.nav.cartAriaLabel}
-            className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#F7EDE1] flex items-center justify-center text-[#013E51] hover:bg-[#ebd9c7] transition-colors shadow-xs"
+            className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAF0FC] flex items-center justify-center text-[#101C49] hover:bg-[#F7F8FC] transition-colors shadow-xs"
           >
             <FiShoppingCart className="w-5 h-5" />
             {hasHydrated && cartItems.length > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#013E51] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-xs">
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#101C49] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-xs font-sans">
                 {cartItems.length > 99 ? "99+" : cartItems.length}
               </span>
             )}
+          </Link>
+
+          <Link
+            href={`/${locale}/contact`}
+            className="hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1A3399] hover:bg-[#1A3399] text-white text-sm font-semibold font-sans transition-colors shadow-xs cursor-pointer"
+          >
+            contact us
           </Link>
 
           <button
@@ -220,7 +185,7 @@ export default function Navbar() {
                 ? dict.nav.menuCloseAriaLabel
                 : dict.nav.menuOpenAriaLabel
             }
-            className="xl:hidden w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#F7EDE1] flex items-center justify-center text-[#013E51] hover:bg-[#ebd9c7] transition-colors shadow-xs cursor-pointer"
+            className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center text-[#101C49] hover:bg-[#F7F8FC] transition-colors shadow-xs cursor-pointer"
           >
             {isMobileMenuOpen ? (
               <FiX className="w-5 h-5" />
@@ -238,7 +203,7 @@ export default function Navbar() {
         pathname={pathname}
         dict={dict}
         navLinks={navLinks}
-        aboutDropdownItems={aboutDropdownItems}
+        aboutDropdownItems={[]}
         onClose={() => setIsMobileMenuOpen(false)}
       />
     </header>

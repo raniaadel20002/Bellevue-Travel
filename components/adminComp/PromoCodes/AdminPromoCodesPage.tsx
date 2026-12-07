@@ -56,9 +56,9 @@ export default function AdminPromoCodesPage() {
         <button
           type="button"
           onClick={() => setIsDrawerOpen(true)}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Promo Code</span>
         </button>
       }
@@ -66,43 +66,43 @@ export default function AdminPromoCodesPage() {
       <div className="space-y-6">
         {/* Metric Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-[20px] p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-              <FiTag className="w-5 h-5 text-[#E8B34A]" />
+          <div className="bg-white rounded-[20px] p-4 border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center shrink-0">
+              <FiTag className="w-5 h-5 text-[#FDE61A]" />
             </div>
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                 Filtered Total
               </span>
-              <span className="text-xl font-extrabold text-[#013E51]">
+              <span className="text-xl font-extrabold text-[#101C49]">
                 {stats.total}
               </span>
             </div>
           </div>
 
-          <div className="bg-white rounded-[20px] p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-              <FiUsers className="w-5 h-5 text-[#013E51]" />
+          <div className="bg-white rounded-[20px] p-4 border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center shrink-0">
+              <FiUsers className="w-5 h-5 text-[#101C49]" />
             </div>
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                 General Vouchers
               </span>
-              <span className="text-xl font-extrabold text-[#013E51]">
+              <span className="text-xl font-extrabold text-[#101C49]">
                 {stats.generalCount}
               </span>
             </div>
           </div>
 
-          <div className="bg-white rounded-[20px] p-4 border border-[#013E51]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-              <FiCompass className="w-5 h-5 text-[#013E51]" />
+          <div className="bg-white rounded-[20px] p-4 border border-[#101C49]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center shrink-0">
+              <FiCompass className="w-5 h-5 text-[#101C49]" />
             </div>
             <div>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                 Trip-Specific Codes
               </span>
-              <span className="text-xl font-extrabold text-[#013E51]">
+              <span className="text-xl font-extrabold text-[#101C49]">
                 {stats.tripSpecificCount}
               </span>
             </div>
@@ -110,14 +110,14 @@ export default function AdminPromoCodesPage() {
         </div>
 
         {/* Search & Tabs */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="relative w-full sm:w-80">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search code, trip title, or creator..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
             />
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -128,11 +128,10 @@ export default function AdminPromoCodesPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                  activeTab === tab.id
-                    ? "bg-[#013E51] text-white"
-                    : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeTab === tab.id
+                  ? "bg-[#101C49] text-white"
+                  : "text-[#101C49]/70 hover:bg-[#FAF7F2]"
+                  }`}
               >
                 {tab.label}
               </button>

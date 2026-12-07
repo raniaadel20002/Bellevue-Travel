@@ -108,11 +108,11 @@ export default function CourseImageViewerModal({
         className="w-full flex items-center justify-between px-4 sm:px-8 py-4 z-20 text-white"
       >
         <div className="flex items-center gap-3">
-          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-semibold tracking-wider px-3 py-1 rounded-full bg-white/15 text-white/90">
+          <span className="font-sans text-xs sm:text-sm font-semibold tracking-wider px-3 py-1 rounded-full bg-white/15 text-white/90">
             {currentIndex + 1} / {images.length}
           </span>
           {courseName && (
-            <span className="hidden sm:inline font-[family-name:var(--font-cormorant)] text-lg text-white/90 font-medium truncate max-w-md">
+            <span className="hidden sm:inline font-heading text-lg text-white/90 font-medium truncate max-w-md">
               {courseName}
             </span>
           )}
@@ -185,11 +185,10 @@ export default function CourseImageViewerModal({
                 key={idx}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
-                className={`relative w-14 h-11 sm:w-20 sm:h-14 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                  currentIndex === idx
-                    ? "border-[#E8B34A] scale-105 shadow-md shadow-black/50"
-                    : "border-transparent opacity-60 hover:opacity-100"
-                }`}
+                className={`relative w-14 h-11 sm:w-20 sm:h-14 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${currentIndex === idx
+                  ? "border-[#FDE61A] scale-105 shadow-md shadow-black/50"
+                  : "border-transparent opacity-60 hover:opacity-100"
+                  }`}
                 aria-label={`Jump to photo ${idx + 1}`}
               >
                 <Image

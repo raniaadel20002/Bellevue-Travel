@@ -90,15 +90,15 @@ export default function DivingCourseFacilitiesEditor({
   const renderPresetIcon = (key: string) => {
     switch (key) {
       case "duration":
-        return <FiClock className="w-3.5 h-3.5 text-[#013E51]" />;
+        return <FiClock className="w-3.5 h-3.5 text-[#101C49]" />;
       case "depth":
-        return <FiCompass className="w-3.5 h-3.5 text-[#013E51]" />;
+        return <FiCompass className="w-3.5 h-3.5 text-[#101C49]" />;
       case "certification":
-        return <FiAward className="w-3.5 h-3.5 text-[#013E51]" />;
+        return <FiAward className="w-3.5 h-3.5 text-[#101C49]" />;
       case "dives":
-        return <FiCheckCircle className="w-3.5 h-3.5 text-[#013E51]" />;
+        return <FiCheckCircle className="w-3.5 h-3.5 text-[#101C49]" />;
       default:
-        return <FiPlus className="w-3.5 h-3.5 text-[#013E51]" />;
+        return <FiPlus className="w-3.5 h-3.5 text-[#101C49]" />;
     }
   };
 
@@ -106,7 +106,7 @@ export default function DivingCourseFacilitiesEditor({
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+          <label className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
             Course Highlights & Facilities ({facilities.length})
           </label>
           <span className="text-[11px] text-[#888888]">
@@ -117,7 +117,7 @@ export default function DivingCourseFacilitiesEditor({
           <button
             type="button"
             onClick={handleApplyAllPresets}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#101C49]/20 bg-[#FAF7F2] text-xs font-bold text-[#101C49] hover:bg-[#101C49] hover:text-white transition cursor-pointer"
           >
             <FiLayers className="w-3.5 h-3.5" />
             <span>Apply 4 Key Highlights</span>
@@ -125,7 +125,7 @@ export default function DivingCourseFacilitiesEditor({
           <button
             type="button"
             onClick={handleAddCustom}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#101C49]/20 bg-[#FAF7F2] text-xs font-bold text-[#101C49] hover:bg-[#101C49] hover:text-white transition cursor-pointer"
           >
             <FiPlus className="w-3.5 h-3.5" />
             <span>Add Custom</span>
@@ -135,7 +135,7 @@ export default function DivingCourseFacilitiesEditor({
 
       {/* Quick Add Presets Bar */}
       <div className="p-3 rounded-xl bg-[#FAF7F2]/60 border border-gray-200 space-y-2">
-        <span className="text-[11px] font-bold text-[#013E51] uppercase tracking-wider block">
+        <span className="text-[11px] font-bold text-[#101C49] uppercase tracking-wider block">
           Quick Preset Highlights
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -151,11 +151,10 @@ export default function DivingCourseFacilitiesEditor({
                 key={preset.key}
                 type="button"
                 onClick={() => handleAddPreset(preset)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                  isAlreadyAdded
-                    ? "bg-white/80 border-gray-200 text-gray-500 hover:border-[#013E51]"
-                    : "bg-white border-[#013E51]/30 text-[#013E51] hover:bg-[#013E51] hover:text-white shadow-2xs"
-                }`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${isAlreadyAdded
+                  ? "bg-white/80 border-gray-200 text-gray-500 hover:border-[#101C49]"
+                  : "bg-white border-[#101C49]/30 text-[#101C49] hover:bg-[#101C49] hover:text-white shadow-2xs"
+                  }`}
               >
                 {renderPresetIcon(preset.key)}
                 <span>+ {preset.label}</span>
@@ -178,9 +177,9 @@ export default function DivingCourseFacilitiesEditor({
           <button
             type="button"
             onClick={handleApplyAllPresets}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#101C49]/90 transition cursor-pointer"
           >
-            <FiLayers className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <FiLayers className="w-3.5 h-3.5 text-[#FDE61A]" />
             <span>Add Duration, Max Depth, Certification & Required Dives</span>
           </button>
         </div>

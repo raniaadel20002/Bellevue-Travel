@@ -112,28 +112,28 @@ export default function AdminServicesPage() {
         <button
           type="button"
           onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Service</span>
         </button>
       }
     >
       <div className="space-y-6">
         {/* Search & Stats Bar */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="relative w-full sm:max-w-md">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search services by title, description, or ID..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
             />
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
 
-          <div className="text-xs font-semibold text-[#013E51] bg-[#FAF7F2] px-3.5 py-2 rounded-xl border border-[#013E51]/10 self-start sm:self-auto">
+          <div className="text-xs font-semibold text-[#101C49] bg-[#FAF7F2] px-3.5 py-2 rounded-xl border border-[#101C49]/10 self-start sm:self-auto">
             Total Services: <span className="font-bold">{services.length}</span>
           </div>
         </div>

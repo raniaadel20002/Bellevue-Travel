@@ -32,16 +32,16 @@ export default function ConfirmDeleteDialog({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101C49]/40 backdrop-blur-xs transition-opacity"
     >
-      <div className="relative bg-white rounded-[24px] sm:rounded-[28px] shadow-2xl w-full max-w-md p-6 sm:p-7 border border-[#013E51]/10 text-center flex flex-col items-center">
+      <div className="relative bg-white rounded-[24px] sm:rounded-[28px] shadow-2xl w-full max-w-md p-6 sm:p-7 border border-[#101C49]/10 text-center flex flex-col items-center">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           disabled={isPending}
           aria-label="Close dialog"
-          className="absolute top-4 right-4 p-1.5 rounded-xl text-[#013E51]/60 hover:text-[#013E51] hover:bg-gray-100 cursor-pointer transition disabled:opacity-50"
+          className="absolute top-4 right-4 p-1.5 rounded-xl text-[#101C49]/60 hover:text-[#101C49] hover:bg-gray-100 cursor-pointer transition disabled:opacity-50"
         >
           <FiX className="w-4 h-4" />
         </button>
@@ -52,10 +52,10 @@ export default function ConfirmDeleteDialog({
         </div>
 
         {/* Heading & Description */}
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+        <h3 className="font-heading text-2xl sm:text-[26px] font-bold text-[#101C49] leading-tight">
           {title}
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-2 mb-6 max-w-sm leading-relaxed">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] mt-2 mb-6 max-w-sm leading-relaxed">
           {description}
         </p>
 
@@ -65,7 +65,7 @@ export default function ConfirmDeleteDialog({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#013E51] border border-[#013E51]/15 hover:bg-gray-100 transition cursor-pointer disabled:opacity-50"
+            className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#101C49] border border-[#101C49]/15 hover:bg-gray-100 transition cursor-pointer disabled:opacity-50"
           >
             {cancelLabel}
           </button>

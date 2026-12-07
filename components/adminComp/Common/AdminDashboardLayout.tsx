@@ -53,7 +53,7 @@ export default function AdminDashboardLayout({
         isPersistent: true,
       }}
     >
-      <div className="h-screen h-dvh bg-[#FAF7F2] flex overflow-hidden">
+      <div className="h-screen h-dvh bg-[#F7F8FC] font-sans flex overflow-hidden">
         {/* 1. Persistent Left Sidebar Navigation - stays mounted during dashboard navigation */}
         <AdminSidebar
           isOpen={sidebarOpen}

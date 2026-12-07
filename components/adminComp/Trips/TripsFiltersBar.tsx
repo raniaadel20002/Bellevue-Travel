@@ -40,7 +40,7 @@ export default function TripsFiltersBar({
   hasActiveFilters,
 }: TripsFiltersBarProps) {
   return (
-    <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 space-y-4">
+    <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 space-y-4">
       {/* Search and Status Pills */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative w-full md:max-w-md">
@@ -49,7 +49,7 @@ export default function TripsFiltersBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by title, marker ID, or city..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
           />
           <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
@@ -58,11 +58,10 @@ export default function TripsFiltersBar({
           <button
             type="button"
             onClick={() => onStatusChange("all")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${
-              statusFilter === "all"
-                ? "bg-[#013E51] text-white shadow-xs"
-                : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
-            }`}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${statusFilter === "all"
+                ? "bg-[#101C49] text-white shadow-xs"
+                : "bg-[#FAF7F2] text-[#101C49] hover:bg-gray-200/60"
+              }`}
           >
             <span>All</span>
             <span className="text-[11px] opacity-80">({counts.all})</span>
@@ -71,11 +70,10 @@ export default function TripsFiltersBar({
           <button
             type="button"
             onClick={() => onStatusChange("active")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${
-              statusFilter === "active"
-                ? "bg-[#013E51] text-white shadow-xs"
-                : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
-            }`}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${statusFilter === "active"
+                ? "bg-[#101C49] text-white shadow-xs"
+                : "bg-[#FAF7F2] text-[#101C49] hover:bg-gray-200/60"
+              }`}
           >
             <span>Active</span>
             <span className="text-[11px] opacity-80">({counts.active})</span>
@@ -84,11 +82,10 @@ export default function TripsFiltersBar({
           <button
             type="button"
             onClick={() => onStatusChange("deactivated")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${
-              statusFilter === "deactivated"
-                ? "bg-[#013E51] text-white shadow-xs"
-                : "bg-[#FAF7F2] text-[#013E51] hover:bg-gray-200/60"
-            }`}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${statusFilter === "deactivated"
+                ? "bg-[#101C49] text-white shadow-xs"
+                : "bg-[#FAF7F2] text-[#101C49] hover:bg-gray-200/60"
+              }`}
           >
             <span>Deactivated</span>
             <span className="text-[11px] opacity-80">({counts.deactivated})</span>
@@ -106,7 +103,7 @@ export default function TripsFiltersBar({
               e.target.value === "all" ? "all" : Number(e.target.value)
             )
           }
-          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 cursor-pointer"
+          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 cursor-pointer"
         >
           <option value="all">All Destinations</option>
           {destinations.map((d) => (
@@ -122,7 +119,7 @@ export default function TripsFiltersBar({
           onChange={(e) =>
             onTypeChange(e.target.value === "all" ? "all" : Number(e.target.value))
           }
-          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 cursor-pointer"
+          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 cursor-pointer"
         >
           <option value="all">All Trip Types</option>
           {tripTypes.map((t) => (
@@ -140,7 +137,7 @@ export default function TripsFiltersBar({
               e.target.value === "all" ? "all" : Number(e.target.value)
             )
           }
-          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 cursor-pointer"
+          className="px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/60 text-xs font-semibold text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 cursor-pointer"
         >
           <option value="all">All Categories</option>
           <option value="0">Groups</option>

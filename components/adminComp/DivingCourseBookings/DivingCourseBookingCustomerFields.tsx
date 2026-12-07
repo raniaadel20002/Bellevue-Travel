@@ -24,8 +24,8 @@ export default function DivingCourseBookingCustomerFields({
   setRoomNo,
 }: DivingCourseBookingCustomerFieldsProps) {
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+    <div className="space-y-3 font-sans">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
         Customer & Stay Information
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -39,7 +39,7 @@ export default function DivingCourseBookingCustomerFields({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Customer full name"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -52,7 +52,7 @@ export default function DivingCourseBookingCustomerFields({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="customer@example.com"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -65,7 +65,7 @@ export default function DivingCourseBookingCustomerFields({
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\s+/g, ""))}
             placeholder="+20123456789"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -78,7 +78,7 @@ export default function DivingCourseBookingCustomerFields({
             value={hotelName}
             onChange={(e) => setHotelName(e.target.value)}
             placeholder="e.g. Steigenberger Resort"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
         <div>
@@ -91,7 +91,7 @@ export default function DivingCourseBookingCustomerFields({
             value={roomNo}
             onChange={(e) => setRoomNo(e.target.value)}
             placeholder="e.g. 204"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
       </div>

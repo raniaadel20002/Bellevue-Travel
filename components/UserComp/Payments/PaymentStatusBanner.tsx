@@ -27,7 +27,7 @@ export default function PaymentStatusBanner({
   return (
     <div
       role="alert"
-      className={`p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-[family-name:var(--font-lato)] ${styles}`}
+      className={`p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans ${styles}`}
     >
       <div className="flex items-start gap-2.5">
         <FiAlertCircle className={`w-4 h-4 shrink-0 mt-0.5 ${iconColor}`} />

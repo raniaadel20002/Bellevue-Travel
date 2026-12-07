@@ -18,6 +18,7 @@ interface CourseReviewsSectionProps {
   courseId: string;
   t: {
     reviewsHeading: string;
+    reviewsSubtitle?: string;
     basedOn: string;
     writeReview: string;
     noReviewsYet: string;
@@ -56,20 +57,12 @@ export default function CourseReviewsSection({
   const avgRating =
     averageData?.averageRating && averageData.averageRating > 0
       ? averageData.averageRating
-      : totalReviews > 0
-      ? 5
-      : 5;
+      : 0;
 
   // Distribution calculations
   const dist = averageData?.ratingDistribution || {};
   const getPercent = (star: number) => {
-    if (!totalReviews) {
-      if (star === 5) return 86;
-      if (star === 4) return 10;
-      if (star === 3) return 3;
-      if (star === 2) return 1;
-      return 0;
-    }
+    if (!totalReviews) return 0;
     const count = (dist as Record<string, number>)[String(star)] ?? 0;
     return Math.round((count / totalReviews) * 100);
   };
@@ -79,83 +72,85 @@ export default function CourseReviewsSection({
 
   return (
     <section className="mt-12 sm:mt-16">
-      <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#013E51] mb-6 sm:mb-8">
-        {t.reviewsHeading}
-      </h2>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-        {/* Left Rating Overview Card */}
-        <div className="lg:col-span-4 bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0]">
-          <div className="mb-4">
-            <p className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl font-extrabold text-[#013E51]">
-              {avgRating.toFixed(1)}{" "}
-              <span className="text-xl sm:text-2xl font-normal text-[#013E51]/50">
-                / 5
-              </span>
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#101C49]">
+            {t.reviewsHeading}
+          </h2>
+          {t.reviewsSubtitle && (
+            <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-1">
+              {t.reviewsSubtitle}
             </p>
-            <div className="flex items-center gap-1 mt-2">
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="px-5 py-2.5 rounded-xl bg-white border border-[#DCE5F9] hover:border-[#101C49] text-[#101C49] font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
+        >
+          {t.writeReview}
+        </button>
+      </div>
+
+      <div className="space-y-6">
+        {/* Rating Overview Card */}
+        <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 shadow-[0_4px_20px_rgba(16,28,73,0.04)] border border-[#DCE5F9] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-3 rounded-[20px] bg-[#EEF2FC] border border-[#DCE5F9] p-6 text-center">
+            <p className="font-heading text-4xl sm:text-5xl font-extrabold text-[#101C49]">
+              {avgRating.toFixed(1)}
+            </p>
+            <div className="flex items-center justify-center gap-1 mt-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <FiStar
                   key={star}
-                  className="w-4 h-4 fill-[#E8B34A] text-[#E8B34A]"
+                  className="w-4 h-4 fill-[#FDE61A] text-[#FDE61A]"
                 />
               ))}
             </div>
-            <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/60 mt-1.5">
-              {t.basedOn.replace("{count}", String(totalReviews || "2,400+"))}
+            <p className="font-sans text-xs text-[#5B6580] mt-2">
+              {t.basedOn.replace("{count}", String(totalReviews || 0))}
             </p>
           </div>
 
-          {/* Star Breakdown Bars */}
-          <div className="border-t border-slate-100 pt-5 space-y-2.5 mb-6">
+          <div className="lg:col-span-9 space-y-2.5">
             {[5, 4, 3, 2, 1].map((star) => {
               const pct = getPercent(star);
+              const rawCount = (dist as Record<string, number>)[String(star)] ?? 0;
               return (
                 <div key={star} className="flex items-center gap-3 text-xs">
-                  <span className="font-semibold text-[#013E51] w-4">{star}</span>
-                  <FiStar className="w-3 h-3 fill-[#E8B34A] text-[#E8B34A]" />
-                  <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <span className="font-bold text-[#101C49] w-4">{star}</span>
+                  <div className="flex-1 h-2 rounded-full bg-[#EAF0FC] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#E8B34A]"
+                      className="h-full rounded-full bg-[#101C49]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-[#013E51]/60 text-[11px] w-8 text-right">
-                    {pct}%
+                  <span className="text-[#5B6580] text-[11px] w-10 text-right">
+                    {totalReviews > 0 ? rawCount : `${pct}%`}
                   </span>
                 </div>
               );
             })}
           </div>
-
-          {/* Write a Review Button */}
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="w-full py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>{t.writeReview}</span>
-            <FiArrowRight className="w-4 h-4" />
-          </button>
         </div>
 
-        {/* Right Reviews Display Cards */}
-        <div className="lg:col-span-8 space-y-5">
+        {/* Reviews Cards */}
+        <div>
           {reviews.length === 0 ? (
-            <div className="bg-white rounded-[24px] sm:rounded-[32px] p-8 sm:p-12 text-center shadow-sm border border-[#E5DDD0] space-y-4">
-              <div className="w-14 h-14 rounded-full bg-[#FAF7F2] text-[#013E51] mx-auto flex items-center justify-center">
-                <FiMessageSquare className="w-7 h-7 text-[#E8B34A]" />
+            <div className="bg-white rounded-[24px] p-8 sm:p-10 text-center border border-[#DCE5F9] shadow-[0_4px_20px_rgba(16,28,73,0.04)] space-y-4">
+              <div className="w-12 h-12 rounded-full bg-[#EAF0FC] text-[#101C49] mx-auto flex items-center justify-center">
+                <FiMessageSquare className="w-6 h-6 text-[#101C49]" />
               </div>
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+              <h3 className="font-heading text-xl font-bold text-[#101C49]">
                 {t.noReviewsYet}
               </h3>
-              <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/70 max-w-md mx-auto">
+              <p className="font-sans text-xs sm:text-sm text-[#5B6580] max-w-md mx-auto">
                 {t.beFirstReview}
               </p>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E8B34A] hover:bg-[#d99f33] text-[#013E51] font-semibold text-xs uppercase tracking-wider transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101C49] hover:bg-[#1A3399] text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
                 <span>{t.writeFirstReview}</span>
                 <FiArrowRight className="w-3.5 h-3.5" />
@@ -163,81 +158,53 @@ export default function CourseReviewsSection({
             </div>
           ) : (
             <>
-              {/* Featured Quote Card */}
-              {featuredReview && (
-                <div className="bg-white rounded-[24px] sm:rounded-[30px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0]">
-                  <span className="font-[family-name:var(--font-cormorant)] text-5xl leading-none text-[#013E51]/30 select-none block mb-2">
-                    &ldquo;
-                  </span>
-                  <p className="font-[family-name:var(--font-lato)] italic text-sm sm:text-base text-[#013E51] leading-relaxed mb-5">
-                    {featuredReview.comment}
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#013E51] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                      {(featuredReview.name || "Diver")
-                        .slice(0, 2)
-                        .toUpperCase()}
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-[#013E51]">
-                        {featuredReview.name}
-                      </p>
-                      {featuredReview.reviewDate && (
-                        <p className="text-[11px] text-[#013E51]/50">
-                          {new Date(featuredReview.reviewDate).toLocaleDateString()}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Smaller Review Cards (2 Cols) */}
-              {gridReviews.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {gridReviews.map((rev) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[featuredReview, ...gridReviews]
+                  .filter(Boolean)
+                  .map((rev, idx) => {
+                    const avatarCls =
+                      idx % 3 === 2
+                        ? "bg-[#FDE61A] text-[#101C49]"
+                        : idx % 3 === 1
+                          ? "bg-[#101C49] text-white"
+                          : "bg-[#1A3399] text-white";
+                    return (
                     <div
-                      key={rev.id}
-                      className="bg-white rounded-[20px] p-5 sm:p-6 shadow-sm border border-[#E5DDD0] flex flex-col justify-between"
+                      key={rev!.id}
+                      className="bg-[#F0F4FC] rounded-[20px] p-5 border border-[#DCE5F9] flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center gap-1 mb-2">
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <FiStar
-                              key={s}
-                              className={`w-3.5 h-3.5 ${
-                                s <= rev.rating
-                                  ? "fill-[#E8B34A] text-[#E8B34A]"
-                                  : "text-slate-200"
-                              }`}
-                            />
-                          ))}
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${avatarCls}`}>
+                            {(rev!.name || "D").slice(0, 2).toUpperCase()}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-[#101C49] truncate">
+                              {rev!.name}
+                            </p>
+                            {rev!.reviewDate && (
+                              <p className="text-[11px] text-[#5B6580]">
+                                {new Date(rev!.reviewDate).toLocaleDateString()}
+                              </p>
+                            )}
+                          </div>
                         </div>
-                        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/80 leading-relaxed mb-4 line-clamp-3">
-                          {rev.comment}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-                        <div className="w-8 h-8 rounded-full bg-[#013E51]/10 text-[#013E51] flex items-center justify-center text-xs font-bold shrink-0">
-                          {(rev.name || "D").slice(0, 2).toUpperCase()}
-                        </div>
-                        <p className="text-xs font-bold text-[#013E51] truncate">
-                          {rev.name}
+                        <p className="font-sans text-xs text-[#5B6580] leading-relaxed line-clamp-4">
+                          {rev!.comment}
                         </p>
                       </div>
                     </div>
-                  ))}
-                </div>
-              )}
+                    );
+                  })}
+              </div>
 
-              {/* Carousel Pagination Controls */}
               {totalReviews > 3 && (
-                <div className="flex items-center justify-between pt-2">
+                <div className="flex items-center justify-between pt-5">
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="w-9 h-9 rounded-full border border-[#013E51]/20 hover:border-[#013E51] disabled:opacity-40 flex items-center justify-center text-[#013E51] transition-colors"
+                    className="w-9 h-9 rounded-full border border-[#DCE5F9] hover:border-[#101C49] disabled:opacity-40 flex items-center justify-center text-[#101C49] transition-colors cursor-pointer"
                   >
                     <FiChevronLeft className="w-4 h-4" />
                   </button>
@@ -248,11 +215,10 @@ export default function CourseReviewsSection({
                     }).map((_, idx) => (
                       <span
                         key={idx}
-                        className={`w-2 h-2 rounded-full transition-all ${
-                          idx + 1 === page
-                            ? "w-5 bg-[#013E51]"
-                            : "bg-[#013E51]/20"
-                        }`}
+                        className={`h-2 rounded-full transition-all ${idx + 1 === page
+                          ? "w-5 bg-[#101C49]"
+                          : "w-2 bg-[#DCE5F9]"
+                          }`}
                       />
                     ))}
                   </div>
@@ -261,7 +227,7 @@ export default function CourseReviewsSection({
                     type="button"
                     onClick={() => setPage((p) => p + 1)}
                     disabled={page >= Math.ceil(totalReviews / 3)}
-                    className="w-9 h-9 rounded-full bg-[#013E51] text-white disabled:opacity-40 flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-full bg-[#101C49] text-white disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <FiChevronRight className="w-4 h-4" />
                   </button>

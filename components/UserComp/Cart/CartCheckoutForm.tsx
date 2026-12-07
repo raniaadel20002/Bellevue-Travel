@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { FiLock, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
+import { FiLock, FiCheckCircle, FiAlertCircle, FiCheck } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
@@ -74,7 +74,9 @@ export default function CartCheckoutForm({
     const todayIso = new Date().toISOString().split("T")[0];
     for (const item of items) {
       if (!item.leaveDate || item.leaveDate < todayIso) {
-        return toast.error(`Please select a valid departure date for "${item.name}".`);
+        return toast.error(
+          `Please select a valid departure date for "${item.name}".`
+        );
       }
       if (!isDateAvailableForTrip(item.leaveDate, item.availableDays)) {
         const daysText = getAvailableDaysText(item.availableDays);
@@ -84,7 +86,9 @@ export default function CartCheckoutForm({
         );
       }
       if (item.noAdult < 1) {
-        return toast.error(`At least one adult is required for "${item.name}".`);
+        return toast.error(
+          `At least one adult is required for "${item.name}".`
+        );
       }
     }
 
@@ -184,32 +188,26 @@ export default function CartCheckoutForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)]"
+      className="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-[0px_4px_24px_rgba(16,28,73,0.06)] border border-slate-100 space-y-6 font-sans"
     >
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold text-[#E8B34A] uppercase tracking-wider mb-1">
-          <FiCheckCircle className="w-4 h-4 text-[#E8B34A]" />
-          <span>{t?.checkoutEyebrow || "Final Step"}</span>
-        </div>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDE61A] text-[#101C49] text-[11px] font-bold uppercase tracking-wider mb-3">
+          <FiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
+          <span>{t?.checkoutEyebrow || "FINAL STEP"}</span>
+        </span>
+        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
           {t?.checkoutTitle || "Lead Guest & Hotel Pickup Details"}
         </h2>
-        <p className="text-xs sm:text-sm text-[#013E51]/70 mt-1">
+        <p className="text-xs sm:text-sm text-[#5B6580] mt-1">
           {t?.checkoutDesc ||
-            "We need this information to organize hotel transfers and dispatch your booking voucher."}
+            "We need this information to organize hotel transfers and send your booking voucher."}
         </p>
       </div>
 
-      <CartGuestInputFields
-        formData={formData}
-        onChange={handleChange}
-      />
+      <CartGuestInputFields formData={formData} onChange={handleChange} />
 
-      {/* Embedded Promo Code Field directly in the Form */}
-      <div className="pt-2 border-t border-gray-100">
-        <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block mb-2">
-          {t?.promoCode || "Promo Code"}
-        </label>
+      {/* Embedded Promo Code Field */}
+      <div className="pt-3 border-t border-slate-100">
         <CartPromoCodeSection
           appliedPromo={promoCode}
           onApplyPromo={setPromoCode}
@@ -221,7 +219,9 @@ export default function CartCheckoutForm({
           <div className="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-2">
             <FiAlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <p className="leading-relaxed font-medium">
-              One or more excursions in your cart are set to dates they do not operate. Please choose an operating day above before confirming your booking.
+              One or more excursions in your cart are set to dates they do not
+              operate. Please choose an operating day in your cart before
+              confirming your booking.
             </p>
           </div>
         )}
@@ -235,13 +235,13 @@ export default function CartCheckoutForm({
             items.length === 0 ||
             hasInvalidDateItem
           }
-          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] to-[#D49E35] text-[#013E51] font-bold text-base shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
+          className="w-full py-3.5 px-6 rounded-full bg-[#FDE61A] hover:bg-[#ebd415] text-[#101C49] font-bold text-sm sm:text-base shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
         >
           {createBookingMutation.isPending ||
           initializePaymentMutation.isPending ||
           isRedirecting ? (
             <>
-              <div className="w-5 h-5 border-2 border-[#013E51] border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-[#101C49] border-t-transparent rounded-full animate-spin" />
               <span>
                 {summary.hasOnContactTrip
                   ? "Redirecting to confirmation..."
@@ -250,7 +250,7 @@ export default function CartCheckoutForm({
             </>
           ) : (
             <>
-              <FiCheckCircle className="w-5 h-5 text-[#013E51]" />
+              <FiCheckCircle className="w-5 h-5 text-[#101C49]" />
               <span>
                 {summary.hasOnContactTrip
                   ? `${t?.confirmAndBook || "Confirm & Book"} (${summary.itemCount} ${summary.itemCount === 1 ? "Trip" : "Trips"})`
@@ -262,12 +262,14 @@ export default function CartCheckoutForm({
 
         {summary.hasOnContactTrip && (
           <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-center leading-relaxed font-medium">
-            Booking includes excursions with price available on contact. You can complete your booking now, and our concierge team will confirm the full final price with you via WhatsApp.
+            Booking includes excursions with price available on contact. You can
+            complete your booking now, and our concierge team will confirm the
+            full final price with you via WhatsApp.
           </div>
         )}
 
-        <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#013E51]/70">
-          <FiLock className="w-3.5 h-3.5 text-[#E8B34A]" />
+        <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#5B6580]">
+          <FiLock className="w-3.5 h-3.5 text-[#1A3399]" />
           <span>
             {summary.hasOnContactTrip
               ? t?.noPrepayment ||

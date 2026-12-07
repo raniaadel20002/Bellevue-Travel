@@ -4,7 +4,7 @@ import { ApiResponse } from "@/models/api";
 export type { ApiResponse };
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://touristy.runasp.net";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://belvu.runasp.net";
 
 let activeLanguageResolver: (() => string) | null = null;
 

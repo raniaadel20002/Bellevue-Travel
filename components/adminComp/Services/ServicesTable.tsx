@@ -22,7 +22,7 @@ export default function ServicesTable({
 }: ServicesTableProps) {
   if (isLoading) {
     return (
-      <div className="w-full bg-white rounded-[24px] p-8 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+      <div className="w-full bg-white rounded-[24px] p-8 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-16 bg-gray-50 rounded-xl w-full" />
@@ -35,14 +35,14 @@ export default function ServicesTable({
 
   if (items.length === 0) {
     return (
-      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-3">
-          <FiLayers className="w-7 h-7 text-[#013E51]" />
+      <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] text-center flex flex-col items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mb-3">
+          <FiLayers className="w-7 h-7 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Private Services Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mt-1">
           No services match your search or filter. Create custom add-ons to enhance private excursion packages.
         </p>
       </div>
@@ -50,7 +50,7 @@ export default function ServicesTable({
   }
 
   return (
-    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="w-full bg-white rounded-[24px] sm:rounded-[28px] border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[760px] text-left border-collapse table-auto">
           <thead>
@@ -63,7 +63,7 @@ export default function ServicesTable({
               <th className="py-4 px-5 text-right w-32">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-gray-100 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const primaryImg = item.images?.[0];
               const fullImageUrl = resolveApiImageUrl(primaryImg?.imageUrl);
@@ -74,11 +74,11 @@ export default function ServicesTable({
                   key={item.id}
                   className="hover:bg-[#FAF7F2]/40 transition-colors group"
                 >
-                  <td className="py-4 px-5 font-bold text-[#013E51]">
+                  <td className="py-4 px-5 font-bold text-[#101C49]">
                     #{item.id}
                   </td>
                   <td className="py-4 px-5">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#101C49]/10 shrink-0">
                       {fullImageUrl ? (
                         <Image
                           src={fullImageUrl}
@@ -101,7 +101,7 @@ export default function ServicesTable({
                     </div>
                   </td>
                   <td className="py-4 px-5">
-                    <div className="font-semibold text-[#013E51] text-sm sm:text-base line-clamp-1">
+                    <div className="font-semibold text-[#101C49] text-sm sm:text-base line-clamp-1">
                       {item.name || "(Unnamed Service)"}
                     </div>
                     {item.description && (
@@ -112,7 +112,7 @@ export default function ServicesTable({
                   </td>
                   <td className="py-4 px-5">
                     <div className="text-xs space-y-0.5">
-                      <div className="font-bold text-[#013E51]">
+                      <div className="font-bold text-[#101C49]">
                         Adult: €{item.adultPrice}
                       </div>
                       <div className="text-gray-500 text-[11px]">
@@ -131,7 +131,7 @@ export default function ServicesTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         title="Edit Service"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
@@ -140,7 +140,7 @@ export default function ServicesTable({
                         type="button"
                         onClick={() => onManageImages(item)}
                         title="Manage Gallery Photos"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#013E51] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#101C49] transition cursor-pointer"
                       >
                         <FiImage className="w-4 h-4" />
                       </button>

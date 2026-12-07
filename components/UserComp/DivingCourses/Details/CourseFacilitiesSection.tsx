@@ -51,14 +51,14 @@ export default function CourseFacilitiesSection({
   const sorted = [...facilities].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return (
-    <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#E5DDD0]">
+    <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(16,28,73,0.04)] border border-[#DCE5F9]">
       {/* Section Header */}
       <div className="mb-6 sm:mb-8">
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#013E51] leading-tight mb-2">
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#101C49] leading-tight mb-2">
           {heading}
         </h2>
         {subtitle && (
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#5B6580] leading-relaxed">
             {subtitle}
           </p>
         )}
@@ -73,24 +73,19 @@ export default function CourseFacilitiesSection({
           return (
             <div
               key={item.id || `fac-${idx}`}
-              className="flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-[18px] sm:rounded-[20px] bg-[#FAF7F2] border border-[#013E51]/5 hover:border-[#E8B34A]/30 transition-all duration-300"
+              className="flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-[18px] sm:rounded-[20px] bg-[#F7F8FC] border border-[#DCE5F9] hover:border-[#1A3399]/30 transition-all duration-300"
             >
               {/* Navy Icon Container */}
-              <div className="w-12 h-12 rounded-[14px] bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
-                <Icon className="w-5 h-5 text-[#E8B34A]" />
+              <div className="w-12 h-12 rounded-[12px] bg-[#1A3399] text-white flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5 text-white" />
               </div>
 
               {/* Content Column */}
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-[family-name:var(--font-lato)] text-[11px] font-bold tracking-wider text-[#013E51]/70 bg-white px-2 py-0.5 rounded-md border border-[#013E51]/10">
-                    {stepNumber}
-                  </span>
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-base sm:text-lg lg:text-xl font-bold text-[#013E51] truncate">
-                    {item.name}
-                  </h3>
-                </div>
-                <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
+                <h3 className="font-heading text-base sm:text-lg lg:text-xl font-bold text-[#101C49] truncate mb-0.5">
+                  {item.name}
+                </h3>
+                <p className="font-sans text-xs sm:text-sm text-[#5B6580] leading-relaxed">
                   {item.values}
                 </p>
               </div>

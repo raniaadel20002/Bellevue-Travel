@@ -1,7 +1,6 @@
 "use client";
 
-import { FiShield, FiLoader, FiCheck, FiSend } from "react-icons/fi";
-import { FaExchangeAlt } from "react-icons/fa";
+import { FiArrowRight, FiLoader, FiSend } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { TransferPreviewPricing } from "@/models/transferBooking";
 
@@ -40,166 +39,173 @@ export default function TransferBookingSummary({
 }: TransferBookingSummaryProps) {
   const { dictionary: dict } = useLocale();
   const t = dict.transfers.summary;
+  const tr = dict.transfers as unknown as Record<string, string>;
 
   const totalPassengers = adults + childrenCount;
   const finalPrice = pricing?.finalPrice ?? 0;
-  const hasLivePrice = typeof pricing?.finalPrice === "number" && pricing.finalPrice > 0;
+
+  const hasLivePrice =
+    typeof pricing?.finalPrice === "number" && pricing.finalPrice > 0;
+
   const hasRoute = Boolean(fromName && toName);
 
   return (
-    <div className="w-full bg-[#013E51] text-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-7 shadow-xl border border-[#E8B34A]/20 space-y-5">
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-white pb-3 mb-2 border-b border-white/10">
-        {t.heading}
-      </h3>
+    <aside className="w-full bg-[#101C49] text-white rounded-[24px] p-6 shadow-xl space-y-5">
 
-      <div className="space-y-3.5 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
-        {/* Vehicle Class */}
-        <div className="flex items-center justify-between">
-          <span className="text-white/70">{t.vehicleType}:</span>
-          <span className="font-bold text-white text-sm sm:text-base">
-            {vehicleTypeName || "Private Vehicle"}
+      {/* Header */}
+      <div>
+        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#FDE61A]">
+          {tr.bookingSummaryEyebrow || "BOOKING SUMMARY"}
+        </span>
+
+        <h3 className="font-heading text-2xl font-bold text-white mt-0.5">
+          {tr.yourTransferTitle || t.heading}
+        </h3>
+      </div>
+
+      {/* Booking Details */}
+      <div className="space-y-3 text-xs font-sans pt-1">
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-white/65">{t.vehicleType}</span>
+          <span className="font-bold text-white text-right">
+            {vehicleTypeName || "--"}
           </span>
         </div>
 
-        {/* Route */}
-        <div className="space-y-1">
-          <span className="text-white/70 block text-xs">{t.route}:</span>
-          {!fromName && !toName ? (
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-medium text-xs leading-relaxed text-white/50 text-center italic">
-              {t.selectRoutePrompt || "Select pickup & destination"}
-            </div>
-          ) : (
-            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 font-medium text-xs leading-relaxed flex items-center justify-between gap-2">
-              <span className={fromName ? "text-[#E8B34A] font-medium" : "text-white/40 italic"}>
-                {fromName || t.pickupPoint || "Pickup point"}
-              </span>
-              {isRoundTrip ? (
-                <FaExchangeAlt className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
-              ) : (
-                <span className="text-sm text-[#E8B34A]/80 font-bold shrink-0">&rarr;</span>
-              )}
-              <span className={toName ? "text-[#E8B34A] font-medium" : "text-white/40 italic"}>
-                {toName || t.dropoffDestination || "Drop-off destination"}
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-white/65">{t.route}</span>
+          <span className="font-bold text-white text-right max-w-[65%]">
+            {fromName && toName
+              ? `${fromName} ${isRoundTrip ? "↔" : "→"} ${toName}`
+              : t.selectRoutePrompt || "Select pickup & destination"}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-white/65">{t.service}</span>
+          <span className="font-bold text-white">
+            {isRoundTrip ? t.roundTrip : t.oneWay}
+          </span>
+        </div>
+
+        {tripDate && (
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-white/65">{t.schedule}</span>
+            <span className="font-bold text-white text-right">
+              {tripDate}
+              {tripTime ? ` · ${tripTime}` : ""}
+            </span>
+          </div>
+        )}
+
+        {isRoundTrip && returnDate && (
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-white/65">{t.returnSchedule}</span>
+            <span className="font-bold text-white text-right">
+              {returnDate}
+              {returnTime ? ` · ${returnTime}` : ""}
+            </span>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-white/65">
+            {dict.transfers.bookingForm.passengers}
+          </span>
+          <span className="font-bold text-white">
+            {totalPassengers}
+          </span>
+        </div>
+      </div>
+
+      {/* Price Breakdown */}
+      {pricing && (
+        <div className="pt-3 border-t border-white/10 space-y-2 text-xs">
+
+          {pricing.outboundPrice > 0 && (
+            <div className="flex justify-between text-white/75">
+              <span>{t.outboundPrice}</span>
+              <span className="font-bold text-white">
+                €{pricing.outboundPrice.toFixed(2)}
               </span>
             </div>
           )}
-        </div>
 
-        {/* Service & Headcount */}
-        <div className="flex items-center justify-between">
-          <span className="text-white/70">{t.service}:</span>
-          <span className="font-semibold text-white">
-            {isRoundTrip ? t.roundTrip : t.oneWay} &bull; {totalPassengers} Pax
-          </span>
-        </div>
-
-        {/* Schedule */}
-        {tripDate && (
-          <div className="flex flex-col gap-0.5 text-xs text-white/90">
-            <span className="text-white/70">{t.schedule}:</span>
-            <span className="font-medium text-white">
-              {tripDate} {tripTime ? `at ${tripTime}` : ""}
-            </span>
-            {isRoundTrip && returnDate && (
-              <span className="font-medium text-white/80">
-                {t.returnSchedule}: {returnDate} {returnTime ? `at ${returnTime}` : ""}
+          {isRoundTrip && pricing.returnPrice > 0 && (
+            <div className="flex justify-between text-white/75">
+              <span>{t.returnPrice}</span>
+              <span className="font-bold text-white">
+                €{pricing.returnPrice.toFixed(2)}
               </span>
-            )}
-          </div>
-        )}
+            </div>
+          )}
 
-        {/* Itemized Price Breakdown */}
-        {pricing && (
-          <div className="pt-3 border-t border-white/10 space-y-1.5 text-xs">
-            {pricing.outboundPrice > 0 && (
-              <div className="flex justify-between text-white/80">
-                <span>{t.outboundPrice}:</span>
-                <span>&euro;{pricing.outboundPrice.toFixed(2)}</span>
-              </div>
-            )}
+          {isRoundTrip && pricing.discountAmount > 0 && (
+            <div className="flex justify-between text-[#19B8A5] font-semibold">
+              <span>
+                {t.roundTripDiscount.replace(
+                  "{pct}",
+                  String(pricing.discountPercentage || 10)
+                )}
+              </span>
+              <span>-€{pricing.discountAmount.toFixed(2)}</span>
+            </div>
+          )}
 
-            {isRoundTrip && pricing.returnPrice > 0 && (
-              <div className="flex justify-between text-white/80">
-                <span>{t.returnPrice}:</span>
-                <span>&euro;{pricing.returnPrice.toFixed(2)}</span>
-              </div>
-            )}
-
-            {isRoundTrip && pricing.discountAmount > 0 && (
-              <div className="flex justify-between text-[#19B8A5] font-semibold">
+          {isRoundTrip &&
+            additionalHours > 0 &&
+            pricing.additionalHoursCost > 0 && (
+              <div className="flex justify-between text-[#FDE61A] font-semibold">
                 <span>
-                  {t.roundTripDiscount.replace(
-                    "{pct}",
-                    String(pricing.discountPercentage || 10)
+                  {t.extraHoursCost.replace(
+                    "{hours}",
+                    String(additionalHours)
                   )}
-                  :
                 </span>
-                <span>-&euro;{pricing.discountAmount.toFixed(2)}</span>
-              </div>
-            )}
-
-            {isRoundTrip && additionalHours > 0 && pricing.additionalHoursCost > 0 && (
-              <div className="flex justify-between text-[#E8B34A] font-semibold">
                 <span>
-                  {t.extraHoursCost.replace("{hours}", String(additionalHours))}:
+                  +€{pricing.additionalHoursCost.toFixed(2)}
                 </span>
-                <span>+&euro;{pricing.additionalHoursCost.toFixed(2)}</span>
               </div>
             )}
-          </div>
-        )}
+        </div>
+      )}
 
-        {/* Total Price Block */}
-        <div className="pt-3 border-t border-white/10 flex items-baseline justify-between">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/80">
-            {t.totalPrice}:
+      {/* Total Price */}
+      <div className="pt-3 border-t border-white/10 flex items-baseline justify-between gap-2">
+        <div>
+          <span className="block text-xs font-bold text-white">
+            {t.totalPrice}
           </span>
-          <div className="text-right">
-            {hasLivePrice ? (
-              <>
-                <span className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#E8B34A]">
-                  &euro;{finalPrice.toFixed(2)}
-                </span>
-                <span className="text-[10px] sm:text-xs text-white/60 block mt-0.5">
-                  {t.allTaxesIncluded}
-                </span>
-              </>
-            ) : hasRoute ? (
-              <>
-                <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#E8B34A]">
-                  {t.customQuote || "Custom Quote"}
-                </span>
-                <span className="text-[10px] sm:text-xs text-white/60 block mt-0.5">
-                  {t.customQuoteHelp || "Concierge will confirm best rate"}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-white/40">
-                  --
-                </span>
-                <span className="text-[10px] sm:text-xs text-white/50 block mt-0.5">
-                  {t.selectRouteHelp || "Select route to view price"}
-                </span>
-              </>
-            )}
-          </div>
+          <span className="block text-[10px] text-white/55">
+            {t.allTaxesIncluded}
+          </span>
+        </div>
+
+        <div className="text-right">
+          {hasLivePrice ? (
+            <span className="font-heading text-3xl font-bold text-[#FDE61A]">
+              €{finalPrice.toFixed(2)}
+            </span>
+          ) : hasRoute ? (
+            <span className="font-heading text-xl font-bold text-[#FDE61A]">
+              {t.customQuote || "Custom Quote"}
+            </span>
+          ) : (
+            <span className="font-heading text-3xl font-bold text-white/40">
+              --
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Guarantee Notice */}
-      <div className="pt-3 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] text-white/70 text-center">
-        <FiShield className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
-        <span>{t.guarantees}</span>
-      </div>
-
-      {/* Submit / Action Button */}
+      {/* Submit Button */}
       {hasRoute ? (
         <button
           type="button"
           onClick={onSubmit}
           disabled={isLoading}
-          className="w-full bg-[#E8B34A] hover:bg-[#d8a339] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2"
+          className="w-full bg-[#FDE61A] hover:bg-[#e5cf12] text-[#101C49] font-sans font-bold text-xs sm:text-sm py-3.5 rounded-full transition-all shadow-md cursor-pointer disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <>
@@ -208,8 +214,8 @@ export default function TransferBookingSummary({
             </>
           ) : hasLivePrice ? (
             <>
-              <FiCheck className="w-4 h-4 stroke-[2.5]" />
               <span>{t.submit}</span>
+              <FiArrowRight className="w-4 h-4" />
             </>
           ) : (
             <>
@@ -222,11 +228,19 @@ export default function TransferBookingSummary({
         <button
           type="button"
           disabled
-          className="w-full bg-white/10 border border-white/15 text-white/40 font-[family-name:var(--font-lato)] font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 rounded-full cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full bg-white/10 border border-white/15 text-white/45 font-sans font-bold text-xs sm:text-sm py-3.5 rounded-full cursor-not-allowed flex items-center justify-center gap-2"
         >
-          <span>{t.selectRouteCta || "Select Route to Continue"}</span>
+          <span>
+            {t.selectRouteCta || "Select Route to Continue"}
+          </span>
         </button>
       )}
-    </div>
+
+      {/* Footer */}
+      <p className="text-[10px] text-white/60 text-center leading-relaxed">
+        {t.guarantees}
+      </p>
+
+    </aside>
   );
 }

@@ -1,10 +1,8 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { FiChevronRight } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { FlightsBannerWatermark } from "./FlightsBannerWatermark";
 
 export default function FlightsHeroBanner() {
   const { locale, dictionary } = useLocale();
@@ -12,25 +10,41 @@ export default function FlightsHeroBanner() {
 
   return (
     <>
-      {/* Full-width Teal Hero Banner */}
-      <section className="relative w-full bg-[#013E51] text-white overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 lg:py-12 relative">
-          {/* Concentric circles & airplane line-art watermark on the right */}
-          <FlightsBannerWatermark className="-right-16 sm:right-2 lg:right-12" />
+      {/* Hero Banner with /Flights/hero.jpg */}
+      <section className="relative w-full h-full flex items-center text-white overflow-hidden">
+        <Image
+          src="/Flights/hero.jpg"
+          alt="Private and Commercial Flight Inquiry"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover "
+        />
 
-          <div className="max-w-2xl relative z-10">
+        {/* Dark Navy Gradient Overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(16, 28, 73, 0.9) 25.48%, rgba(16, 28, 73, 0.7) 51.44%, rgba(16, 28, 73, 0) 92.31%)",
+          }}
+        />
+
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto p-15 lg:py-34">
+          <div className="text-center sm:text-left">
             <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="w-6 h-[1.5px] bg-[#E8B34A]" />
-              <span className="font-[family-name:var(--font-lato)] text-[11px] font-bold tracking-[0.22em] uppercase text-[#E8B34A]">
+              <span className="hidden sm:flex w-6 h-[1.5px] bg-[#FDE61A]" />
+              <span className="font-sans text-[13px] font-bold tracking-[0.22em] uppercase text-[#FDE61A]">
                 {t.heroEyebrow}
               </span>
             </div>
 
-            <h1 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl lg:text-[42px] font-bold leading-[1.15] text-white mb-2.5">
+            <h1 className="font-heading sm:text-[48px] lg:text-[60px] font-semibold leading-[1.12] text-white mb-3">
               {t.heroTitle}
             </h1>
 
-            <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm lg:text-base text-white/80 leading-relaxed">
+            <p className="font-sans text-[15px] sm:text-[17px] text-[#F7EDE1D9] leading-relaxed max-w-xl mx-auto sm:mx-0">
               {t.heroSubtitle}
             </p>
           </div>
@@ -38,16 +52,19 @@ export default function FlightsHeroBanner() {
       </section>
 
       {/* Breadcrumb Bar */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-2">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-[family-name:var(--font-lato)] text-[#013E51]/60"
+          className="flex items-center gap-2 text-xs font-sans text-[#5B6580]"
         >
-          <Link href={`/${locale}`} className="hover:text-[#013E51] transition-colors">
+          <Link
+            href={`/${locale}`}
+            className="hover:text-[#101C49] transition-colors"
+          >
             {t.breadcrumbHome}
           </Link>
-          <FiChevronRight className="w-3.5 h-3.5" />
-          <span className="font-bold text-[#013E51]">{t.breadcrumbFlights}</span>
+          <span className="text-slate-400">/</span>
+          <span className="font-bold text-[#101C49]">{t.breadcrumbFlights}</span>
         </nav>
       </div>
     </>

@@ -42,7 +42,7 @@ export default function DivingCourseReviewCard({
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h4 className="text-xs font-bold text-[#013E51]">{review.name}</h4>
+            <h4 className="text-xs font-bold text-[#101C49]">{review.name}</h4>
             {getStatusBadge(review.status)}
           </div>
           <p className="text-[11px] text-gray-400">{review.email}</p>
@@ -52,9 +52,8 @@ export default function DivingCourseReviewCard({
           {[1, 2, 3, 4, 5].map((s) => (
             <FaStar
               key={s}
-              className={`w-3 h-3 ${
-                s <= review.rating ? "text-[#E8B34A]" : "text-gray-200"
-              }`}
+              className={`w-3 h-3 ${s <= review.rating ? "text-[#FDE61A]" : "text-gray-200"
+                }`}
             />
           ))}
         </div>

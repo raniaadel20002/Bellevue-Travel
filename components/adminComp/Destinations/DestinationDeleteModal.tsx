@@ -30,7 +30,7 @@ export default function DestinationDeleteModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#01232e]/50 backdrop-blur-xs animate-in fade-in duration-200"
     >
       <div
-        className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#013E51]/10 space-y-6"
+        className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#101C49]/10 space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -41,17 +41,17 @@ export default function DestinationDeleteModal({
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
         </div>
 
         <div>
-          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+          <h3 className="font-heading text-2xl font-bold text-[#101C49]">
             Delete Destination
           </h3>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-2 leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#888888] mt-2 leading-relaxed">
             Are you sure you want to remove &quot;{item.name}&quot; (ID #{item.id})? This action cannot be undone and will remove the destination from listings across all languages.
           </p>
           {item.tripsCount > 0 && (
@@ -66,7 +66,7 @@ export default function DestinationDeleteModal({
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer"
+            className="px-5 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer"
           >
             Cancel
           </button>

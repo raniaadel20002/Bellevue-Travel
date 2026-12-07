@@ -1,6 +1,6 @@
 const axios = require("axios");
 
-const BASE_URL = "https://touristy.runasp.net";
+const BASE_URL = "https://belvu.runasp.net";
 const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTk2MDk1M30.YLJzDW3qy8_5Ob5gpxEhAhK9h2f5sie0TCDa2iPgnTo";
 
 const api = axios.create({
@@ -17,7 +17,7 @@ const projectReviews = [
     lastName: "Martin",
     email: "sophie.martin@email.fr",
     phone: "+33 6 12 34 56 78",
-    comment: "Outstanding travel experience! The Egypt Travel Swiss team coordinated everything perfectly from our Red Sea diving adventures to the historical tours in Luxor. Every detail was handled with precision and care. The local guides were knowledgeable and the accommodations exceeded our expectations. Highly recommend for anyone wanting an authentic Egyptian experience.",
+    comment: "Outstanding travel experience! The Bellevue Travel team coordinated everything perfectly from our Red Sea diving adventures to the historical tours in Luxor. Every detail was handled with precision and care. The local guides were knowledgeable and the accommodations exceeded our expectations. Highly recommend for anyone wanting an authentic Egyptian experience.",
     rate: 5,
   },
   {
@@ -49,7 +49,7 @@ const projectReviews = [
     lastName: "Sokolova",
     email: "a.sokolova@email.ru",
     phone: "+7 916 123 4567",
-    comment: "Beautiful experience discovering Egypt! The desert safari was thrilling, the temples in Luxor were breathtaking, and snorkeling in the Red Sea was magical. Our guide spoke perfect Russian which made the cultural explanations so much richer. The hotels were comfortable and well-located. Egypt Travel Swiss made our dream vacation a reality!",
+    comment: "Beautiful experience discovering Egypt! The desert safari was thrilling, the temples in Luxor were breathtaking, and snorkeling in the Red Sea was magical. Our guide spoke perfect Russian which made the cultural explanations so much richer. The hotels were comfortable and well-located. Bellevue Travel made our dream vacation a reality!",
     rate: 5,
   },
 ];
@@ -59,11 +59,11 @@ async function createReview(review, index) {
     console.log(`\n[${index + 1}/5] Creating review from ${review.firstName} ${review.lastName}...`);
     console.log(`  Email: ${review.email}`);
     console.log(`  Rating: ${review.rate}/5`);
-    
+
     const response = await api.post("/api/ReviewsProject", review);
 
     console.log(`  Response status: ${response.status}`);
-    
+
     if (response.data?.success || response.data?.Success) {
       console.log(`✓ Review created successfully (ID: ${response.data?.data?.id || response.data?.Data?.id || 'N/A'})`);
       return response.data;

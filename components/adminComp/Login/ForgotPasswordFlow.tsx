@@ -127,18 +127,18 @@ export default function ForgotPasswordFlow({
         <button
           type="button"
           onClick={step === 2 ? () => setStep(1) : onBackToLogin}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#013E51] hover:text-[#E8B34A] mb-3 transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#101C49] hover:text-[#FDE61A] mb-3 transition cursor-pointer"
         >
           <FiArrowLeft className="w-4 h-4" />
           <span>{step === 2 ? "Change Email" : "Back to Sign In"}</span>
         </button>
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E8B34A] block mb-1">
+        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FDE61A] block mb-1">
           {step === 1 ? "Step 1 of 2: Verify Email" : "Step 2 of 2: Reset Password"}
         </span>
-        <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
           {step === 1 ? "Forgot Password" : "Enter Verification Code"}
         </h2>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] mt-1">
           {step === 1
             ? "Enter your registered administrator email to receive a 6-digit verification code."
             : `Enter the 6-digit code sent to ${email || "your email"} and set a new password.`}

@@ -15,7 +15,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 All code contributions must strictly adhere to this folder structure to maintain clean separation of concerns and high scalability. Note that specific domain subfolders (e.g. `destinations`, `trips`, `categories`, `bookings`, `Home`, `About`, `Contact`, `Dashboard`) are reference examples of how features should be organized when created:
 
 ```text
-egypt-dreams/
+Bellevue-travel /
 ├── app/                          # NEXT.JS ROUTING ONLY (Pages & Layouts, NO components)
 │   ├── [local]/                  # Public / Client routes with i18n support (reference)
 │   │   ├── page.tsx              # Home page route

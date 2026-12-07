@@ -2,7 +2,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const API_BASE_URL = 'https://touristy.runasp.net';
+const API_BASE_URL = 'https://belvu.runasp.net';
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTk1MDkxMn0.tlSlVDTYaFJlltjqX4_GLNUtYc0E6BBfu9q87NHldBY';
 
 // Helper to make HTTP requests
@@ -337,7 +337,7 @@ const hotels = [
 
 async function createHotel(hotelData) {
   console.log(`\n=== Creating Hotel: ${hotelData.name.en} ===`);
-  
+
   try {
     const response = await makeRequest('POST', '/api/Hotels', hotelData);
     console.log(`✓ Hotel created with ID: ${response.data?.id || response.id}`);
@@ -350,7 +350,7 @@ async function createHotel(hotelData) {
 
 async function createRatePlans(hotelId, ratePlans) {
   console.log(`\n  Creating ${ratePlans.length} rate plans...`);
-  
+
   for (const plan of ratePlans) {
     try {
       const payload = {
@@ -358,7 +358,7 @@ async function createRatePlans(hotelId, ratePlans) {
         name: plan.name,
         description: plan.description
       };
-      
+
       await makeRequest('POST', '/api/RatePlans', payload);
       console.log(`  ✓ Rate plan created: ${plan.name.en}`);
     } catch (error) {
@@ -373,21 +373,21 @@ async function main() {
   console.log('========================================');
   console.log(`API Base URL: ${API_BASE_URL}`);
   console.log(`Hotels to create: ${hotels.length}`);
-  
+
   for (const hotelData of hotels) {
     const hotelId = await createHotel(hotelData);
-    
+
     if (hotelId) {
       // Create rate plans
       await createRatePlans(hotelId, hotelData.ratePlans);
-      
+
       console.log(`\n✓ Completed: ${hotelData.name.en}\n`);
     }
-    
+
     // Wait a bit between hotels
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
-  
+
   console.log('\n========================================');
   console.log('Hotel Creation Process Complete!');
   console.log('========================================');

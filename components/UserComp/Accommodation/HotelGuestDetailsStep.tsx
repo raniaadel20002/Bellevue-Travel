@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { FiCalendar, FiClock, FiMinus, FiPlus, FiArrowRight } from "react-icons/fi";
+import { FiCalendar, FiClock, FiMinus, FiPlus, FiArrowRight, FiUser } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
 export interface GuestDetailsState {
@@ -11,6 +11,7 @@ export interface GuestDetailsState {
   email: string;
   whatsApp: string;
   nationality: string;
+  specialRequests?: string;
 }
 
 interface HotelGuestDetailsStepProps {
@@ -48,17 +49,17 @@ export default function HotelGuestDetailsStep({
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 space-y-6">
+    <div className="bg-white rounded-[24px] p-6 sm:p-8 shadow-[0_4px_20px_rgba(16,28,73,0.04)] border border-[#DCE5F9] space-y-6">
       {/* Step Header */}
       <div className="flex items-start gap-3.5">
-        <div className="w-8 h-8 rounded-full bg-[#013E51] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 shadow-xs">
-          2
+        <div className="w-10 h-10 rounded-full bg-[#EAF0FC] text-[#101C49] flex items-center justify-center shrink-0">
+          <FiUser className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
             {b.step2Heading}
           </h2>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-0.5">
+          <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-0.5">
             {b.step2Subheading}
           </p>
         </div>
@@ -66,11 +67,11 @@ export default function HotelGuestDetailsStep({
 
       <form onSubmit={onSubmit} className="space-y-4">
         {/* Stay Dates Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Check-in Date */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-1.5">
-              <FiCalendar className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <label className="text-xs font-bold text-[#101C49] flex items-center gap-1.5">
+              <FiCalendar className="w-3.5 h-3.5 text-[#5B6580]" />
               {b.checkInDate} *
             </label>
             <input
@@ -79,27 +80,27 @@ export default function HotelGuestDetailsStep({
               min={minCheckInDate}
               value={details.checkInDate}
               onChange={(e) => onChangeField("checkInDate", e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-[#013E51] bg-white focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] text-sm font-semibold text-[#101C49] bg-[#F7F8FC] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           {/* Duration of Stay Stepper */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-1.5">
-              <FiClock className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <label className="text-xs font-bold text-[#101C49] flex items-center gap-1.5">
+              <FiClock className="w-3.5 h-3.5 text-[#5B6580]" />
               {b.duration}
             </label>
-            <div className="flex items-center justify-between px-4 py-2 rounded-xl border border-slate-300 bg-white">
+            <div className="flex items-center justify-between px-4 py-2 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC]">
               <button
                 type="button"
                 onClick={() => handleNightsChange(-1)}
                 disabled={details.nightsCount <= 1}
                 aria-label="Decrease nights"
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-[#013E51] disabled:opacity-40 transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white border border-[#DCE5F9] hover:bg-[#EAF0FC] flex items-center justify-center text-[#101C49] disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiMinus className="w-3.5 h-3.5" />
               </button>
-              <span className="font-bold text-sm text-[#013E51]">
+              <span className="font-bold text-sm text-[#101C49]">
                 {details.nightsCount} {details.nightsCount === 1 ? b.nightSingle : b.nightPlural}
               </span>
               <button
@@ -107,7 +108,7 @@ export default function HotelGuestDetailsStep({
                 onClick={() => handleNightsChange(1)}
                 disabled={details.nightsCount >= 30}
                 aria-label="Increase nights"
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-[#013E51] disabled:opacity-40 transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white border border-[#DCE5F9] hover:bg-[#EAF0FC] flex items-center justify-center text-[#101C49] disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <FiPlus className="w-3.5 h-3.5" />
               </button>
@@ -118,7 +119,7 @@ export default function HotelGuestDetailsStep({
         {/* Primary Guest Contacts */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#101C49] mb-1">
               {b.fullName} *
             </label>
             <input
@@ -127,12 +128,12 @@ export default function HotelGuestDetailsStep({
               value={details.fullName}
               onChange={(e) => onChangeField("fullName", e.target.value)}
               placeholder={b.fullNamePlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#101C49] mb-1">
               {b.email} *
             </label>
             <input
@@ -141,14 +142,14 @@ export default function HotelGuestDetailsStep({
               value={details.email}
               onChange={(e) => onChangeField("email", e.target.value)}
               placeholder="sophie.laurent@example.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#101C49] mb-1">
               {b.whatsApp} *
             </label>
             <input
@@ -157,12 +158,12 @@ export default function HotelGuestDetailsStep({
               value={details.whatsApp}
               onChange={(e) => onChangeField("whatsApp", e.target.value)}
               placeholder="+33 6 12 34 56 78"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#013E51] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#101C49] mb-1">
               {b.nationality} *
             </label>
             <input
@@ -171,14 +172,28 @@ export default function HotelGuestDetailsStep({
               value={details.nationality}
               onChange={(e) => onChangeField("nationality", e.target.value)}
               placeholder={b.nationalityPlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
         </div>
 
-        <p className="text-[11px] text-[#888888]">
+        <p className="text-[11px] text-[#5B6580]">
           {b.phoneHelp}
         </p>
+
+        {/* Special Requests (Optional - ready for backend integration) */}
+        <div>
+          <label className="block text-xs font-bold text-[#101C49] mb-1">
+            Special requests (optional)
+          </label>
+          <textarea
+            rows={3}
+            value={details.specialRequests || ""}
+            onChange={(e) => onChangeField("specialRequests", e.target.value)}
+            placeholder="Late check-in, honeymoon decoration, dietary needs..."
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCE5F9] bg-[#F7F8FC] text-sm text-[#101C49] focus:outline-hidden focus:border-[#101C49] resize-none"
+          />
+        </div>
 
         {/* CTA Button */}
         <motion.button
@@ -186,7 +201,7 @@ export default function HotelGuestDetailsStep({
           disabled={!canSubmit || isSubmitting}
           whileHover={shouldReduce ? undefined : { scale: 1.01 }}
           whileTap={shouldReduce ? undefined : { scale: 0.99 }}
-          className="w-full bg-[#013E51] hover:bg-[#024f67] text-white font-[family-name:var(--font-lato)] font-bold text-sm uppercase tracking-wider py-4 rounded-2xl transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed mt-2"
+          className="w-full bg-[#101C49] hover:bg-[#1A3399] text-white font-sans font-bold text-sm py-3.5 rounded-full transition-all duration-200 text-center cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed mt-2"
         >
           {isSubmitting ? (
             <span>{b.submitting}</span>

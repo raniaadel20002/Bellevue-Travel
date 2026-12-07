@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import CategoryCard from "./CategoryCard";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
@@ -20,53 +21,85 @@ export default function CategoriesPage() {
   );
 
   const {
-    data: tripTypes = [],
+    data: rawTripTypes = [],
     isLoading,
     isError,
     refetch,
   } = useTripTypesQuery({
+    PageNumber: 1,
     PageSize: 100,
     language: backendLanguage,
   });
 
+  const categoriesList = useMemo(() => {
+    return rawTripTypes.filter((t) => Boolean(t && t.name?.trim()));
+  }, [rawTripTypes]);
+
+  const rawTitle = dict.categoriesPage?.title || "Explore Egypt by Category";
+  const titleWords = rawTitle.split(" ");
+  const titlePrefix =
+    titleWords.length >= 2 ? titleWords.slice(0, -1).join(" ") : rawTitle;
+  const titleAccent =
+    titleWords.length >= 2 ? titleWords[titleWords.length - 1] : "";
+
   return (
-    <main className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-28 min-h-screen">
-      <div className="max-w-[1540px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
-        {/* Header Section with Monumental Editorial Title */}
-        <div className="text-center max-w-4xl mx-auto">
-          <motion.h1
-            initial={shouldReduce ? undefined : { opacity: 0, y: 22 }}
-            animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-6xl md:text-7xl lg:text-[80px] xl:text-[88px] font-semibold text-[#013E51] tracking-[-0.01em] leading-[1.05]"
+    <main className="w-full bg-[#F7F8FC] py-8 sm:py-10 lg:py-14 min-h-screen font-manrope">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Breadcrumb Navigation matching Figma Categories.png */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center justify-center gap-2 text-xs sm:text-sm font-manrope text-[#5B6580] mb-4 sm:mb-5"
+        >
+          <Link
+            href={`/${locale}`}
+            className="hover:text-[#101C49] transition-colors"
           >
-            {dict.categoriesPage.title}
+            {dict.categoriesPage?.breadcrumbHome || "Home"}
+          </Link>
+          <span className="text-[#5B6580]">/</span>
+          <span className="font-semibold text-[#1A3399]">
+            {dict.categoriesPage?.breadcrumbCategories || "Categories"}
+          </span>
+        </nav>
+
+        {/* Center Editorial Title & Subtitle */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 lg:mb-12">
+          <motion.h1
+            initial={shouldReduce ? undefined : { opacity: 0, y: 18 }}
+            animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: BRAND_EASE }}
+            className="font-playfair font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[58px] leading-tight text-[#101C49]"
+          >
+            <span>{titlePrefix} </span>
+            {titleAccent && (
+              <span className="text-[#1A3399]">{titleAccent}</span>
+            )}
           </motion.h1>
 
+          {/* Yellow Underline Bar below Title */}
+          <div className="w-14 sm:w-16 h-[3px] bg-[#FDE61A] rounded-full mx-auto mt-2.5 sm:mt-3" />
+
+          {/* Subtitle */}
           <motion.p
-            initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
+            initial={shouldReduce ? undefined : { opacity: 0, y: 14 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-lato)] text-base sm:text-xl lg:text-[23px] text-[#013E51] font-normal mt-3 sm:mt-4"
+            transition={{ duration: 0.45, delay: 0.08, ease: BRAND_EASE }}
+            className="font-manrope text-xs sm:text-sm md:text-base text-[#5B6580] leading-relaxed max-w-2xl mx-auto mt-4 sm:mt-5"
           >
-            {dict.categoriesPage.subtitle}
+            {dict.categoriesPage?.subtitle ||
+              "Choose your ideal Red Sea or Nile experience. Bookmark your favorite categories or tap any row to inspect top excursions and starting rates."}
           </motion.p>
 
-          {/* Decorative Sun Ornament Divider */}
-          <div className="flex items-center justify-center gap-3 sm:gap-5 my-6 sm:my-8 overflow-hidden">
+          {/* Decorative Sun Ornament Divider matching Figma Categories.png */}
+          <div className="flex items-center justify-center gap-3 sm:gap-4 my-6 sm:my-8 overflow-hidden">
             <motion.span
               aria-hidden="true"
               initial={shouldReduce ? undefined : { scaleX: 0 }}
               animate={shouldReduce ? undefined : { scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: BRAND_EASE }}
-              className="origin-right w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#E8B34A]"
+              transition={{ duration: 0.55, delay: 0.1, ease: BRAND_EASE }}
+              className="origin-right w-14 sm:w-16 md:w-18 lg:w-22 h-[1.5px] bg-[#FDE61A]"
             />
-            <motion.div
-              initial={shouldReduce ? undefined : { opacity: 0, scale: 0.85 }}
-              animate={shouldReduce ? undefined : { opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.16, ease: BRAND_EASE }}
-              className="w-12 h-7 sm:w-16 sm:h-8 flex items-center justify-center shrink-0"
-            >
+            <div className="w-12 h-6 sm:w-14 sm:h-7 flex items-center justify-center shrink-0">
               <Image
                 src="/Categories/sun-ornament.svg"
                 alt=""
@@ -75,59 +108,68 @@ export default function CategoriesPage() {
                 priority
                 className="w-full h-auto object-contain"
               />
-            </motion.div>
+            </div>
             <motion.span
               aria-hidden="true"
               initial={shouldReduce ? undefined : { scaleX: 0 }}
               animate={shouldReduce ? undefined : { scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: BRAND_EASE }}
-              className="origin-left w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#E8B34A]"
+              transition={{ duration: 0.55, delay: 0.1, ease: BRAND_EASE }}
+              className="origin-left w-14 sm:w-16 md:w-18 lg:w-22 h-[1.5px] bg-[#FDE61A]"
             />
           </div>
         </div>
 
+        {/* Section Indicator: Dark Navy Dot + Text matching Figma Categories.png */}
+        <div className="flex items-center gap-2 mb-6 sm:mb-8">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#101C49] shrink-0" />
+          <span className="font-manrope font-bold text-sm sm:text-base text-[#101C49]">
+            {dict.categoriesPage?.badge || "Curated Activity Categories"}
+          </span>
+        </div>
+
         {/* Loading Skeletons */}
         {isLoading && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 xl:gap-9">
-            {[1, 2, 3, 4, 5, 6].map((idx) => (
-              <div
-                key={idx}
-                className="w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] bg-[#013E51]/10 border-[2.5px] border-[#E8B34A]/30 animate-pulse shadow-sm"
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-8">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((idx) => (
+              <div key={idx} className="space-y-3">
+                <div className="w-full aspect-[566/502] rounded-[24px] bg-slate-200/70 animate-pulse" />
+                <div className="h-5 w-24 bg-slate-200/70 rounded-md animate-pulse" />
+              </div>
             ))}
           </div>
         )}
 
         {/* Error State */}
         {isError && !isLoading && (
-          <div className="text-center py-16 bg-white/60 rounded-3xl border border-rose-200/80 p-8 space-y-4 max-w-md mx-auto">
-            <p className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
-              {dict.categoriesPage.errorTitle}
+          <div className="text-center py-16 bg-white rounded-3xl border border-rose-200 p-8 space-y-4 max-w-md mx-auto shadow-xs">
+            <p className="font-playfair text-xl font-bold text-[#101C49]">
+              {dict.categoriesPage?.errorTitle || "Unable to load categories."}
             </p>
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-6 py-3 rounded-full bg-[#013E51] text-white text-xs sm:text-sm font-bold hover:bg-[#024f67] transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#1A3399] text-white text-xs sm:text-sm font-bold hover:bg-[#101C49] transition-colors cursor-pointer"
             >
-              {dict.categoriesPage.retry}
+              {dict.categoriesPage?.retry || "Try Again"}
             </button>
           </div>
         )}
 
         {/* Empty State */}
-        {!isLoading && !isError && tripTypes.length === 0 && (
-          <div className="text-center py-16 bg-white/50 rounded-3xl border border-[#013E51]/10 p-8 max-w-md mx-auto">
-            <p className="font-[family-name:var(--font-lato)] text-base text-[#013E51]/75">
-              {dict.categoriesPage.emptyTitle}
+        {!isLoading && !isError && categoriesList.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-3xl border border-gray-100 p-8 space-y-4 max-w-md mx-auto shadow-xs">
+            <p className="font-playfair text-xl font-bold text-[#101C49]">
+              {dict.categoriesPage?.emptyTitle ||
+                "No categories available at the moment."}
             </p>
           </div>
         )}
 
-        {/* Categories 3-Column Grid with Big Cards */}
-        {!isLoading && !isError && tripTypes.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 xl:gap-9">
-            {tripTypes.map((cat, idx) => (
-              <CategoryCard key={cat.id} category={cat} index={idx} />
+        {/* 4-Column Curated Categories Grid matching Figma Categories.png */}
+        {!isLoading && !isError && categoriesList.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-8">
+            {categoriesList.map((category, idx) => (
+              <CategoryCard key={category.id} category={category} index={idx} />
             ))}
           </div>
         )}

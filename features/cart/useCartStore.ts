@@ -248,7 +248,7 @@ export const useCartStore = create<CartStoreState>()(
       },
     }),
     {
-      name: "egypt-dreams-cart",
+      name: "Bellevue-travel-cart",
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo } from "react";
@@ -18,7 +19,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export default function TopDestinationsSection() {
   const { locale, dictionary: dict } = useLocale();
   const reduced = useReducedMotion();
-  
+
   const backendLanguage = useMemo(
     () => localeToBackendLanguage(locale),
     [locale]
@@ -29,7 +30,7 @@ export default function TopDestinationsSection() {
     language: backendLanguage,
   });
 
-  const displayDestinations = destinations.slice(0, 4);
+  const displayDestinations = destinations;
 
   const headerVariant = (delay: number) => ({
     initial: { opacity: 0, y: reduced ? 0 : 20 },
@@ -65,77 +66,45 @@ export default function TopDestinationsSection() {
   });
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-14 bg-white overflow-hidden">
-      {/* Mountain Watermark (Top-Left): Subtle outline accent on left edge */}
-      <motion.div
-        initial={{ opacity: 0, x: reduced ? 0 : -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: reduced ? 0.1 : 0.8, ease: EASE }}
-        className="absolute left-0 top-12 sm:top-14 md:top-16 lg:top-18 w-[140px] sm:w-[170px] md:w-[200px] lg:w-[230px] pointer-events-none z-0"
-      >
-        <Image
-          src="/home/destnation/Gemini_Generated_Image_k0fqckk0fqckk0fq-removebg-preview 1.svg"
-          alt=""
-          width={230}
-          height={139}
-          className="w-full h-auto object-contain"
-        />
-      </motion.div>
+    <section className="relative w-full py-16 sm:py-20 lg:py-14 bg-[#F7F8FC] overflow-hidden">
 
-      {/* Sun Watermark (Top-Right): Delicate half-sun on right edge */}
+      {/* Compass Doodle - Top Left */}
       <motion.div
-        initial={{ opacity: 0, x: reduced ? 0 : 20 }}
+        initial={{ opacity: 0, x: reduced ? 0 : -16 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: reduced ? 0.1 : 0.8, ease: EASE }}
-        className="absolute right-0 top-6 sm:top-8 md:top-10 lg:top-12 w-[32px] sm:w-[40px] md:w-[48px] lg:w-[56px] pointer-events-none z-0"
+        transition={{ duration: reduced ? 0.1 : 0.7, ease: EASE }}
+        className="absolute left-[3%] top-6 sm:left-[4%] sm:top-8 lg:left-[5.5%] lg:top-10 w-[76px] sm:w-[115px] lg:w-[185px] pointer-events-none z-0"
+        aria-hidden="true"
       >
         <Image
-          src="/home/destnation/garden_sun-fill-16.svg"
+          src="/home/destnation/compass.svg"
           alt=""
-          width={56}
-          height={106}
+          width={185}
+          height={130}
           className="w-full h-auto object-contain"
         />
       </motion.div>
 
       {/* Main Content Container */}
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Title with Decorative Lines */}
+
+        {/* Section Title */}
         <div className="text-center mb-2">
           <div className="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-            <motion.span
-              {...lineVariant(0, "right")}
-              aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-l-full"
-              style={{
-                background: "linear-gradient(to right, #013E51, transparent)",
-              }}
-            />
-
             <motion.h2
               {...headerVariant(0.2)}
-              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[50px] font-bold tracking-[0.04em] text-[#013E51] leading-tight"
+              className="whitespace-nowrap font-heading italic text-2xl sm:text-4xl lg:text-[50px] font-bold tracking-[0.04em] text-[#101C49] leading-tight"
             >
               {dict.homePage?.topDestinations?.heading || "Top Destinations"}
             </motion.h2>
-
-            <motion.span
-              {...lineVariant(0, "left")}
-              aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-r-full"
-              style={{
-                background: "linear-gradient(to left, #013E51, transparent)",
-              }}
-            />
           </div>
         </div>
 
         {/* Section Subtitle */}
         <motion.p
           {...headerVariant(0.3)}
-          className="font-[family-name:var(--font-lato)] text-center text-sm sm:text-base text-[#013E51]/80 max-w-xl mx-auto mb-6 sm:mb-8"
+          className="font-sans text-center text-sm sm:text-base text-[#20283A] max-w-xl mx-auto mb-6 sm:mb-8"
         >
           {dict.homePage?.topDestinations?.subtitle || "Sea, desert and history in perfect harmony"}
         </motion.p>
@@ -147,65 +116,15 @@ export default function TopDestinationsSection() {
         >
           <Link
             href={`/${locale}/destinations`}
-            className="inline-flex items-center gap-1.5 font-[family-name:var(--font-lato)] text-sm sm:text-base font-semibold text-[#013E51] hover:text-[#E8B34A] transition-colors group"
+            className="group inline-flex items-center gap-1.5 font-sans font-semibold text-base sm:text-lg text-[#101C49] hover:text-[#1A3399] transition-colors"
           >
             <span>{dict.homePage?.topDestinations?.viewAll || "View All Destinations"}</span>
             <FiArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </motion.div>
 
-        {/* Cards Wrapper with Anchored Watermarks */}
+        {/* Cards Wrapper */}
         <div className="relative">
-          {/* Camel Watermark (Center): Small delicate line art resting above the gap */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.6, delay: 0.3, ease: EASE }}
-            className="hidden sm:block absolute -top-8 sm:-top-9 md:-top-10 lg:-top-11 left-1/2 -translate-x-1/2 w-[64px] sm:w-[76px] md:w-[86px] lg:w-[96px] pointer-events-none z-0"
-          >
-            <Image
-              src="/home/destnation/camal.svg"
-              alt=""
-              width={96}
-              height={67}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
-
-          {/* Palm Tree (Bottom-Left): Small silhouette accent */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.5, ease: EASE }}
-            className="hidden md:block absolute -bottom-15 left-2 sm:-bottom-0 md:-bottom-7 lg:-bottom-15 -left-29 sm:-left-29 md:left-2 lg:-left-29 w-[80px] sm:w-[95px] md:w-[110px] lg:w-[125px] pointer-events-none z-0"
-          >
-            <Image
-              src="/home/destnation/Vector.svg"
-              alt=""
-              width={125}
-              height={136}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
-
-          {/* Palm Tree (Bottom-Right): Small silhouette accent, mirrored */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.6, ease: EASE }}
-            className="hidden md:block absolute -bottom-15 sm:-bottom-12 md:-bottom-12 lg:-bottom-15 -right-29 sm:-right-3 md:-right-4 lg:-right-29 w-[80px] sm:w-[95px] md:w-[110px] lg:w-[125px] pointer-events-none z-0 scale-x-[-1]"
-          >
-            <Image
-              src="/home/destnation/Vector.svg"
-              alt=""
-              width={125}
-              height={136}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
 
           {/* Loading Skeleton */}
           {isLoading && (
@@ -213,7 +132,7 @@ export default function TopDestinationsSection() {
               {[1, 2, 3, 4].map((idx) => (
                 <div
                   key={idx}
-                  className="aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[20px] sm:rounded-[28px] bg-[#013E51]/10 animate-pulse"
+                  className="aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[20px] sm:rounded-[28px] bg-[#101C49]/10 animate-pulse"
                 />
               ))}
             </div>
@@ -225,7 +144,7 @@ export default function TopDestinationsSection() {
               {...headerVariant(0.5)}
               className="relative z-10 text-center py-10"
             >
-              <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/70">
+              <p className="font-heading text-sm sm:text-base text-[#101C49]/70">
                 {dict.homePage?.topDestinations?.noDestinations || "No destinations available at the moment."}
               </p>
             </motion.div>
@@ -234,10 +153,12 @@ export default function TopDestinationsSection() {
           {/* Actual Backend Destinations */}
           {!isLoading && displayDestinations.length > 0 && (
             <div
-              className={`relative z-10 grid gap-3.5 sm:gap-6 lg:gap-7 ${
+              className={`relative z-10 ${
                 displayDestinations.length === 1
-                  ? "grid-cols-1 max-w-sm mx-auto"
-                  : "grid-cols-2 lg:grid-cols-4"
+                  ? "grid grid-cols-1 max-w-sm mx-auto"
+                  : displayDestinations.length <= 4
+                  ? "flex flex-wrap justify-center gap-3.5 sm:gap-6 lg:gap-7"
+                  : "flex flex-nowrap gap-3.5 sm:gap-6 lg:gap-7 overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
               }`}
             >
               {displayDestinations.map((dest, index) => {
@@ -249,10 +170,17 @@ export default function TopDestinationsSection() {
                   <motion.div
                     key={dest.id}
                     {...cardVariant(index)}
+                    className={
+                      displayDestinations.length === 1
+                        ? ""
+                        : displayDestinations.length <= 4
+                        ? "w-[calc((100%-14px)/2)] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-84px)/4)]"
+                        : "shrink-0 w-[68%] sm:w-[44%] lg:w-[calc((100%-84px)/4)]"
+                    }
                   >
                     <Link
                       href={`/${locale}/trips?dest=${dest.id}`}
-                      className="group relative block aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[20px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-[#013E51]"
+                      className="group relative block aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[28px] overflow-hidden shadow-[0px_14px_32px_0px_#013E5124] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-[#101C49]"
                     >
                       <Image
                         src={imageSrc}
@@ -265,22 +193,21 @@ export default function TopDestinationsSection() {
                       {/* Bottom Gradient Overlay */}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#013E51]/95 via-[#013E51]/25 to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-[#101C49]/95 via-[#101C49]/5 to-transparent"
                       />
 
                       {/* Card Bottom Content */}
                       <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 lg:p-6 flex items-end justify-between z-10">
                         <div className="pr-1 sm:pr-3">
-                          <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl lg:text-[28px] font-bold text-white tracking-wide leading-tight mb-1">
+                          <h3 className="font-heading text-xl sm:text-2xl lg:text-[28px] font-bold text-white tracking-wide leading-tight mb-1">
                             {dest.name}
                           </h3>
                           {dest.tripsCount !== undefined && (
-                            <p className="font-[family-name:var(--font-lato)] text-[11px] sm:text-xs lg:text-sm text-white/85 font-normal leading-snug line-clamp-2">
+                            <p className="font-sans text-[11px] sm:text-xs lg:text-sm text-white/85 font-normal leading-snug line-clamp-2">
                               {dest.tripsCount}{" "}
-                              {dest.tripsCount === 1 
+                              {dest.tripsCount === 1
                                 ? (dict.homePage?.topDestinations?.trip || "Trip")
-                                : (dict.homePage?.topDestinations?.trips || "Trips")
-                              }
+                                : (dict.homePage?.topDestinations?.trips || "Trips")}
                             </p>
                           )}
                         </div>
@@ -296,7 +223,45 @@ export default function TopDestinationsSection() {
             </div>
           )}
         </div>
+
       </div>
+
+      {/* Map Doodle - Bottom Left */}
+      <motion.div
+        initial={{ opacity: 0, y: reduced ? 0 : 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.2, ease: EASE }}
+        className="absolute left-[3%] bottom-2 sm:left-[4%] sm:bottom-3 lg:left-[5%] lg:bottom-3 w-[58px] sm:w-[82px] lg:w-[115px] pointer-events-none z-0"
+        aria-hidden="true"
+      >
+        <Image
+          src="/home/destnation/map.svg"
+          alt=""
+          width={115}
+          height={100}
+          className="w-full h-auto object-contain"
+        />
+      </motion.div>
+
+      {/* Flat Doodle - Bottom Right */}
+      <motion.div
+        initial={{ opacity: 0, y: reduced ? 0 : 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.3, ease: EASE }}
+        className="absolute right-[1%] bottom-0 sm:right-[2%] lg:right-[2.5%] w-[105px] sm:w-[140px] lg:w-[190px] pointer-events-none z-0"
+        aria-hidden="true"
+      >
+        <Image
+          src="/home/destnation/flat.svg"
+          alt=""
+          width={190}
+          height={125}
+          className="w-full h-auto object-contain"
+        />
+      </motion.div>
+
     </section>
   );
 }

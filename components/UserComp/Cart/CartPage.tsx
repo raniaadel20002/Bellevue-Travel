@@ -27,52 +27,54 @@ export default function CartPage() {
 
   if (!hasHydrated) {
     return (
-      <div className="w-full bg-[#F7EDE1] min-h-screen py-16 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#013E51] border-t-transparent animate-spin" />
+      <div className="w-full bg-[#F7F8FC] min-h-screen py-16 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1A3399] border-t-transparent animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-8">
+    <div className="w-full bg-[#F7F8FC] min-h-screen py-10 sm:py-14 lg:py-16 font-sans">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumb & Header */}
         <div>
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs sm:text-sm text-[#013E51]/70 mb-3"
+            className="flex items-center gap-2 text-xs sm:text-sm text-[#5B6580] mb-3"
           >
             <Link
               href={`/${locale}`}
-              className="hover:text-[#013E51] transition-colors"
+              className="hover:text-[#101C49] transition-colors"
             >
               {t?.breadcrumbHome || "Home"}
             </Link>
-            <FiChevronRight className="w-3.5 h-3.5" />
+            <FiChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <Link
               href={`/${locale}/trips`}
-              className="hover:text-[#013E51] transition-colors"
+              className="hover:text-[#101C49] transition-colors"
             >
               {t?.breadcrumbTrips || "Trips"}
             </Link>
-            <FiChevronRight className="w-3.5 h-3.5" />
-            <span className="font-bold text-[#013E51]">
+            <FiChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            <span className="font-bold text-[#1A3399]">
               {t?.breadcrumbCart || "Cart"}
             </span>
           </nav>
 
-          <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#013E51]">
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#101C49] leading-tight">
             {t?.title || "Trip Cart & Booking"}
           </h1>
-          <p className="text-sm sm:text-base text-[#013E51]/75 max-w-xl mt-1">
+          <p className="text-xs sm:text-sm text-[#5B6580] max-w-xl mt-1.5">
             {t?.description ||
-              "Review your selected excursions, choose departure dates, and complete your multi-trip booking in one seamless step."}
+              "Review your excursions, choose departure dates and complete your booking."}
           </p>
         </div>
 
         {/* Content */}
         {items.length === 0 ? (
-          <CartEmptyState />
+          <div className="py-6 sm:py-10">
+            <CartEmptyState />
+          </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Cart Items List */}

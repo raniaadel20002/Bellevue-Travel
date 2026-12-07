@@ -51,18 +51,18 @@ export default function HotelBookingSuccessCard({
       initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.15, ease: BRAND_EASE }}
-      className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 space-y-6"
+      className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#101C49]/10 space-y-6"
     >
       {/* Card Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-        <div className="w-12 h-12 rounded-2xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-12 h-12 rounded-2xl bg-[#101C49] text-[#FDE61A] flex items-center justify-center shrink-0 shadow-xs">
           <FaHotel className="w-5 h-5" />
         </div>
         <div>
           <span className="text-[11px] font-bold text-[#888888] uppercase tracking-wider block">
             {t.eyebrow}
           </span>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
             {hotelName}
           </h2>
           <div className="flex items-center gap-1.5 text-xs text-[#19B8A5] font-semibold mt-0.5">
@@ -75,52 +75,52 @@ export default function HotelBookingSuccessCard({
       {/* Grid of Key Stay Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaCalendarAlt className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaCalendarAlt className="w-4 h-4 text-[#FDE61A] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.checkIn}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-xs sm:text-sm text-[#101C49] block truncate">
             {checkInDate || t.badge}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaMoon className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaMoon className="w-4 h-4 text-[#FDE61A] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.duration}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block">
+          <span className="font-bold text-xs sm:text-sm text-[#101C49] block">
             {nightsDisplay}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaBed className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaBed className="w-4 h-4 text-[#FDE61A] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.rooms}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block">
+          <span className="font-bold text-xs sm:text-sm text-[#101C49] block">
             {roomsDisplay}
           </span>
         </div>
 
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-1">
-          <FaUsers className="w-4 h-4 text-[#E8B34A] mx-auto" />
+          <FaUsers className="w-4 h-4 text-[#FDE61A] mx-auto" />
           <span className="block text-[10px] font-bold text-gray-500 uppercase">
             {t.guests}
           </span>
-          <span className="font-bold text-xs sm:text-sm text-[#013E51] block truncate">
+          <span className="font-bold text-xs sm:text-sm text-[#101C49] block truncate">
             {adultsText}{childrenText}{infantsText}
           </span>
         </div>
       </div>
 
       {/* Package & Inclusions Highlight */}
-      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/30 space-y-1.5">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
+      <div className="p-4 rounded-2xl bg-[#F7EDE1]/40 border border-[#FDE61A]/30 space-y-1.5">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#101C49] block">
           {t.ratePlan}
         </span>
-        <p className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#013E51]">
+        <p className="font-heading text-lg font-bold text-[#101C49]">
           {ratePlanName}
         </p>
         <p className="text-xs text-gray-600 leading-relaxed">

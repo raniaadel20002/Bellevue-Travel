@@ -3,6 +3,7 @@
 import Image from "next/image";
 import {
   FiEdit2,
+  FiHelpCircle,
   FiImage,
   FiLayers,
   FiMessageSquare,
@@ -20,6 +21,7 @@ interface DivingCoursesTableProps {
   onOpenImages: (course: DivingCourseApiItem) => void;
   onOpenFacilities: (course: DivingCourseApiItem) => void;
   onOpenReviews: (course: DivingCourseApiItem) => void;
+  onOpenFaqs: (course: DivingCourseApiItem) => void;
 }
 
 export default function DivingCoursesTable({
@@ -30,10 +32,11 @@ export default function DivingCoursesTable({
   onOpenImages,
   onOpenFacilities,
   onOpenReviews,
+  onOpenFaqs,
 }: DivingCoursesTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-xs">
         <div className="p-8 text-center text-xs text-gray-400 font-medium">
           Loading diving courses...
         </div>
@@ -43,8 +46,8 @@ export default function DivingCoursesTable({
 
   if (courses.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-xs">
-        <p className="text-sm font-bold text-[#013E51] mb-1">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-12 text-center shadow-xs">
+        <p className="text-sm font-bold text-[#101C49] mb-1">
           No Diving Courses Found
         </p>
         <p className="text-xs text-gray-500">
@@ -55,11 +58,11 @@ export default function DivingCoursesTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-xs">
+    <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="border-b border-gray-100 bg-[#FAF7F2]/60 text-[#013E51] font-bold text-[11px] uppercase tracking-wider">
+            <tr className="border-b border-gray-100 bg-[#FAF7F2]/60 text-[#101C49] font-bold text-[11px] uppercase tracking-wider">
               <th className="py-3 px-4">Course</th>
               <th className="py-3 px-4">Price</th>
               <th className="py-3 px-4">Rating & Reviews</th>
@@ -85,7 +88,7 @@ export default function DivingCoursesTable({
                       <div
                         onClick={() => onOpenImages(course)}
                         title="Manage photos"
-                        className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-200 cursor-pointer hover:ring-2 hover:ring-[#013E51]/30 transition group/img shadow-2xs"
+                        className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-200 cursor-pointer hover:ring-2 hover:ring-[#101C49]/30 transition group/img shadow-2xs"
                       >
                         {fullCover ? (
                           <Image
@@ -102,12 +105,12 @@ export default function DivingCoursesTable({
                           </div>
                         )}
                         <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur-xs">
-                          <FiImage className="w-2.5 h-2.5 text-[#E8B34A]" />
+                          <FiImage className="w-2.5 h-2.5 text-[#FDE61A]" />
                           <span>{photosCount}</span>
                         </span>
                       </div>
                       <div className="min-w-0 max-w-xs sm:max-w-sm">
-                        <div className="font-bold text-[#013E51] truncate text-xs sm:text-sm">
+                        <div className="font-bold text-[#101C49] truncate text-xs sm:text-sm">
                           {course.name}
                         </div>
                         <p className="text-[11px] text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">
@@ -117,8 +120,22 @@ export default function DivingCoursesTable({
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-4 font-bold text-[#013E51] whitespace-nowrap">
-                    ${Number(course.price || 0).toLocaleString()} {course.currency || "USD"}
+                  <td className="py-3.5 px-4 font-bold text-[#101C49] whitespace-nowrap">
+                    <div>
+                      ${Number(course.price || 0).toLocaleString()} {course.currency || "USD"}
+                    </div>
+                    {course.prices && course.prices.length > 0 && (
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {course.prices.map((p) => (
+                          <span
+                            key={`${p.id}-${p.key}`}
+                            className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#FAF7F2] border border-[#101C49]/10 text-[10px] font-semibold text-[#101C49]"
+                          >
+                            {p.key}: {Number(p.amount || 0).toLocaleString()}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </td>
 
                   <td className="py-3.5 px-4 whitespace-nowrap">
@@ -126,10 +143,10 @@ export default function DivingCoursesTable({
                       type="button"
                       onClick={() => onOpenReviews(course)}
                       title="View & moderate reviews"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF7F2] border border-[#013E51]/10 hover:border-[#013E51]/30 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF7F2] border border-[#101C49]/10 hover:border-[#101C49]/30 transition cursor-pointer"
                     >
-                      <FaStar className="w-3 h-3 text-[#E8B34A]" />
-                      <span className="text-xs font-bold text-[#013E51]">
+                      <FaStar className="w-3 h-3 text-[#FDE61A]" />
+                      <span className="text-xs font-bold text-[#101C49]">
                         {Number(course.rating || 0).toFixed(1)}
                       </span>
                       <span className="text-[11px] text-gray-400 font-medium">
@@ -143,7 +160,7 @@ export default function DivingCoursesTable({
                       type="button"
                       onClick={() => onOpenFacilities(course)}
                       title="Reorder facilities"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#013E51]/5 text-[#013E51] border border-[#013E51]/15 hover:bg-[#013E51]/10 transition cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#101C49]/5 text-[#101C49] border border-[#101C49]/15 hover:bg-[#101C49]/10 transition cursor-pointer"
                     >
                       <span>{facilitiesCount} Facilities</span>
                     </button>
@@ -155,7 +172,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onOpenImages(course)}
                         title="Manage photos"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiImage className="w-3.5 h-3.5" />
                       </button>
@@ -163,15 +180,23 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onOpenReviews(course)}
                         title="Manage reviews"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiMessageSquare className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
+                        onClick={() => onOpenFaqs(course)}
+                        title="Manage FAQs"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] hover:bg-gray-50 transition cursor-pointer"
+                      >
+                        <FiHelpCircle className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => onOpenFacilities(course)}
                         title="Reorder facilities"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiLayers className="w-3.5 h-3.5" />
                       </button>
@@ -179,7 +204,7 @@ export default function DivingCoursesTable({
                         type="button"
                         onClick={() => onEdit(course)}
                         title="Edit course"
-                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#101C49] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-3.5 h-3.5" />
                       </button>

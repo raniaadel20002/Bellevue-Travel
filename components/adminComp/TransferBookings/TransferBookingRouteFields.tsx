@@ -46,15 +46,15 @@ export default function TransferBookingRouteFields({
   };
 
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
+    <div className="space-y-3 font-sans">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
           Route & Transfer Type
         </h3>
         <button
           type="button"
           onClick={handleSwapLocations}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#013E51] hover:text-[#E8B34A] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101C49] hover:text-[#FDE61A] transition-colors cursor-pointer"
           title="Swap Pickup and Drop-off locations if reverse route is available"
         >
           <FiRepeat className="w-3.5 h-3.5" />
@@ -69,7 +69,7 @@ export default function TransferBookingRouteFields({
             value={fromLocationId}
             onChange={(e) => setFromLocationId(e.target.value)}
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value="">Select origin...</option>
             {fromLocations.map((loc) => (
@@ -86,7 +86,7 @@ export default function TransferBookingRouteFields({
             value={toLocationId}
             onChange={(e) => setToLocationId(e.target.value)}
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value="">Select destination...</option>
             {toLocations.map((loc) => (
@@ -102,7 +102,7 @@ export default function TransferBookingRouteFields({
           <select
             value={tripType}
             onChange={(e) => setTripType(Number(e.target.value) as TransferTripTypeEnum)}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value={TransferTripTypeEnum.OneWay}>One Way</option>
             <option value={TransferTripTypeEnum.RoundTrip}>Round Trip</option>

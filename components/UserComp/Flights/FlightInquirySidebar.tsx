@@ -1,12 +1,11 @@
 "use client";
 
 import React from "react";
-import { FiArrowRight, FiLoader } from "react-icons/fi";
+import { FiLoader } from "react-icons/fi";
 import {
   CreateFlightPassengerPayload,
   FlightBookingTypeEnum,
   FlightTripTypeEnum,
-  PassengerTypeEnum,
 } from "@/models/flightBooking";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
@@ -34,7 +33,6 @@ function extractAirportCode(val: string, fallback: string): string {
 }
 
 export default function FlightInquirySidebar({
-  bookingType,
   tripType,
   departureAirport,
   arrivalAirport,
@@ -49,19 +47,13 @@ export default function FlightInquirySidebar({
 }: FlightInquirySidebarProps) {
   const { locale, dictionary } = useLocale();
   const t = dictionary.flightsPage;
+  const fDict = t as unknown as Record<string, string>;
 
   const isRoundTrip = tripType === FlightTripTypeEnum.RoundTrip;
   const origCode = extractAirportCode(departureAirport, "ORIG");
   const destCode = extractAirportCode(arrivalAirport, "DEST");
   const retOrigCode = extractAirportCode(returnDepartureAirport, destCode);
   const retDestCode = extractAirportCode(returnArrivalAirport, origCode);
-
-  const serviceBadge =
-    bookingType === FlightBookingTypeEnum.EgyptToCountry
-      ? t.outboundTitle
-      : bookingType === FlightBookingTypeEnum.CountryToEgypt
-      ? t.inboundTitle
-      : t.domesticTitle;
 
   const formatShortDate = (dateStr: string) => {
     if (!dateStr) return "--";
@@ -70,19 +62,8 @@ export default function FlightInquirySidebar({
     return d.toLocaleDateString(locale, {
       month: "short",
       day: "numeric",
-      year: "numeric",
     });
   };
-
-  const adults = passengers.filter(
-    (p) => p.passengerType === PassengerTypeEnum.Adult
-  ).length;
-  const children = passengers.filter(
-    (p) => p.passengerType === PassengerTypeEnum.Child
-  ).length;
-  const infants = passengers.filter(
-    (p) => p.passengerType === PassengerTypeEnum.Infant
-  ).length;
 
   let totalWeightKg = 0;
   let totalPieces = 0;
@@ -96,44 +77,45 @@ export default function FlightInquirySidebar({
   });
 
   return (
-    <aside className="bg-white rounded-[24px] p-6 shadow-sm border border-[#E5DDD0] lg:sticky lg:top-24 space-y-5">
-      {/* Top Badge & Journey Type */}
-      <div className="flex items-center justify-between">
-        <span className="px-3 py-1 rounded-full bg-[#E8B34A] text-[#013E51] text-[11px] font-bold">
-          {serviceBadge}
+    <aside className="bg-white rounded-[24px] p-6 shadow-[0px_4px_24px_rgba(16,28,73,0.06)] border border-slate-100 lg:sticky lg:top-24 space-y-5">
+      <div>
+        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#1A3399]">
+          {fDict.yourEnquiry || "YOUR ENQUIRY"}
         </span>
-        <span className="text-xs font-semibold text-[#013E51]/70">
-          {isRoundTrip ? t.roundTrip : t.oneWay}
-        </span>
+        <h3 className="font-heading text-2xl font-bold text-[#101C49] mt-0.5">
+          {t.sidebarTitle}
+        </h3>
       </div>
-
-      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
-        {t.sidebarTitle}
-      </h3>
 
       {/* Route Preview */}
       <div className="flex items-center justify-between gap-2 py-2">
         <div className="min-w-0">
-          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
+          <p className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] leading-none">
             {origCode}
           </p>
-          <p className="text-[11px] text-[#013E51]/60 mt-1 truncate max-w-[100px]">
+          <p className="text-[11px] text-[#5B6580] mt-1 truncate max-w-[95px]">
             {departureAirport || "--"}
           </p>
         </div>
 
-        <div className="flex flex-col items-center shrink-0">
-          <FiArrowRight className="w-4 h-4 text-[#E8B34A]" />
-          <span className="text-[9px] font-bold tracking-widest uppercase text-[#013E51]/50 mt-0.5">
-            {isRoundTrip ? `2 ${t.legPlural}` : `1 ${t.legSingular}`}
+        <div className="flex flex-col items-center gap-1 shrink-0">
+          <img
+            src="/Flights/svg.svg"
+            alt=""
+            width={22}
+            height={22}
+            className="w-[22px] h-[22px]"
+          />
+          <span className="px-2.5 py-0.5 rounded-full text-[#FDE61A] text-[10px] font-bold uppercase tracking-wider">
+            {isRoundTrip ? t.roundTrip : t.oneWay}
           </span>
         </div>
 
         <div className="min-w-0 text-right">
-          <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
+          <p className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] leading-none">
             {destCode}
           </p>
-          <p className="text-[11px] text-[#013E51]/60 mt-1 truncate max-w-[100px]">
+          <p className="text-[11px] text-[#5B6580] mt-1 truncate max-w-[95px]">
             {arrivalAirport || "--"}
           </p>
         </div>
@@ -141,96 +123,81 @@ export default function FlightInquirySidebar({
 
       {/* Outbound & Return Date Cards */}
       <div className="space-y-2.5">
-        <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-between gap-2">
+        <div className="p-3 rounded-xl bg-[#EAF0FC] border border-slate-200/70 flex items-center justify-between gap-2">
           <div>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#013E51]/55">
+            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#5B6580]">
               {t.outboundSummary}
             </span>
-            <span className="text-xs font-bold text-[#013E51]">
+            <span className="text-xs font-extrabold text-[#101C49]">
               {formatShortDate(departureDate)}
-              {departureTime ? ` • ${departureTime}` : ""}
+              {departureTime ? ` · ${departureTime}` : ""}
             </span>
           </div>
-          <span className="px-2 py-0.5 rounded-md bg-white border border-[#E5DDD0] text-[10px] font-bold text-[#013E51]">
-            {origCode} → {destCode}
+          <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200/80 text-[10px] font-extrabold text-[#1A3399]">
+            {origCode} &rarr; {destCode}
           </span>
         </div>
 
         {isRoundTrip && (
-          <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-[#EAF0FC] border border-slate-200/70 flex items-center justify-between gap-2">
             <div>
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-[#013E51]/55">
+              <span className="block text-[9px] font-extrabold uppercase tracking-wider text-[#5B6580]">
                 {t.returnSummary}
               </span>
-              <span className="text-xs font-bold text-[#013E51]">
+              <span className="text-xs font-extrabold text-[#101C49]">
                 {formatShortDate(returnDate)}
-                {returnTime ? ` • ${returnTime}` : ""}
+                {returnTime ? ` · ${returnTime}` : ""}
               </span>
             </div>
-            <span className="px-2 py-0.5 rounded-md bg-white border border-[#E5DDD0] text-[10px] font-bold text-[#013E51]">
-              {retOrigCode} → {retDestCode}
+            <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200/80 text-[10px] font-extrabold text-[#1A3399]">
+              {retOrigCode} &rarr; {retDestCode}
             </span>
           </div>
         )}
       </div>
 
-      {/* Passenger Manifest Breakdown */}
-      <div className="space-y-2 pt-1">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-bold uppercase tracking-wider text-[#013E51]/60">
-            {t.manifestSummary}
-          </span>
-          <span className="font-bold text-[#013E51]">
-            {passengers.length} {t.totalLabel}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <span className="px-2.5 py-1 rounded-full bg-[#013E51] text-white text-[11px] font-bold">
-            {adults} {t.adult}
-          </span>
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-[#013E51] text-[11px] font-bold">
-            {children} {t.child}
-          </span>
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-[#013E51] text-[11px] font-bold">
-            {infants} {t.infant}
+      {/* Passenger & Baggage Summary Lines */}
+      <div className="pt-2 border-t border-slate-100 space-y-1 text-xs text-[#5B6580]">
+        <div className="flex items-center justify-between">
+          <span>
+            {t.manifestSummary}: {passengers.length}{" "}
+            {passengers.length === 1
+              ? t.passengerCountSingular
+              : t.passengerCountPlural}
           </span>
         </div>
-      </div>
-
-      {/* Total Baggage Allowance */}
-      <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0]">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
-          {t.totalBaggage}
-        </span>
-        <p className="font-[family-name:var(--font-cormorant)] text-3xl font-bold text-[#013E51] leading-none">
-          {totalWeightKg} kg
-        </p>
-        <p className="text-[11px] text-[#013E51]/65 mt-1">
-          {totalPieces} {t.piecesAcrossManifest}
-        </p>
+        <div>
+          {t.totalBaggage}: {totalWeightKg} kg ({totalPieces}{" "}
+          {t.piecesAcrossManifest})
+        </div>
       </div>
 
       {/* Submit Action */}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-semibold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+        className="w-full py-3.5 rounded-full bg-[#1A3399] hover:bg-[#101C49] text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
-            <FiLoader className="w-4 h-4 animate-spin text-[#E8B34A]" />
+            <FiLoader className="w-4 h-4 animate-spin text-[#FDE61A]" />
             <span>{t.submitting}</span>
           </>
         ) : (
           <>
             <span>{t.submitRequest}</span>
-            <FiArrowRight className="w-4 h-4" />
+            <img
+              src="/Flights/Vector.svg"
+              alt=""
+              width={11}
+              height={11}
+              className="w-3 h-3 brightness-0 invert"
+            />
           </>
         )}
       </button>
 
-      <p className="text-[11px] text-center text-[#013E51]/60 leading-relaxed">
+      <p className="text-[11px] text-center text-[#5B6580] leading-relaxed">
         {t.sidebarNotice}
       </p>
     </aside>

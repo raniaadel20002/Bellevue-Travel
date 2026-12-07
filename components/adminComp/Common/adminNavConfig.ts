@@ -19,6 +19,7 @@ import {
   FiLayers,
   FiNavigation,
   FiGlobe,
+  FiSettings,
 } from "react-icons/fi";
 
 export interface NavItemConfig {
@@ -124,6 +125,18 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           href: "/admin/blogs",
           icon: FiBookOpen,
           active: pathname.startsWith("/admin/blogs"),
+        },
+        {
+          label: "Hero Images",
+          href: "/admin/hero-images",
+          icon: FiImage,
+          active: pathname.startsWith("/admin/hero-images"),
+        },
+        {
+          label: "Site Settings",
+          href: "/admin/settings",
+          icon: FiSettings,
+          active: pathname.startsWith("/admin/settings"),
         },
         // {
         //   label: "Media Gallery",

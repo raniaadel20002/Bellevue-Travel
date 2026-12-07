@@ -47,7 +47,7 @@ export default function TripTypeCard({
         style={{
           background: "linear-gradient(180deg, #FFFFFF 0%, #013E51 90%)",
         }}
-        className="group relative block w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#E8B34A] shadow-[0px_10px_30px_rgba(1,62,81,0.14)] hover:shadow-[0px_20px_45px_rgba(1,62,81,0.25)] transition-all duration-300"
+        className="group relative block w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#FDE61A] shadow-[0px_10px_30px_rgba(1,62,81,0.14)] hover:shadow-[0px_20px_45px_rgba(1,62,81,0.25)] transition-all duration-300"
       >
         {/* Background Trip Type Image */}
         <Image
@@ -71,14 +71,14 @@ export default function TripTypeCard({
         {/* Card Bottom: Big Title & Circular Action Button */}
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 lg:p-8 xl:p-9 flex items-end justify-between gap-4 z-10">
           <div className="pr-2 min-w-0 flex-1">
-            <h3 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-[36px] lg:text-[42px] xl:text-[46px] font-medium text-white tracking-normal leading-[1.12] group-hover:text-[#E8B34A] transition-colors">
+            <h3 className="font-heading text-3xl sm:text-[36px] lg:text-[42px] xl:text-[46px] font-medium text-white tracking-normal leading-[1.12] group-hover:text-[#FDE61A] transition-colors">
               {tripType.name}
             </h3>
           </div>
 
           <div
             aria-hidden="true"
-            className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 lg:w-[48px] lg:h-[48px] rounded-full border-[1.5px] border-white/85 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-[#E8B34A] group-hover:border-[#E8B34A] group-hover:text-[#013E51] shadow-xs"
+            className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 lg:w-[48px] lg:h-[48px] rounded-full border-[1.5px] border-white/85 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-[#FDE61A] group-hover:border-[#FDE61A] group-hover:text-[#101C49] shadow-xs"
           >
             <FiArrowRight className="w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
           </div>

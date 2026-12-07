@@ -18,6 +18,7 @@ import TripFormDrawer from "./TripFormDrawer";
 import TripImagesDrawer from "./TripImagesDrawer";
 import TripServicesDrawer from "./TripServicesDrawer";
 import TripPrivateTransfersDrawer from "./TripPrivateTransfersDrawer";
+import TripFaqDrawer from "./TripFaqDrawer";
 import TripStatusModal from "./TripStatusModal";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
@@ -45,6 +46,7 @@ export default function AdminTripsPage() {
     isOpen: boolean;
     trip: TripApiItem | null;
   }>({ isOpen: false, trip: null });
+  const [faqTrip, setFaqTrip] = useState<TripApiItem | null>(null);
   const [statusModal, setStatusModal] = useState<{
     isOpen: boolean;
     item: TripApiItem | null;
@@ -168,9 +170,9 @@ export default function AdminTripsPage() {
         <button
           type="button"
           onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Excursion</span>
         </button>
       }
@@ -209,6 +211,7 @@ export default function AdminTripsPage() {
           onEdit={handleEdit}
           onManageImages={handleManageImages}
           onManageServices={handleManageServices}
+          onManageFaqs={setFaqTrip}
           onManagePrivateTransfers={handleManagePrivateTransfers}
           onToggleStatus={handleToggleStatusPrompt}
         />
@@ -250,6 +253,8 @@ export default function AdminTripsPage() {
             setPrivateTransfersDrawer({ isOpen: false, trip: null })
           }
         />
+
+        <TripFaqDrawer trip={faqTrip} onClose={() => setFaqTrip(null)} />
 
         <TripStatusModal
           isOpen={statusModal.isOpen}

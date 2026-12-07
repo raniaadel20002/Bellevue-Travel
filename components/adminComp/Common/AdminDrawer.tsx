@@ -57,21 +57,21 @@ export default function AdminDrawer({
       {/* Right-Docked Drawer Sidebar */}
       <aside
         onClick={(e) => e.stopPropagation()}
-        className={`fixed inset-y-0 right-0 z-50 w-full ${widthClassName} h-screen h-dvh bg-white border-l border-[#013E51]/10 shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-in-out translate-x-0`}
+        className={`fixed inset-y-0 right-0 z-50 w-full ${widthClassName} h-screen h-dvh bg-white border-l border-[#101C49]/10 shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-in-out translate-x-0`}
       >
         {/* Pinned Header */}
-        <div className="p-6 sm:p-7 border-b border-[#013E51]/10 bg-white shrink-0 flex items-start justify-between gap-4">
+        <div className="p-6 sm:p-7 border-b border-[#101C49]/10 bg-white shrink-0 flex items-start justify-between gap-4">
           <div className="min-w-0">
             {eyebrow && (
-              <span className="font-[family-name:var(--font-lato)] text-[10px] font-bold uppercase tracking-[0.22em] text-[#E8B34A] block mb-1">
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#FDE61A] block mb-1">
                 {eyebrow}
               </span>
             )}
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] leading-tight">
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] leading-tight">
               {title}
             </h3>
             {subtitle && (
-              <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888] mt-1">
+              <p className="font-sans text-xs text-[#888888] mt-1">
                 {subtitle}
               </p>
             )}
@@ -82,7 +82,7 @@ export default function AdminDrawer({
             onClick={onClose}
             disabled={disableClose}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50 shrink-0"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50 shrink-0"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -95,7 +95,7 @@ export default function AdminDrawer({
 
         {/* Optional Pinned Footer */}
         {footer && (
-          <div className="p-5 sm:p-6 border-t border-[#013E51]/10 bg-[#FAF7F2]/60 shrink-0">
+          <div className="p-5 sm:p-6 border-t border-[#101C49]/10 bg-[#FAF7F2]/60 shrink-0">
             {footer}
           </div>
         )}

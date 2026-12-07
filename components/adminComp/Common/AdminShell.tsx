@@ -55,17 +55,17 @@ export default function AdminShell({
   const workspaceContent = (
     <>
       {/* Mobile Top Bar */}
-      <header className="lg:hidden h-16 shrink-0 bg-white border-b border-[#013E51]/10 px-4 flex items-center justify-between">
+      <header className="lg:hidden h-16 shrink-0 bg-white border-b border-[#101C49]/10 px-4 flex items-center justify-between">
         <button
           type="button"
           onClick={() => setSidebarOpen(true)}
           aria-label="Open navigation menu"
-          className="p-2 rounded-xl text-[#013E51] hover:bg-gray-100 cursor-pointer"
+          className="p-2 rounded-xl text-[#101C49] hover:bg-gray-100 cursor-pointer"
         >
           <FiMenu className="w-5 h-5" />
         </button>
-        <span className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#013E51] uppercase tracking-wider">
-          Egypt Travel Swiss Admin
+        <span className="font-heading text-lg font-bold text-[#101C49] uppercase tracking-wider">
+          Bellevue Travel Admin
         </span>
         <div className="w-9" />
       </header>
@@ -80,15 +80,15 @@ export default function AdminShell({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
             <div>
               {eyebrow && (
-                <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.22em] text-[#E8B34A] block mb-1.5">
+                <span className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-[#1A3399] block mb-1.5">
                   {eyebrow}
                 </span>
               )}
-              <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#013E51] leading-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#101C49] leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-1 max-w-2xl">
+                <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-1 max-w-2xl">
                   {subtitle}
                 </p>
               )}
@@ -109,7 +109,7 @@ export default function AdminShell({
   }
 
   return (
-    <div className="h-screen h-dvh bg-[#FAF7F2] flex overflow-hidden">
+    <div className="h-screen h-dvh bg-[#F7F8FC] font-sans flex overflow-hidden">
       <AdminSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

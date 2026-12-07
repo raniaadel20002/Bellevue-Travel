@@ -27,7 +27,7 @@ export default function PrivateTransferDeleteModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#013E51]/50 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101C49]/50 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-red-100 text-center animate-in zoom-in-95 duration-150">
         <button
@@ -35,7 +35,7 @@ export default function PrivateTransferDeleteModal({
           onClick={onClose}
           disabled={isLoading}
           aria-label="Close dialog"
-          className="absolute top-4 right-4 p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
         >
           <FiX className="w-5 h-5" />
         </button>
@@ -44,16 +44,16 @@ export default function PrivateTransferDeleteModal({
           <FiAlertTriangle className="w-6 h-6" />
         </div>
 
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           Remove Transfer Rate
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs text-gray-500 mt-1.5 leading-relaxed">
+        <p className="font-sans text-xs text-gray-500 mt-1.5 leading-relaxed">
           Are you sure you want to remove the rate of{" "}
           <strong className="text-emerald-700 font-bold">
             &euro;{item.price}
           </strong>{" "}
           for{" "}
-          <strong className="text-[#013E51] font-bold">
+          <strong className="text-[#101C49] font-bold">
             {item.vehicleName} ({item.from} - {item.to} persons)
           </strong>{" "}
           on trip &quot;{item.tripName || `#${item.tripId}`}&quot;?

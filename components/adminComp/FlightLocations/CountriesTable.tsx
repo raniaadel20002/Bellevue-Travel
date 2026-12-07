@@ -18,7 +18,7 @@ export default function CountriesTable({
 }: CountriesTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-14 bg-gray-50 rounded-xl w-full" />
@@ -31,14 +31,14 @@ export default function CountriesTable({
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-3">
-          <FiGlobe className="w-6 h-6 text-[#013E51]" />
+      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 text-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-3">
+          <FiGlobe className="w-6 h-6 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Countries Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
           No flight transfer countries match your criteria. Click &quot;Add Country&quot; to create one.
         </p>
       </div>
@@ -46,18 +46,18 @@ export default function CountriesTable({
   }
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
+    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#013E51]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/60 font-[family-name:var(--font-lato)]">
+            <tr className="border-b border-[#101C49]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#101C49]/60 font-sans">
               <th className="py-4 px-5 sm:px-6">ID</th>
               <th className="py-4 px-5 sm:px-6">Country Name</th>
               <th className="py-4 px-5 sm:px-6">Created Date</th>
               <th className="py-4 px-5 sm:px-6 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#013E51]/6 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-[#101C49]/6 text-xs sm:text-sm font-sans">
             {items.map((item) => (
               <tr
                 key={item.id}
@@ -71,10 +71,10 @@ export default function CountriesTable({
                 {/* Country Name */}
                 <td className="py-4 px-5 sm:px-6">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-                      <FiGlobe className="w-4 h-4 text-[#013E51]" />
+                    <div className="w-8 h-8 rounded-lg bg-[#101C49]/5 text-[#101C49] flex items-center justify-center shrink-0">
+                      <FiGlobe className="w-4 h-4 text-[#101C49]" />
                     </div>
-                    <span className="font-bold text-[#013E51] text-sm">
+                    <span className="font-bold text-[#101C49] text-sm">
                       {item.name}
                     </span>
                   </div>
@@ -83,7 +83,7 @@ export default function CountriesTable({
                 {/* Created Date */}
                 <td className="py-4 px-5 sm:px-6 text-xs text-[#888888]">
                   <div className="flex items-center gap-1.5">
-                    <FiCalendar className="w-3.5 h-3.5 text-[#013E51]/40" />
+                    <FiCalendar className="w-3.5 h-3.5 text-[#101C49]/40" />
                     <span>
                       {item.createdAt
                         ? new Date(item.createdAt).toLocaleDateString()
@@ -99,16 +99,16 @@ export default function CountriesTable({
                       type="button"
                       onClick={() => onViewCities(item.id)}
                       title="View cities belonging to this country"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer border border-[#013E51]/10"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-white transition cursor-pointer border border-[#101C49]/10"
                     >
-                      <FiCompass className="w-3 h-3 text-[#E8B34A]" />
+                      <FiCompass className="w-3 h-3 text-[#FDE61A]" />
                       <span>Cities</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onEdit(item)}
                       aria-label={`Edit ${item.name}`}
-                      className="p-2 rounded-xl text-[#013E51]/70 hover:text-[#013E51] hover:bg-[#FAF7F2] cursor-pointer transition"
+                      className="p-2 rounded-xl text-[#101C49]/70 hover:text-[#101C49] hover:bg-[#FAF7F2] cursor-pointer transition"
                     >
                       <FiEdit2 className="w-4 h-4" />
                     </button>

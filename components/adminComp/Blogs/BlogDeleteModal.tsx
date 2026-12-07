@@ -22,7 +22,7 @@ export default function BlogDeleteModal({
   if (!isOpen || !blog) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
@@ -49,7 +49,7 @@ export default function BlogDeleteModal({
         <div className="p-6 space-y-4">
           <p className="text-sm text-gray-600 leading-relaxed">
             Are you sure you want to permanently delete{" "}
-            <span className="font-bold text-[#013E51]">
+            <span className="font-bold text-[#101C49]">
               &ldquo;{blog.title}&rdquo;
             </span>{" "}
             (Blog #{blog.id}) along with all its sections and uploaded media? This action

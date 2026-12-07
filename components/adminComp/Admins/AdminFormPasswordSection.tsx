@@ -17,7 +17,7 @@ export default function AdminFormPasswordSection({
   return (
     <div className="space-y-2 pt-1">
       <div className="space-y-1">
-        <label className="block text-xs font-bold uppercase tracking-wider text-[#013E51]">
+        <label className="block text-xs font-bold uppercase tracking-wider text-[#101C49]">
           Password *
         </label>
         <div className="relative">
@@ -27,13 +27,13 @@ export default function AdminFormPasswordSection({
             value={password}
             onChange={(e) => onPasswordChange(e.target.value)}
             placeholder="Strong administrator password"
-            className="w-full pl-9 pr-11 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+            className="w-full pl-9 pr-11 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
           />
           <FiLock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#013E51] p-1 cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#101C49] p-1 cursor-pointer"
           >
             {showPassword ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
           </button>

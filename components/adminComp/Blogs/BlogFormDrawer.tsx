@@ -111,28 +111,28 @@ export default function BlogFormDrawer({
     try {
       const savedBlog = editingBlog
         ? await updateMutation.mutateAsync({
+          id: editingBlog.id,
+          payload: {
             id: editingBlog.id,
-            payload: {
-              id: editingBlog.id,
-              title,
-              content,
-              blogSections: sections.map((s) => ({
-                id: s.id || 0,
-                sectionNumber: s.sectionNumber,
-                title: s.title,
-                content: s.content,
-              })),
-            },
-          })
-        : await createMutation.mutateAsync({
             title,
             content,
             blogSections: sections.map((s) => ({
+              id: s.id || 0,
               sectionNumber: s.sectionNumber,
               title: s.title,
               content: s.content,
             })),
-          });
+          },
+        })
+        : await createMutation.mutateAsync({
+          title,
+          content,
+          blogSections: sections.map((s) => ({
+            sectionNumber: s.sectionNumber,
+            title: s.title,
+            content: s.content,
+          })),
+        });
 
       toast.success(
         editingBlog
@@ -177,16 +177,16 @@ export default function BlogFormDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 overflow-hidden font-sans">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
       />
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-2xl bg-white shadow-2xl flex flex-col">
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#101C49] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#FDE61A] font-bold block">
                 Multi-Language Travel Editor
               </span>
               <h2 className="text-lg font-bold">
@@ -205,7 +205,7 @@ export default function BlogFormDrawer({
 
           {isEdit && isLoadingMultiLang ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
-              <FiLoader className="w-6 h-6 animate-spin text-[#013E51]" />
+              <FiLoader className="w-6 h-6 animate-spin text-[#101C49]" />
               <span className="text-xs font-medium">
                 Loading article translations across 5 languages...
               </span>
@@ -225,13 +225,13 @@ export default function BlogFormDrawer({
                 onDeleteExistingCover={
                   editingBlog?.id
                     ? async () => {
-                        try {
-                          await deleteCoverMutation.mutateAsync(editingBlog.id);
-                          toast.success("Cover image removed.");
-                        } catch {
-                          toast.error("Failed to delete cover image.");
-                        }
+                      try {
+                        await deleteCoverMutation.mutateAsync(editingBlog.id);
+                        toast.success("Cover image removed.");
+                      } catch {
+                        toast.error("Failed to delete cover image.");
                       }
+                    }
                     : undefined
                 }
               />
@@ -259,15 +259,15 @@ export default function BlogFormDrawer({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
                 >
-                  <FiSave className="w-4 h-4 text-[#E8B34A]" />
+                  <FiSave className="w-4 h-4 text-[#FDE61A]" />
                   <span>
                     {isSubmitting
                       ? "Saving & Uploading..."
                       : editingBlog
-                      ? "Update Article"
-                      : "Publish Article"}
+                        ? "Update Article"
+                        : "Publish Article"}
                   </span>
                 </button>
               </div>

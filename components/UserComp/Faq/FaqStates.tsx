@@ -43,7 +43,7 @@ export function LoadingState({ count = 6 }: LoadingStateProps) {
         <motion.div
           key={i}
           {...skeletonVariant(i)}
-          className="bg-white rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#013E51]/6"
+          className="bg-white rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#101C49]/6"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 space-y-3">
@@ -78,10 +78,10 @@ export function ErrorState({ dict }: ErrorStateProps) {
       <div className="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
         <FiAlertCircle className="w-8 h-8" />
       </div>
-      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] mb-2">
         {dict.errorTitle}
       </h2>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
+      <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
         {dict.errorDescription}
       </p>
     </motion.div>
@@ -103,20 +103,20 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[28px] p-12 sm:p-16 text-center border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]"
+      className="bg-white rounded-[28px] p-12 sm:p-16 text-center border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]"
     >
-      <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-4">
+      <div className="w-16 h-16 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-4">
         <FiHelpCircle className="w-8 h-8" />
       </div>
-      <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mb-2">
+      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49] mb-2">
         {dict.emptyTitle}
       </h2>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto mb-6">
+      <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mx-auto mb-6">
         {dict.emptyDescription}
       </p>
       <Link
         href={`/${locale}/contact`}
-        className="inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
+        className="inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#101C49] text-white font-sans text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
       >
         {dict.contactSupport}
       </Link>
@@ -139,15 +139,15 @@ export function NoResultsState({ dict }: NoResultsStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[24px] p-10 sm:p-12 text-center border border-[#E8B34A]/20 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.04)]"
+      className="bg-white rounded-[24px] p-10 sm:p-12 text-center border border-[#FDE61A]/20 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.04)]"
     >
-      <div className="w-14 h-14 rounded-xl bg-[#E8B34A]/10 text-[#E8B34A] flex items-center justify-center mx-auto mb-4">
+      <div className="w-14 h-14 rounded-xl bg-[#FDE61A]/10 text-[#FDE61A] flex items-center justify-center mx-auto mb-4">
         <FiSearch className="w-7 h-7" />
       </div>
-      <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
+      <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] mb-2">
         {dict.noResultsTitle}
       </h3>
-      <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
+      <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mx-auto">
         {dict.noResultsDescription}
       </p>
     </motion.div>

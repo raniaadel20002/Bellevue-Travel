@@ -18,11 +18,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/HotelImages/2' \
+  'https://belvu.runasp.net/api/HotelImages/2' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/HotelImages/2
+https://belvu.runasp.net/api/HotelImages/2
 Server response
 Code	Details
 200	
@@ -163,7 +163,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/HotelImages/2' \
+  'https://belvu.runasp.net/api/HotelImages/2' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: multipart/form-data' \
@@ -171,7 +171,7 @@ curl -X 'POST' \
   -F 'images=@Sheikh Zayed.jpg;type=image/jpeg' \
   -F 'images=@image3.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/HotelImages/2
+https://belvu.runasp.net/api/HotelImages/2
 Server response
 Code	Details
 200	
@@ -313,11 +313,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/HotelImages/2/3' \
+  'https://belvu.runasp.net/api/HotelImages/2/3' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/HotelImages/2/3
+https://belvu.runasp.net/api/HotelImages/2/3
 Server response
 Code	Details
 200	
@@ -429,11 +429,11 @@ Responses
 Curl
 
 curl -X 'PUT' \
-  'https://touristy.runasp.net/api/HotelImages/2/2/primary' \
+  'https://belvu.runasp.net/api/HotelImages/2/2/primary' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/HotelImages/2/2/primary
+https://belvu.runasp.net/api/HotelImages/2/2/primary
 Server response
 Code	Details
 200	
@@ -557,7 +557,7 @@ Responses
 Curl
 
 curl -X 'PUT' \
-  'https://touristy.runasp.net/api/HotelImages/2/reorder' \
+  'https://belvu.runasp.net/api/HotelImages/2/reorder' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: application/json' \
@@ -574,7 +574,7 @@ curl -X 'PUT' \
   ]
 }'
 Request URL
-https://touristy.runasp.net/api/HotelImages/2/reorder
+https://belvu.runasp.net/api/HotelImages/2/reorder
 Server response
 Code	Details
 200	

@@ -54,7 +54,7 @@ export default function FaqAccordionItem({
   return (
     <motion.div
       {...itemVariant}
-      className="bg-white rounded-[22px] sm:rounded-[26px] overflow-hidden shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#013E51]/6 transition-all duration-300 hover:shadow-[0px_6px_20px_0px_rgba(1,62,81,0.09)]"
+      className="bg-white rounded-[22px] sm:rounded-[26px] overflow-hidden shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#101C49]/6 transition-all duration-300 hover:shadow-[0px_6px_20px_0px_rgba(1,62,81,0.09)]"
     >
       <button
         type="button"
@@ -62,19 +62,19 @@ export default function FaqAccordionItem({
         aria-expanded={isOpen}
         className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 cursor-pointer group"
       >
-        <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#E8B34A] transition-colors">
+        <span className="font-heading text-xl sm:text-2xl font-bold text-[#101C49] leading-snug group-hover:text-[#FDE61A] transition-colors">
           {item.text}
         </span>
 
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: reduced ? 0.1 : 0.3, ease: EASE }}
-          className="shrink-0 w-8 h-8 rounded-full bg-[#FAF7F2] flex items-center justify-center transition-colors group-hover:bg-[#E8B34A]/20"
+          className="shrink-0 w-8 h-8 rounded-full bg-[#FAF7F2] flex items-center justify-center transition-colors group-hover:bg-[#FDE61A]/20"
         >
           {isOpen ? (
             <FiMinus className="text-[#E07A5F] text-lg" />
           ) : (
-            <FiPlus className="text-[#013E51] text-lg" />
+            <FiPlus className="text-[#101C49] text-lg" />
           )}
         </motion.span>
       </button>
@@ -90,7 +90,7 @@ export default function FaqAccordionItem({
             className="overflow-hidden"
           >
             <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-0 border-t border-gray-100">
-              <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/80 leading-relaxed pt-4">
+              <p className="font-sans text-xs sm:text-sm text-[#101C49] leading-relaxed pt-4">
                 {item.answer}
               </p>
             </div>

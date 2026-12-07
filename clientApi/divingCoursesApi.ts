@@ -7,6 +7,7 @@ import {
   DivingCourseApiItem,
   DivingCourseImageApiItem,
   DivingCourseMultiLangDetails,
+  DivingCoursePriceItem,
   DivingCoursesQueryParams,
   DivingCourseReviewAverageData,
   DivingCourseReviewsQueryParams,
@@ -90,7 +91,7 @@ export async function getDivingCourseAllLanguages(
     facilityMap.set(fac.id || `idx-${idx}`, {
       id: fac.id,
       icon: fac.icon || "star",
-      order: fac.order ?? idx,
+      order: fac.order ?? idx + 1,
       name: { en: "", fr: "", ru: "", ro: "", it: "" },
       values: { en: "", fr: "", ru: "", ro: "", it: "" },
     });
@@ -113,6 +114,7 @@ export async function getDivingCourseAllLanguages(
     id: base.id,
     price: base.price,
     currency: base.currency,
+    prices: base.prices || [],
     name: {
       en: langMap.en?.name || "",
       fr: langMap.fr?.name || "",
@@ -133,12 +135,35 @@ export async function getDivingCourseAllLanguages(
   };
 }
 
+function normalizeDivingCoursePrices(
+  price: number,
+  prices?: DivingCoursePriceItem[],
+  currency = "USD"
+): DivingCoursePriceItem[] {
+  const validPrices = (prices || [])
+    .filter((item) => item && Number.isFinite(item.amount) && item.amount > 0 && item.key?.trim())
+    .map((item) => ({
+      key: item.key.trim(),
+      amount: item.amount,
+    }));
+
+  if (price > 0 && validPrices.length === 0) {
+    return [{ key: currency.trim() || "USD", amount: price }];
+  }
+
+  return validPrices;
+}
+
 export async function createDivingCourse(
   payload: CreateDivingCoursePayload
 ): Promise<DivingCourseApiItem> {
+  const normalizedPayload: CreateDivingCoursePayload = {
+    ...payload,
+    prices: normalizeDivingCoursePrices(payload.price, payload.prices),
+  };
   const response = await apiClient.post<ApiResponse<DivingCourseApiItem>>(
     "/api/DivingCourses",
-    payload
+    normalizedPayload
   );
   return response.data?.data;
 }
@@ -146,9 +171,13 @@ export async function createDivingCourse(
 export async function updateDivingCourse(
   payload: UpdateDivingCoursePayload
 ): Promise<DivingCourseApiItem> {
+  const normalizedPayload: UpdateDivingCoursePayload = {
+    ...payload,
+    prices: normalizeDivingCoursePrices(payload.price, payload.prices),
+  };
   const response = await apiClient.put<ApiResponse<DivingCourseApiItem>>(
     `/api/DivingCourses/${payload.id}`,
-    payload
+    normalizedPayload
   );
   return response.data?.data;
 }

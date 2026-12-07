@@ -56,12 +56,12 @@ export default function BookingNextStepsTimeline() {
   ];
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#013E51]/10 space-y-6">
+    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#101C49]/10 space-y-6">
       <div className="space-y-1">
         <span className="text-[11px] font-bold text-[#888888] uppercase tracking-wider block">
           {t.eyebrow}
         </span>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
           {t.title}
         </h3>
       </div>
@@ -79,19 +79,19 @@ export default function BookingNextStepsTimeline() {
             <motion.div
               key={step.number}
               variants={shouldReduce ? undefined : itemVariants}
-              className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 relative hover:border-[#013E51]/30 transition-all"
+              className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 relative hover:border-[#101C49]/30 transition-all"
             >
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#101C49] text-[#FDE61A] flex items-center justify-center shadow-xs">
                   <IconComp className="w-5 h-5" />
                 </div>
-                <span className="font-mono text-xl font-bold text-[#013E51]/20">
+                <span className="font-mono text-xl font-bold text-[#101C49]/20">
                   {step.number}
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <h4 className="font-bold text-sm text-[#013E51]">
+                <h4 className="font-bold text-sm text-[#101C49]">
                   {step.title}
                 </h4>
                 <p className="text-xs text-gray-500 leading-relaxed">

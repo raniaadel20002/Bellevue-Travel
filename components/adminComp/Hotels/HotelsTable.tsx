@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FiEdit2, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiHelpCircle, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 
@@ -12,6 +12,7 @@ interface HotelsTableProps {
   onManageImages: (item: HotelApiItem) => void;
   onManageRatePlans: (item: HotelApiItem) => void;
   onReorderFacilities: (item: HotelApiItem) => void;
+  onManageFaqs: (item: HotelApiItem) => void;
   onDelete: (item: HotelApiItem) => void;
 }
 
@@ -22,13 +23,14 @@ export default function HotelsTable({
   onManageImages,
   onManageRatePlans,
   onReorderFacilities,
+  onManageFaqs,
   onDelete,
 }: HotelsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-[24px] p-12 text-center border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
-        <div className="inline-block w-8 h-8 border-4 border-[#013E51]/20 border-t-[#013E51] rounded-full animate-spin mb-3" />
-        <p className="text-xs sm:text-sm font-semibold text-[#013E51]">
+      <div className="bg-white rounded-[24px] p-12 text-center border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+        <div className="inline-block w-8 h-8 border-4 border-[#101C49]/20 border-t-[#101C49] rounded-full animate-spin mb-3" />
+        <p className="text-xs sm:text-sm font-semibold text-[#101C49]">
           Loading resorts and hotel records...
         </p>
       </div>
@@ -37,11 +39,11 @@ export default function HotelsTable({
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-[24px] p-12 text-center border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
-        <p className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+      <div className="bg-white rounded-[24px] p-12 text-center border border-[#101C49]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]">
+        <p className="font-heading text-2xl font-bold text-[#101C49]">
           No Hotels or Resorts Found
         </p>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] mt-1.5">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] mt-1.5">
           Try clearing your filters or create a new hotel record.
         </p>
       </div>
@@ -49,11 +51,11 @@ export default function HotelsTable({
   }
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
+    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#013E51]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#013E51]">
+            <tr className="border-b border-[#101C49]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#101C49]">
               <th className="py-4 px-5">ID</th>
               <th className="py-4 px-5">Hotel / Resort</th>
               <th className="py-4 px-5">Location</th>
@@ -62,7 +64,7 @@ export default function HotelsTable({
               <th className="py-4 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#013E51]/5 text-xs sm:text-sm">
+          <tbody className="divide-y divide-[#101C49]/5 text-xs sm:text-sm">
             {items.map((hotel) => {
               const primaryImage =
                 hotel.images?.find((img) => img.isPrimary) || hotel.images?.[0];
@@ -76,7 +78,7 @@ export default function HotelsTable({
                   className="hover:bg-[#FAF7F2]/40 transition duration-150"
                 >
                   {/* ID */}
-                  <td className="py-4 px-5 font-mono text-xs font-bold text-[#013E51]/60">
+                  <td className="py-4 px-5 font-mono text-xs font-bold text-[#101C49]/60">
                     #{hotel.id}
                   </td>
 
@@ -87,7 +89,7 @@ export default function HotelsTable({
                         type="button"
                         onClick={() => onManageImages(hotel)}
                         title="Click to manage resort photos"
-                        className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden relative shrink-0 border border-gray-200 flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-[#013E51]/30 transition group"
+                        className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden relative shrink-0 border border-gray-200 flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-[#101C49]/30 transition group"
                       >
                         {validImgUrl ? (
                           <Image
@@ -98,13 +100,13 @@ export default function HotelsTable({
                             unoptimized
                           />
                         ) : (
-                          <span className="font-bold text-xs text-gray-400 group-hover:text-[#013E51]">
+                          <span className="font-bold text-xs text-gray-400 group-hover:text-[#101C49]">
                             {hotel.name?.slice(0, 2).toUpperCase() || "HT"}
                           </span>
                         )}
                       </button>
                       <div>
-                        <h4 className="font-bold text-[#013E51] text-xs sm:text-sm line-clamp-1">
+                        <h4 className="font-bold text-[#101C49] text-xs sm:text-sm line-clamp-1">
                           {hotel.name}
                         </h4>
                         <p className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
@@ -125,14 +127,13 @@ export default function HotelsTable({
                       {Array.from({ length: 5 }).map((_, i) => (
                         <FiStar
                           key={i}
-                          className={`w-3.5 h-3.5 ${
-                            i < hotel.rate
-                              ? "fill-[#E8B34A] text-[#E8B34A]"
-                              : "text-gray-300"
-                          }`}
+                          className={`w-3.5 h-3.5 ${i < hotel.rate
+                            ? "fill-[#FDE61A] text-[#FDE61A]"
+                            : "text-gray-300"
+                            }`}
                         />
                       ))}
-                      <span className="ml-1 text-xs font-bold text-[#013E51]">
+                      <span className="ml-1 text-xs font-bold text-[#101C49]">
                         {hotel.rate}
                       </span>
                     </div>
@@ -140,7 +141,7 @@ export default function HotelsTable({
 
                   {/* Facilities Count */}
                   <td className="py-4 px-5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#013E51]/10 text-xs font-bold text-[#013E51]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#101C49]/10 text-xs font-bold text-[#101C49]">
                       <span>{hotel.facilities?.length || 0}</span>
                       <span className="font-normal text-gray-500">
                         {hotel.facilities?.length === 1 ? "Facility" : "Facilities"}
@@ -155,25 +156,34 @@ export default function HotelsTable({
                         type="button"
                         onClick={() => onManageRatePlans(hotel)}
                         title="Manage Rate Plans & Board Packages"
-                        className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+                        className="p-2 rounded-xl text-xs font-bold text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-white transition cursor-pointer flex items-center gap-1"
                       >
-                        <FiPackage className="w-3.5 h-3.5 text-[#E8B34A]" />
+                        <FiPackage className="w-3.5 h-3.5 text-[#FDE61A]" />
                         <span className="hidden md:inline">Plans</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onManageImages(hotel)}
                         title="Manage Resort Photos"
-                        className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+                        className="p-2 rounded-xl text-xs font-bold text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-white transition cursor-pointer flex items-center gap-1"
                       >
-                        <FiImage className="w-3.5 h-3.5 text-[#E8B34A]" />
+                        <FiImage className="w-3.5 h-3.5 text-[#FDE61A]" />
                         <span className="hidden md:inline">Photos</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onManageFaqs(hotel)}
+                        title="Manage FAQs"
+                        className="p-2 rounded-xl text-xs font-bold text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-white transition cursor-pointer flex items-center gap-1"
+                      >
+                        <FiHelpCircle className="w-3.5 h-3.5" />
+                        <span className="hidden md:inline">FAQs</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onReorderFacilities(hotel)}
                         title="Reorder Facilities Sequence"
-                        className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+                        className="p-2 rounded-xl text-xs font-bold text-[#101C49] bg-[#FAF7F2] hover:bg-[#101C49] hover:text-white transition cursor-pointer flex items-center gap-1"
                       >
                         <FiList className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">Reorder</span>
@@ -182,7 +192,7 @@ export default function HotelsTable({
                         type="button"
                         onClick={() => onEdit(hotel)}
                         title="Edit Hotel"
-                        className="p-2 rounded-xl text-gray-600 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+                        className="p-2 rounded-xl text-gray-600 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>

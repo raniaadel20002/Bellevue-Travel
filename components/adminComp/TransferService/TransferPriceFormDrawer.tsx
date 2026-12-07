@@ -132,7 +132,7 @@ export default function TransferPriceFormDrawer({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -140,16 +140,16 @@ export default function TransferPriceFormDrawer({
             type="submit"
             form="transfer-price-form"
             disabled={isPending}
-            className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {isPending ? (
               <>
-                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#FDE61A]" />
                 <span>Saving...</span>
               </>
             ) : (
               <>
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>{mode === "create" ? "Create Price" : "Save Changes"}</span>
               </>
             )}
@@ -164,14 +164,14 @@ export default function TransferPriceFormDrawer({
       >
         {/* Pick-up Location Select */}
         <div>
-          <label className="text-xs font-bold text-[#013E51] block mb-1">
+          <label className="text-xs font-bold text-[#101C49] block mb-1">
             Pick-up Location (From) <span className="text-red-500">*</span>
           </label>
           <select
             required
             value={fromId}
             onChange={(e) => setFromId(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
           >
             <option value="">-- Choose Pick-up Origin --</option>
             {fromLocations.map((loc) => (
@@ -189,14 +189,14 @@ export default function TransferPriceFormDrawer({
 
         {/* Drop-off Location Select */}
         <div>
-          <label className="text-xs font-bold text-[#013E51] block mb-1">
+          <label className="text-xs font-bold text-[#101C49] block mb-1">
             Drop-off Destination (To) <span className="text-red-500">*</span>
           </label>
           <select
             required
             value={toId}
             onChange={(e) => setToId(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
           >
             <option value="">-- Choose Drop-off Destination --</option>
             {toLocations.map((loc) => (
@@ -214,14 +214,14 @@ export default function TransferPriceFormDrawer({
 
         {/* Vehicle Type Select */}
         <div>
-          <label className="text-xs font-bold text-[#013E51] block mb-1">
+          <label className="text-xs font-bold text-[#101C49] block mb-1">
             Vehicle Fleet Type <span className="text-red-500">*</span>
           </label>
           <select
             required
             value={vehicleTypeTransferId}
             onChange={(e) => setVehicleTypeTransferId(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+            className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-medium text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
           >
             <option value="">-- Choose Vehicle Fleet Type --</option>
             {vehicles.map((v) => (
@@ -239,7 +239,7 @@ export default function TransferPriceFormDrawer({
 
         {/* Price in EUR */}
         <div className="p-4 rounded-2xl border border-gray-200 bg-[#FAF7F2]/50 space-y-2">
-          <label className="text-xs font-bold text-[#013E51] block">
+          <label className="text-xs font-bold text-[#101C49] block">
             Transfer Route Price (EUR / &euro;) <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -254,7 +254,7 @@ export default function TransferPriceFormDrawer({
               value={priceUsd || ""}
               onChange={(e) => setPriceUsd(parseFloat(e.target.value) || 0)}
               placeholder="e.g. 35"
-              className="w-full pl-8 pr-4 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-bold text-[#013E51] focus:outline-hidden focus:border-[#013E51]"
+              className="w-full pl-8 pr-4 py-2.5 text-xs rounded-xl border border-gray-200 bg-white font-bold text-[#101C49] focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
           <p className="text-[11px] text-gray-500">

@@ -61,16 +61,27 @@ export interface DivingCourseImageApiItem {
   url?: string;
 }
 
+export interface DivingCoursePriceItem {
+  key: string;
+  amount: number;
+}
+
+export interface DivingCoursePriceReadItem extends DivingCoursePriceItem {
+  id: number;
+}
+
 export interface DivingCourseApiItem {
   id: string;
   name: string;
   description: string;
   price: number;
   currency: string;
+  prices?: DivingCoursePriceReadItem[];
   rating?: number;
   reviewsCount?: number;
   averageRating?: number;
   totalReviews?: number;
+  createdAt?: string;
   images: DivingCourseImageApiItem[];
   facilities: DivingCourseFacilityApiItem[];
 }
@@ -101,6 +112,7 @@ export interface UpdateDivingCourseFacilityInput extends CreateDivingCourseFacil
 
 export interface CreateDivingCoursePayload {
   price: number;
+  prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: CreateDivingCourseFacilityInput[];
@@ -109,6 +121,7 @@ export interface CreateDivingCoursePayload {
 export interface UpdateDivingCoursePayload {
   id: string;
   price: number;
+  prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: UpdateDivingCourseFacilityInput[];
@@ -163,6 +176,7 @@ export interface DivingCourseMultiLangDetails {
   id: string;
   price: number;
   currency: string;
+  prices?: DivingCoursePriceReadItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: UpdateDivingCourseFacilityInput[];
@@ -234,7 +248,7 @@ export const DIVING_COURSE_HIGHLIGHT_PRESETS: DivingCourseHighlightPreset[] = [
 export function createDefaultDivingCourseFacilities(): CreateDivingCourseFacilityInput[] {
   return DIVING_COURSE_HIGHLIGHT_PRESETS.map((preset, index) => ({
     icon: preset.icon,
-    order: index,
+    order: index + 1,
     name: { ...preset.name },
     values: { en: "", fr: "", ru: "", ro: "", it: "" },
   }));

@@ -40,7 +40,7 @@ const FALLBACK_MAIN_IMAGE =
 const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
   const norm = (icon || "").toLowerCase();
   if (norm.includes("clock") || norm.includes("duration") || fallbackIdx === 0) {
-    return <FiClock className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiClock className="w-4 h-4 text-white" />;
   }
   if (
     norm.includes("compass") ||
@@ -48,16 +48,16 @@ const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
     norm.includes("water") ||
     fallbackIdx === 1
   ) {
-    return <FiCompass className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiCompass className="w-4 h-4 text-white" />;
   }
   if (
     norm.includes("award") ||
     norm.includes("cert") ||
     fallbackIdx === 2
   ) {
-    return <FiAward className="w-4 h-4 text-[#E8B34A]" />;
+    return <FiAward className="w-4 h-4 text-white" />;
   }
-  return <FiCheckCircle className="w-4 h-4 text-[#E8B34A]" />;
+  return <FiCheckCircle className="w-4 h-4 text-white" />;
 };
 
 export default function CourseHeroGallery({
@@ -107,26 +107,26 @@ export default function CourseHeroGallery({
 
   return (
     <>
-      <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-sm border border-[#E5DDD0]">
+      <div className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(16,28,73,0.04)] border border-[#DCE5F9]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Course Identity, Features & CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             {/* Academy Badge */}
             <div className="mb-4">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF7EE] border border-[#E8B34A]/40 text-[#013E51] text-xs font-bold tracking-wider uppercase">
-                <span className="w-2 h-2 rounded-full bg-[#013E51]" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F8FC] border border-[#DCE5F9] text-[#101C49] text-xs font-bold tracking-wider uppercase">
+                <span className="w-2 h-2 rounded-full bg-[#1A3399]" />
                 {padiBadge}
               </span>
             </div>
 
             {/* Course Name */}
-            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#013E51] leading-[1.12] mb-4">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#101C49] leading-[1.12] mb-4">
               {name}
             </h1>
 
             {/* Description */}
             {description && (
-              <p className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/80 leading-relaxed mb-6 line-clamp-3">
+              <p className="font-sans text-sm sm:text-base text-[#5B6580] leading-relaxed mb-6 line-clamp-3">
                 {description}
               </p>
             )}
@@ -137,16 +137,16 @@ export default function CourseHeroGallery({
                 {highlightItems.map((item, idx) => (
                   <div
                     key={item.id || `hl-${idx}`}
-                    className="flex items-center gap-3 p-3 rounded-[16px] bg-[#FAF7F2] border border-[#013E51]/5"
+                    className="flex items-center gap-3 p-3 rounded-[16px] bg-[#F7F8FC] border border-[#DCE5F9]"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#013E51] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#1A3399] text-white flex items-center justify-center shrink-0">
                       {renderHighlightIcon(item.icon, idx)}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#013E51] truncate">
+                      <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#101C49] truncate">
                         {item.name}
                       </p>
-                      <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/70 truncate">
+                      <p className="font-sans text-xs text-[#5B6580] truncate">
                         {item.values}
                       </p>
                     </div>
@@ -160,13 +160,13 @@ export default function CourseHeroGallery({
               <button
                 type="button"
                 onClick={onEnrollClick}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white font-[family-name:var(--font-lato)] font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#1A3399] hover:bg-[#1A3399] text-white font-sans font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer"
               >
                 <span>{enrollCta}</span>
                 <FiArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="inline-flex items-center px-6 py-3.5 rounded-full bg-[#FAF7F2] border border-[#013E51]/10 text-sm font-bold text-[#013E51]">
+              <div className="inline-flex items-center px-6 py-3.5 rounded-full bg-[#F7F8FC] border border-[#DCE5F9] text-sm font-bold text-[#101C49]">
                 <span>
                   {fromLabel} {symbol}
                   {price} {perPersonLabel}
@@ -180,7 +180,7 @@ export default function CourseHeroGallery({
             {/* Main Photo Card (Click to open fullscreen modal) */}
             <div
               onClick={() => setIsViewerOpen(true)}
-              className="group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[20px] overflow-hidden shadow-md bg-[#012533] cursor-pointer"
+              className="group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[11.88px] overflow-hidden bg-[#012533] cursor-pointer"
             >
               <Image
                 src={activeImageSrc}
@@ -192,27 +192,27 @@ export default function CourseHeroGallery({
               />
 
               {/* Top Right Fullscreen Icon Pill */}
-              <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
-              </div>
+              {/* <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                <FiMaximize2 className="w-4 h-4 text-[#FDE61A]" />
+              </div> */}
 
               {/* Bottom Controls Overlay */}
-              <div className="absolute inset-x-0 bottom-3 px-4 flex items-center justify-between pointer-events-none z-10">
+              <div className="absolute inset-x-0 bottom-3 px-4 flex items-center justify-between pointer-events-none z-10 ">
                 {/* Prev Button */}
                 {totalImages > 1 && (
                   <button
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous image"
-                    className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+                    className="pointer-events-auto w-8 h-8 rounded-full bg-[#FFFFFFE5] border-[0.31px] border-[#00000066] text-[#101C49] flex items-center justify-center backdrop-blur-xs transition-colors"
                   >
                     <FiChevronLeft className="w-4 h-4" />
                   </button>
                 )}
 
                 {/* Counter Pill */}
-                <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-xs">
-                  <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101C49CC] text-white text-xs font-medium backdrop-blur-xs shadow-[0px_1.58px_7.92px_2.38px_#FFFFFF40]">
+                  <FiCamera className="w-3.5 h-3.5 text-[#FDE61A]" />
                   <span>
                     {selectedIdx + 1} / {totalImages}
                   </span>
@@ -224,7 +224,7 @@ export default function CourseHeroGallery({
                     type="button"
                     onClick={handleNext}
                     aria-label="Next image"
-                    className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+                    className="pointer-events-auto w-8 h-8 rounded-full bg-[#FFFFFFE5] border-[0.31px] border-[#00000066] text-[#101C49] flex items-center justify-center backdrop-blur-xs transition-colors"
                   >
                     <FiChevronRight className="w-4 h-4" />
                   </button>
@@ -247,11 +247,10 @@ export default function CourseHeroGallery({
                       key={img.id || `thumb-${idx}`}
                       type="button"
                       onClick={() => setSelectedIdx(idx)}
-                      className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] overflow-hidden shrink-0 transition-all ${
-                        isSelected
-                          ? "ring-2 ring-[#E8B34A] scale-102 shadow-sm"
-                          : "opacity-70 hover:opacity-100"
-                      }`}
+                      className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-[7.92px] overflow-hidden shrink-0 transition-all ${isSelected
+                        ? "scale-102 shadow-sm"
+                        : "opacity-70 hover:opacity-100"
+                        }`}
                     >
                       <Image
                         src={src}

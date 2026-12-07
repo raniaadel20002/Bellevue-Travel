@@ -91,10 +91,10 @@ function SubmitCardButton({
     upperCurrency === "EUR"
       ? "\u20AC"
       : upperCurrency === "USD"
-      ? "$"
-      : upperCurrency === "GBP"
-      ? "\u00A3"
-      : `${upperCurrency} `;
+        ? "$"
+        : upperCurrency === "GBP"
+          ? "\u00A3"
+          : `${upperCurrency} `;
 
   const handlePayClick = async () => {
     if (!cardFieldsForm || isPaying || submittingForm) return;
@@ -128,7 +128,7 @@ function SubmitCardButton({
       type="button"
       onClick={handlePayClick}
       disabled={busy || !cardFieldsForm}
-      className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#E8B34A] via-[#dfa536] to-[#E8B34A] hover:brightness-105 active:scale-[0.99] text-[#013E51] font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_4px_16px_rgba(232,179,74,0.3)] hover:shadow-[0_6px_20px_rgba(232,179,74,0.4)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
+      className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FDE61A] via-[#dfa536] to-[#FDE61A] hover:brightness-105 active:scale-[0.99] text-[#101C49] font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_4px_16px_rgba(232,179,74,0.3)] hover:shadow-[0_6px_20px_rgba(232,179,74,0.4)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer transition-all flex items-center justify-center gap-2"
     >
       {busy ? (
         <>
@@ -164,8 +164,8 @@ export default function PaymentCardForm({
   if (isPending) {
     return (
       <div className="bg-white rounded-2xl sm:rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col items-center justify-center space-y-3 min-h-[300px]">
-        <FiLoader className="w-7 h-7 text-[#013E51] animate-spin" />
-        <p className="text-sm text-[#013E51]/75 font-medium">
+        <FiLoader className="w-7 h-7 text-[#101C49] animate-spin" />
+        <p className="text-sm text-[#101C49]/75 font-medium">
           {labels.loadingFields}
         </p>
       </div>
@@ -177,18 +177,18 @@ export default function PaymentCardForm({
   }
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-sans">
       {/* Header with Accepted Cards Badge */}
       <div className="pb-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#E8B34A] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#FDE61A] uppercase tracking-wider mb-1">
             <FiCreditCard className="w-4 h-4" />
             <span>PayPal Card Checkout</span>
           </div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
             {labels.cardDetailsHeading}
           </h2>
-          <p className="text-xs sm:text-sm text-[#013E51]/70 mt-1">
+          <p className="text-xs sm:text-sm text-[#101C49]/70 mt-1">
             {labels.cardDetailsSubtitle}
           </p>
         </div>
@@ -209,11 +209,11 @@ export default function PaymentCardForm({
         <div className="space-y-4">
           {/* Cardholder Name */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#013E51]">
-              <FiUser className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101C49]">
+              <FiUser className="w-3.5 h-3.5 text-[#FDE61A]" />
               <span>{labels.cardholderName}</span>
             </label>
-            <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#013E51] focus-within:ring-2 focus-within:ring-[#013E51]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
+            <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
               <PayPalNameField placeholder="Full name on card" />
             </div>
           </div>
@@ -221,13 +221,13 @@ export default function PaymentCardForm({
           {/* Card Number */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#013E51]">
-                <FiCreditCard className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101C49]">
+                <FiCreditCard className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>{labels.cardNumber}</span>
               </label>
               <span className="text-[11px] font-semibold text-gray-400">Debit or Credit</span>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#013E51] focus-within:ring-2 focus-within:ring-[#013E51]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
+            <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
               <PayPalNumberField placeholder="Card number" />
             </div>
           </div>
@@ -235,21 +235,21 @@ export default function PaymentCardForm({
           {/* Expiry & CVV */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#013E51]">
-                <FiCalendar className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101C49]">
+                <FiCalendar className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>{labels.expiryDate}</span>
               </label>
-              <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#013E51] focus-within:ring-2 focus-within:ring-[#013E51]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
+              <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
                 <PayPalExpiryField placeholder="MM / YY" />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#013E51]">
-                <FiShield className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101C49]">
+                <FiShield className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>{labels.cvv}</span>
               </label>
-              <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#013E51] focus-within:ring-2 focus-within:ring-[#013E51]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
+              <div className="rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus-within:border-[#101C49] focus-within:ring-2 focus-within:ring-[#101C49]/15 shadow-2xs transition-all overflow-hidden min-h-[46px]">
                 <PayPalCVVField placeholder="CVV" />
               </div>
             </div>
@@ -268,8 +268,8 @@ export default function PaymentCardForm({
           </div>
 
           {/* Security Notice */}
-          <div className="flex items-center justify-center gap-2 text-xs text-[#013E51]/70 pt-1">
-            <FiLock className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+          <div className="flex items-center justify-center gap-2 text-xs text-[#101C49]/70 pt-1">
+            <FiLock className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
             <span>{labels.secureNote}</span>
           </div>
         </div>

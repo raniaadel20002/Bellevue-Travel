@@ -54,13 +54,13 @@ export default function TransferBookingCreateDrawer({
   const previewPayload =
     fromLocationId && toLocationId && adults > 0
       ? {
-          fromLocationId,
-          toLocationId,
-          adults,
-          children,
-          tripType,
-          additionalHours: 0,
-        }
+        fromLocationId,
+        toLocationId,
+        adults,
+        children,
+        tripType,
+        additionalHours: 0,
+      }
       : null;
 
   const { data: previewData, isLoading: isPreviewLoading } =
@@ -119,7 +119,7 @@ export default function TransferBookingCreateDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 overflow-hidden font-sans">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
@@ -128,9 +128,9 @@ export default function TransferBookingCreateDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#101C49] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#FDE61A] font-bold block">
                 Reservations
               </span>
               <h2 className="text-lg font-bold">Create New Transfer Booking</h2>
@@ -190,7 +190,7 @@ export default function TransferBookingCreateDrawer({
             <div className="bg-[#F8F9FA] p-4 rounded-xl border border-gray-200 flex items-center justify-between">
               <div>
                 <span className="text-xs text-gray-500 block">Estimated Price</span>
-                <span className="text-lg font-extrabold text-[#013E51]">
+                <span className="text-lg font-extrabold text-[#101C49]">
                   {isPreviewLoading ? (
                     "Calculating..."
                   ) : previewData?.pricing?.finalPrice ? (
@@ -205,7 +205,7 @@ export default function TransferBookingCreateDrawer({
                   </span>
                 )}
               </div>
-              <FiDollarSign className="w-8 h-8 text-[#E8B34A]" />
+              <FiDollarSign className="w-8 h-8 text-[#FDE61A]" />
             </div>
 
             {/* Actions */}
@@ -220,9 +220,9 @@ export default function TransferBookingCreateDrawer({
               <button
                 type="submit"
                 disabled={createMutation.isPending}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
               >
-                <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+                <FiPlus className="w-4 h-4 text-[#FDE61A]" />
                 <span>{createMutation.isPending ? "Creating..." : "Create Booking"}</span>
               </button>
             </div>

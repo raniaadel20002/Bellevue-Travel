@@ -148,7 +148,7 @@ export const useAuthStore = create<AuthState>()(
         }),
     }),
     {
-      name: "egypt-dreams-admin-auth",
+      name: "Bellevue-travel-admin-auth",
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.setHasHydrated(true);
@@ -161,7 +161,7 @@ export const useAuthStore = create<AuthState>()(
 function getEffectiveStoredToken(key: "accessToken" | "refreshToken"): string | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem("egypt-dreams-admin-auth");
+    const raw = localStorage.getItem("Bellevue-travel-admin-auth");
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed?.state?.[key] || null;

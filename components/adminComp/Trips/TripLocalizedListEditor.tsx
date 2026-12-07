@@ -48,7 +48,7 @@ export default function TripLocalizedListEditor({
     <div className="space-y-3 pt-3 border-t border-gray-100">
       <div className="flex items-center justify-between">
         <div>
-          <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+          <label className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
             {label} ({items.length})
           </label>
           <span className="text-[11px] text-[#888888]">
@@ -58,7 +58,7 @@ export default function TripLocalizedListEditor({
         <button
           type="button"
           onClick={handleAddItem}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#013E51]/20 bg-[#FAF7F2] text-xs font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#101C49]/20 bg-[#FAF7F2] text-xs font-bold text-[#101C49] hover:bg-[#101C49] hover:text-white transition cursor-pointer"
         >
           <FiPlus className="w-3.5 h-3.5" />
           <span>Add {label.replace(/s$/, "")}</span>
@@ -77,7 +77,7 @@ export default function TripLocalizedListEditor({
               className="rounded-2xl border border-gray-200 bg-[#FAF7F2]/40 p-3.5 space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#013E51]">
+                <span className="text-xs font-bold text-[#101C49]">
                   #{index + 1}
                 </span>
                 <button
@@ -95,7 +95,7 @@ export default function TripLocalizedListEditor({
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5">
                   <LanguageFlag code="EN" size="xs" />
-                  <span className="text-[11px] font-bold text-[#013E51]">
+                  <span className="text-[11px] font-bold text-[#101C49]">
                     English (EN) *
                   </span>
                 </div>
@@ -106,7 +106,7 @@ export default function TripLocalizedListEditor({
                     handleFieldChange(index, "en", e.target.value)
                   }
                   placeholder={`${placeholder} in English`}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#101C49]"
                 />
               </div>
 
@@ -132,7 +132,7 @@ export default function TripLocalizedListEditor({
                             handleFieldChange(index, key, e.target.value)
                           }
                           placeholder={`${placeholder} in ${lang.code}`}
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#101C49]"
                         />
                       </div>
                     );

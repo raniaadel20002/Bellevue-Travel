@@ -5,6 +5,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { useSettingsMap } from "@/features/settings/useSettings";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -40,7 +41,11 @@ const bottomVariants: Variants = {
 
 export default function Footer() {
   const { locale, dictionary: dict } = useLocale();
+  const { getValue } = useSettingsMap();
   const shouldReduce = useReducedMotion();
+
+  const brandName = getValue("footer.brandName");
+  const copyrightYear = getValue("footer.copyrightYear");
 
   const exploreLinks = [
     { label: dict.footer.links.home, href: `/${locale}` },
@@ -64,14 +69,14 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
-    { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-    { label: "X", href: "https://x.com", icon: FaXTwitter },
-    { label: "TikTok", href: "https://tiktok.com", icon: FaTiktok },
+    { label: "Facebook", href: getValue("social.facebook"), icon: FaFacebookF },
+    { label: "Instagram", href: getValue("social.instagram"), icon: FaInstagram },
+    { label: "X", href: getValue("social.twitter"), icon: FaXTwitter },
+    { label: "TikTok", href: getValue("social.tiktok"), icon: FaTiktok },
   ];
 
   return (
-    <footer className="w-full bg-[#013E51] text-white">
+    <footer className="w-full bg-[#101C49] text-white">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-16 pb-8">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-12">
           {/* Brand Info Column */}
@@ -83,10 +88,18 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-2 lg:col-span-4 space-y-4"
           >
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-[26px] font-bold tracking-[0.08em] text-white uppercase">
-              Egypt Travel Swiss
-            </h2>
-            <p className="font-[family-name:var(--font-lato)] text-sm text-white/80 leading-relaxed max-w-sm">
+            <div className="flex items-center gap-3">
+              <img
+                src="/home/hero/logo.svg"
+                alt="Bellevue Travel Logo"
+                className="w-12 h-12 object-contain"
+              />
+
+              <h2 className="font-heading italic text-2xl lg:text-[26px] font-bold tracking-[0.08em] text-white">
+                {brandName}
+              </h2>
+            </div>
+            <p className="font-sans text-sm text-white/80 leading-relaxed max-w-sm">
               {dict.footer.tagline}
             </p>
           </motion.div>
@@ -100,15 +113,15 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-1 lg:col-span-2 space-y-4"
           >
-            <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
+            <h3 className="font-sans text-base font-semibold text-[#FDE61A]">
               {dict.footer.explore}
             </h3>
-            <ul className="space-y-3 font-[family-name:var(--font-lato)] text-sm">
+            <ul className="space-y-3 font-sans text-sm">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/85 hover:text-[#E8B34A] transition-colors"
+                    className="text-white/85 hover:text-[#FDE61A] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -126,15 +139,15 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-1 lg:col-span-2 space-y-4"
           >
-            <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
+            <h3 className="font-sans text-base font-semibold text-[#FDE61A]">
               {dict.footer.services}
             </h3>
-            <ul className="space-y-3 font-[family-name:var(--font-lato)] text-sm">
+            <ul className="space-y-3 font-sans text-sm">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/85 hover:text-[#E8B34A] transition-colors"
+                    className="text-white/85 hover:text-[#FDE61A] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -152,15 +165,15 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-4"
           >
-            <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
+            <h3 className="font-sans text-base font-semibold text-[#FDE61A]">
               {dict.footer.company}
             </h3>
-            <ul className="space-y-3 font-[family-name:var(--font-lato)] text-sm">
+            <ul className="space-y-3 font-sans text-sm">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/85 hover:text-[#E8B34A] transition-colors"
+                    className="text-white/85 hover:text-[#FDE61A] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -178,7 +191,7 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-4"
           >
-            <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
+            <h3 className="font-sans text-base font-semibold text-[#FDE61A]">
               {dict.footer.followUs}
             </h3>
             <div className="flex items-center gap-3">
@@ -197,7 +210,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`Follow us on ${s.label}`}
                     whileHover={shouldReduce ? undefined : { scale: 1.1, transition: { duration: 0.15 } }}
-                    className="w-10 h-10 rounded-full border border-white/60 hover:border-[#E8B34A] text-white hover:text-[#E8B34A] flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full border border-white/60 hover:border-[#FDE61A] text-white hover:text-[#FDE61A] flex items-center justify-center transition-colors"
                   >
                     <IconComponent className="w-4 h-4" />
                   </motion.a>
@@ -216,10 +229,10 @@ export default function Footer() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-20px" }}
-          className="pt-8 flex flex-row items-center justify-between gap-4 font-[family-name:var(--font-lato)] text-xs sm:text-sm text-white/70 w-full"
+          className="pt-8 flex flex-row items-center justify-between gap-4 font-sans text-xs sm:text-sm text-white/70 w-full"
         >
           <p className="text-left">
-            &copy; 2026 Egypt Travel Swiss. {dict.footer.allRights}
+            &copy; {copyrightYear} {brandName}. {dict.footer.allRights}
           </p>
 
           <div className="flex items-center gap-1.5 text-right shrink-0">
@@ -228,7 +241,7 @@ export default function Footer() {
               href="https://tech-gear.net/en"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white hover:text-[#E8B34A] font-semibold transition-colors underline-offset-4 hover:underline"
+              className="text-white hover:text-[#FDE61A] font-semibold transition-colors underline-offset-4 hover:underline"
             >
               Tech Gear Solutions
             </a>

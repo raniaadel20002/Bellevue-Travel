@@ -23,7 +23,7 @@ export default function HotelBookingsTable({
 }: HotelBookingsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="h-16 bg-gray-100 rounded-xl animate-pulse" />
         ))}
@@ -33,7 +33,7 @@ export default function HotelBookingsTable({
 
   if (bookings.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         <p className="text-gray-500 font-semibold text-sm">
           No hotel reservations found matching your criteria.
         </p>
@@ -42,10 +42,10 @@ export default function HotelBookingsTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#013E51] font-bold uppercase text-[11px] tracking-wider">
+          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#101C49] font-bold uppercase text-[11px] tracking-wider">
             <tr>
               <th className="py-3.5 px-4">Booking</th>
               <th className="py-3.5 px-4">Guest</th>
@@ -67,7 +67,7 @@ export default function HotelBookingsTable({
                 >
                   {/* Booking ID & Creation */}
                   <td className="py-3.5 px-4">
-                    <span className="font-mono text-xs font-bold text-[#013E51] block">
+                    <span className="font-mono text-xs font-bold text-[#101C49] block">
                       #{booking.id}
                     </span>
                     <span className="text-[11px] text-gray-400 block">
@@ -80,7 +80,7 @@ export default function HotelBookingsTable({
                   {/* Guest Info */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-0.5">
-                      <div className="flex items-center gap-1.5 font-bold text-[#013E51]">
+                      <div className="flex items-center gap-1.5 font-bold text-[#101C49]">
                         <FiUser className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                         <span>{booking.name}</span>
                         {booking.nationality && (
@@ -102,8 +102,8 @@ export default function HotelBookingsTable({
 
                   {/* Hotel Name */}
                   <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#013E51] text-xs">
-                      <FiMapPin className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                    <div className="flex items-center gap-1.5 font-semibold text-[#101C49] text-xs">
+                      <FiMapPin className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
                       <span>{booking.hotelName || `Hotel #${booking.hotelId}`}</span>
                     </div>
                     <span className="text-[11px] text-gray-500 block pt-0.5">
@@ -114,7 +114,7 @@ export default function HotelBookingsTable({
                   {/* Stay & Dates */}
                   <td className="py-3.5 px-4">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-semibold text-[#013E51] text-xs">
+                      <div className="flex items-center gap-1.5 font-semibold text-[#101C49] text-xs">
                         <FiCalendar className="w-3 h-3 text-gray-400 shrink-0" />
                         <span>
                           {booking.bookingDate
@@ -130,7 +130,7 @@ export default function HotelBookingsTable({
                   </td>
 
                   {/* Guests */}
-                  <td className="py-3.5 px-4 text-xs font-semibold text-[#013E51]">
+                  <td className="py-3.5 px-4 text-xs font-semibold text-[#101C49]">
                     <div>{booking.adults} Adults</div>
                     {(booking.children > 0 || booking.infants > 0) && (
                       <div className="text-[11px] text-gray-500 font-normal">
@@ -151,7 +151,7 @@ export default function HotelBookingsTable({
                         type="button"
                         onClick={() => onViewDetails(booking)}
                         title="View Details"
-                        className="p-1.5 rounded-lg border border-gray-200 text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>
@@ -165,7 +165,7 @@ export default function HotelBookingsTable({
                             Number(e.target.value) as HotelBookingStatusEnum
                           )
                         }
-                        className="py-1 px-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-[#013E51] bg-white cursor-pointer focus:outline-hidden"
+                        className="py-1 px-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-[#101C49] bg-white cursor-pointer focus:outline-hidden"
                       >
                         <option value={HotelBookingStatusEnum.Pending}>Pending</option>
                         <option value={HotelBookingStatusEnum.Confirmed}>Confirmed</option>

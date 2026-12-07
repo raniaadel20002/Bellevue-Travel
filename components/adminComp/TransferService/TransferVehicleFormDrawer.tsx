@@ -161,7 +161,7 @@ export default function TransferVehicleFormDrawer({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#101C49] hover:bg-[#FAF7F2] transition cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -169,16 +169,16 @@ export default function TransferVehicleFormDrawer({
             type="submit"
             form="transfer-vehicle-form"
             disabled={isPending || isLoadingMultiLang}
-            className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer disabled:opacity-50"
           >
             {isPending ? (
               <>
-                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#E8B34A]" />
+                <FiLoader className="w-3.5 h-3.5 animate-spin text-[#FDE61A]" />
                 <span>Saving...</span>
               </>
             ) : (
               <>
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>
                   {mode === "create" ? "Create Vehicle" : "Save Changes"}
                 </span>
@@ -203,7 +203,7 @@ export default function TransferVehicleFormDrawer({
         {/* Capacity & Rates Section */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl border border-gray-200 bg-[#FAF7F2]/50">
           <div>
-            <label className="text-xs font-bold text-[#013E51] block mb-1">
+            <label className="text-xs font-bold text-[#101C49] block mb-1">
               Min Passengers <span className="text-red-500">*</span>
             </label>
             <input
@@ -212,12 +212,12 @@ export default function TransferVehicleFormDrawer({
               required
               value={fromPerson}
               onChange={(e) => setFromPerson(parseInt(e.target.value) || 1)}
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#013E51] block mb-1">
+            <label className="text-xs font-bold text-[#101C49] block mb-1">
               Max Passengers <span className="text-red-500">*</span>
             </label>
             <input
@@ -226,12 +226,12 @@ export default function TransferVehicleFormDrawer({
               required
               value={toPerson}
               onChange={(e) => setToPerson(parseInt(e.target.value) || 1)}
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#013E51] block mb-1">
+            <label className="text-xs font-bold text-[#101C49] block mb-1">
               Extra Hour Rate (EUR / &euro;) <span className="text-red-500">*</span>
             </label>
             <input
@@ -243,12 +243,12 @@ export default function TransferVehicleFormDrawer({
               onChange={(e) =>
                 setAdditionalHoursUsd(parseFloat(e.target.value) || 0)
               }
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#013E51] block mb-1">
+            <label className="text-xs font-bold text-[#101C49] block mb-1">
               Round-Trip Discount (%)
             </label>
             <input
@@ -259,7 +259,7 @@ export default function TransferVehicleFormDrawer({
               onChange={(e) =>
                 setDiscountPercentage(parseFloat(e.target.value) || 0)
               }
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
             />
             <span className="block text-[10px] text-gray-500 mt-1">
               Applied automatically to round trips.

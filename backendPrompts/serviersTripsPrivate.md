@@ -26,12 +26,12 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Services' \
+  'https://belvu.runasp.net/api/Services' \
   -H 'accept: text/plain' \
   -H 'Accept-Language: en' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services
+https://belvu.runasp.net/api/Services
 Server response
 Code	Details
 200	
@@ -185,7 +185,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/Services' \
+  'https://belvu.runasp.net/api/Services' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: application/json' \
@@ -209,7 +209,7 @@ curl -X 'POST' \
   "infPrice": 0
 }'
 Request URL
-https://touristy.runasp.net/api/Services
+https://belvu.runasp.net/api/Services
 Server response
 Code	Details
 200	
@@ -466,12 +466,12 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Services/1' \
+  'https://belvu.runasp.net/api/Services/1' \
   -H 'accept: text/plain' \
   -H 'Accept-Language: en' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services/1
+https://belvu.runasp.net/api/Services/1
 Server response
 Code	Details
 200	
@@ -606,11 +606,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/Services/1' \
+  'https://belvu.runasp.net/api/Services/1' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services/1
+https://belvu.runasp.net/api/Services/1
 Server response
 Code	Details
 200	
@@ -728,14 +728,14 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/Services/1/image' \
+  'https://belvu.runasp.net/api/Services/1/image' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: multipart/form-data' \
   -F 'Images=@image4.jpg;type=image/jpeg' \
   -F 'Images=@image3.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/Services/1/image
+https://belvu.runasp.net/api/Services/1/image
 Server response
 Code	Details
 200	
@@ -861,11 +861,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/Services/1/image/2' \
+  'https://belvu.runasp.net/api/Services/1/image/2' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services/1/image/2
+https://belvu.runasp.net/api/Services/1/image/2
 Server response
 Code	Details
 200	
@@ -973,11 +973,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Services/1/images' \
+  'https://belvu.runasp.net/api/Services/1/images' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services/1/images
+https://belvu.runasp.net/api/Services/1/images
 Server response
 Code	Details
 200	
@@ -1101,7 +1101,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/Services/trip/1/associate' \
+  'https://belvu.runasp.net/api/Services/trip/1/associate' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: application/json' \
@@ -1109,7 +1109,7 @@ curl -X 'POST' \
   2
 ]'
 Request URL
-https://touristy.runasp.net/api/Services/trip/1/associate
+https://belvu.runasp.net/api/Services/trip/1/associate
 Server response
 Code	Details
 200	
@@ -1221,12 +1221,12 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/Services/trip/1' \
+  'https://belvu.runasp.net/api/Services/trip/1' \
   -H 'accept: text/plain' \
   -H 'Accept-Language: en' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/Services/trip/1
+https://belvu.runasp.net/api/Services/trip/1
 Server response
 Code	Details
 200	

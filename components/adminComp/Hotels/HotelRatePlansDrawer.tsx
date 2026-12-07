@@ -83,7 +83,7 @@ export default function HotelRatePlansDrawer({
           {/* Top Action Bar */}
           <div className="flex items-center justify-between pb-4 border-b border-gray-100">
             <div>
-              <span className="text-xs font-bold text-[#013E51]">
+              <span className="text-xs font-bold text-[#101C49]">
                 Total Plans: {plans.length}
               </span>
               <p className="text-[11px] text-[#888888]">
@@ -93,9 +93,9 @@ export default function HotelRatePlansDrawer({
             <button
               type="button"
               onClick={handleCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#025670] transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#025670] transition shadow-xs cursor-pointer"
             >
-              <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+              <FiPlus className="w-3.5 h-3.5 text-[#FDE61A]" />
               <span>Add Plan</span>
             </button>
           </div>
@@ -103,8 +103,8 @@ export default function HotelRatePlansDrawer({
           {/* Loading State */}
           {ratePlansQuery.isLoading && (
             <div className="p-8 text-center space-y-2">
-              <FiLoader className="w-6 h-6 text-[#013E51] animate-spin mx-auto" />
-              <p className="text-xs text-[#013E51] font-semibold">
+              <FiLoader className="w-6 h-6 text-[#101C49] animate-spin mx-auto" />
+              <p className="text-xs text-[#101C49] font-semibold">
                 Loading rate plans...
               </p>
             </div>
@@ -113,9 +113,9 @@ export default function HotelRatePlansDrawer({
           {/* Empty State */}
           {!ratePlansQuery.isLoading && plans.length === 0 && (
             <div className="p-8 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <FiPackage className="w-8 h-8 text-[#E8B34A] mx-auto" />
+              <FiPackage className="w-8 h-8 text-[#FDE61A] mx-auto" />
               <div className="space-y-1">
-                <h4 className="font-bold text-sm text-[#013E51]">
+                <h4 className="font-bold text-sm text-[#101C49]">
                   No Rate Plans Configured
                 </h4>
                 <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -126,9 +126,9 @@ export default function HotelRatePlansDrawer({
               <button
                 type="button"
                 onClick={handleCreate}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#025670] transition shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#025670] transition shadow-xs cursor-pointer"
               >
-                <FiPlus className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiPlus className="w-3.5 h-3.5 text-[#FDE61A]" />
                 <span>Create First Rate Plan</span>
               </button>
             </div>
@@ -140,15 +140,15 @@ export default function HotelRatePlansDrawer({
               {plans.map((plan) => (
                 <div
                   key={plan.id}
-                  className="p-4 rounded-2xl bg-white border border-gray-200 hover:border-[#013E51]/30 transition shadow-xs space-y-2.5"
+                  className="p-4 rounded-2xl bg-white border border-gray-200 hover:border-[#101C49]/30 transition shadow-xs space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-md bg-[#101C49]/10 text-[#101C49] font-mono text-[10px] font-bold uppercase">
                           #{plan.id}
                         </span>
-                        <h4 className="font-bold text-xs sm:text-sm text-[#013E51]">
+                        <h4 className="font-bold text-xs sm:text-sm text-[#101C49]">
                           {plan.name}
                         </h4>
                       </div>
@@ -164,7 +164,7 @@ export default function HotelRatePlansDrawer({
                         type="button"
                         onClick={() => handleEdit(plan)}
                         title="Edit Rate Plan"
-                        className="p-2 rounded-lg text-gray-600 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+                        className="p-2 rounded-lg text-gray-600 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-3.5 h-3.5" />
                       </button>

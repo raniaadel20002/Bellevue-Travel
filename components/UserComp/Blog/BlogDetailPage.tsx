@@ -5,10 +5,11 @@ import { FiArrowLeft } from "react-icons/fi";
 import { useBlogDetailQuery, useBlogsQuery } from "@/features/blogs/useBlogs";
 import { BlogSectionApiItem } from "@/models/blog";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { parseNumericIdFromSlug } from "@/shared/utils/slugify";
-import BlogCard from "./BlogCard";
 import BlogDetailHero from "./BlogDetailHero";
 import BlogSectionItem from "./BlogSectionItem";
+import BlogDetailSidebar from "./BlogDetailSidebar";
 
 interface BlogDetailPageProps {
   slug: string;
@@ -19,10 +20,10 @@ function getBlogMeta(
   title: string,
   content: string,
   tags: Record<string, string>,
-  minReadLabel: string
-): { tag: string; readTime: string } {
+): { tag: string } {
   const text = `${title} ${content}`.toLowerCase();
   let tag = tags.travel || "TRAVEL";
+
   if (
     text.includes("dive") ||
     text.includes("scuba") ||
@@ -48,31 +49,29 @@ function getBlogMeta(
   ) {
     tag = tags.tips || "TIPS";
   }
-  const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(3, Math.min(10, Math.ceil(wordCount / 25) || 5));
-  return { tag, readTime: `${minutes} ${minReadLabel}` };
+
+  return { tag };
 }
 
 function BlogDetailSkeleton() {
   return (
-    <div className="animate-pulse max-w-[860px] mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-16">
-      <div className="h-4 bg-slate-200 rounded w-28 mb-6" />
-      <div className="h-4 bg-slate-200 rounded w-36 mb-3" />
-      <div className="h-10 bg-slate-200 rounded w-4/5 mb-6" />
-      <div className="w-full h-[240px] sm:h-[380px] bg-slate-200 rounded-2xl sm:rounded-3xl mb-8" />
-      <div className="space-y-3 mb-10">
-        <div className="h-4 bg-slate-200 rounded w-full" />
-        <div className="h-4 bg-slate-200 rounded w-5/6" />
-        <div className="h-4 bg-slate-200 rounded w-4/6" />
-      </div>
-      {[0, 1].map((i) => (
-        <div key={i} className="mb-10">
-          <div className="h-7 bg-slate-200 rounded w-1/2 mb-4" />
-          <div className="h-4 bg-slate-200 rounded w-full mb-2" />
-          <div className="h-4 bg-slate-200 rounded w-4/5 mb-4" />
-          <div className="w-full h-[220px] bg-slate-200 rounded-2xl" />
+    <div className="animate-pulse max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <div className="h-4 bg-slate-200 rounded w-48 mb-5" />
+      <div className="h-12 bg-slate-200 rounded w-4/5 mb-4" />
+      <div className="h-4 bg-slate-200 rounded w-36 mb-8" />
+      <div className="w-full h-[260px] sm:h-[400px] bg-slate-200 rounded-[24px] mb-10" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 bg-white rounded-[24px] p-8 space-y-4">
+          <div className="h-4 bg-slate-200 rounded w-full" />
+          <div className="h-4 bg-slate-200 rounded w-5/6" />
+          <div className="h-4 bg-slate-200 rounded w-4/6" />
+          <div className="w-full h-[240px] bg-slate-200 rounded-2xl mt-6" />
         </div>
-      ))}
+        <div className="lg:col-span-4 space-y-6">
+          <div className="bg-white rounded-[24px] p-6 h-56" />
+          <div className="bg-white rounded-[24px] p-6 h-64" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -81,14 +80,18 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
   const { dictionary: dict } = useLocale();
   const blogId = parseNumericIdFromSlug(slug);
   const backHref = `/${locale}/blog`;
+  const backendLanguage = localeToBackendLanguage(locale);
 
   const {
     data: blog,
     isLoading,
     isError,
-  } = useBlogDetailQuery(blogId ?? undefined, locale);
+  } = useBlogDetailQuery(blogId ?? undefined, backendLanguage);
 
-  const { data: allBlogs } = useBlogsQuery({ PageSize: 6, language: locale });
+  const { data: allBlogs } = useBlogsQuery({
+    PageSize: 6,
+    language: backendLanguage,
+  });
 
   const relatedBlogs = (allBlogs ?? [])
     .filter((b) => b.id !== blogId)
@@ -98,21 +101,17 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
     ? [...blog.blogSections].sort((a, b) => a.sectionNumber - b.sectionNumber)
     : [];
 
-  const { tag, readTime } = blog
+  const tag = blog
     ? getBlogMeta(
-        blog.title,
-        blog.content,
-        dict.blog.card.tags,
-        dict.blog.card.minRead
-      )
-    : {
-        tag: dict.blog.card.tags.travel,
-        readTime: `5 ${dict.blog.card.minRead}`,
-      };
+      blog.title,
+      blog.content,
+      dict.blog.card.tags,
+    ).tag
+    : dict.blog.card.tags.travel;
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen bg-[#F7F8FC]">
         <BlogDetailSkeleton />
       </main>
     );
@@ -120,16 +119,16 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
 
   if (isError || !blog) {
     return (
-      <main className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-20 text-center">
-        <p className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51] mb-4">
+      <main className="min-h-screen bg-[#F7F8FC] flex flex-col items-center justify-center px-4 py-20 text-center">
+        <p className="font-heading text-3xl sm:text-4xl font-bold text-[#101C49] mb-4">
           {dict.blog.detail.notFoundTitle}
         </p>
-        <p className="font-[family-name:var(--font-lato)] text-[#888888] mb-8 max-w-sm">
+        <p className="font-sans text-[#5B6580] mb-8 max-w-sm">
           {dict.blog.detail.notFoundDesc}
         </p>
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-white bg-[#013E51] hover:bg-[#E8B34A] hover:text-[#013E51] transition-colors px-6 py-3 rounded-full"
+          className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-white bg-[#1A3399] hover:bg-[#101C49] transition-colors px-6 py-3 rounded-full"
         >
           <FiArrowLeft className="w-4 h-4" />
           {dict.blog.detail.backToBlog}
@@ -139,61 +138,51 @@ export default function BlogDetailPage({ slug, locale }: BlogDetailPageProps) {
   }
 
   return (
-    <article className="min-h-screen bg-white pb-16">
-      {/* Contained Hero */}
+    <article className="min-h-screen bg-[#F7F8FC] pb-16 sm:pb-20">
+      {/* 1. Contained Breadcrumb, Title, Share & Featured Image */}
       <BlogDetailHero
         blog={blog}
         tag={tag}
-        readTime={readTime}
         backHref={backHref}
-        backLabel={dict.blog.detail.backToAll}
       />
 
-      {/* Intro Lead Content */}
-      <div className="max-w-[860px] mx-auto px-4 sm:px-6 pt-8 pb-6">
-        {blog.content && (
-          <div className="border-l-4 border-[#E8B34A] pl-5 sm:pl-6 py-1">
-            <p className="font-[family-name:var(--font-lato)] text-base sm:text-lg text-[#374151] leading-[1.8] italic">
-              {blog.content}
-            </p>
-          </div>
-        )}
-      </div>
+      {/* 2. 2-Column Editorial Layout */}
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Main Article Card + Comment Form */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 lg:p-10 border border-[#E3E9F7] shadow-[0px_4px_20px_0px_#101C490D]">
+              {blog.content && (
+                <p className="font-sans text-sm sm:text-base text-[#5B6580] leading-[1.85] whitespace-pre-line">
+                  {blog.content}
+                </p>
+              )}
 
-      {/* Sections Divider */}
-      {sortedSections.length > 0 && (
-        <div className="max-w-[860px] mx-auto px-4 sm:px-6">
-          <hr className="border-[#E8B34A]/20 my-6" />
-        </div>
-      )}
-
-      {/* Sections List */}
-      {sortedSections.length > 0 && (
-        <div className="max-w-[860px] mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
-          {sortedSections.map((section, idx) => (
-            <BlogSectionItem key={section.id} section={section} index={idx} />
-          ))}
-        </div>
-      )}
-
-      {/* Related Articles Strip */}
-      {relatedBlogs.length > 0 && (
-        <section className="bg-[#F7EDE1] py-14 sm:py-20 mt-8">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#013E51] mb-2 text-center">
-              {dict.blog.detail.moreArticles}
-            </h2>
-            <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888] text-center mb-10">
-              {dict.blog.detail.continueExploring}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {relatedBlogs.map((post) => (
-                <BlogCard key={post.id} post={post} />
-              ))}
+              {sortedSections.length > 0 && (
+                <div className="divide-y divide-slate-100">
+                  {sortedSections.map((section, idx) => (
+                    <BlogSectionItem
+                      key={section.id}
+                      section={section}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
+
+
           </div>
-        </section>
-      )}
+
+          {/* Right Column: Sticky Guide & Related Articles Sidebar */}
+          <div className="lg:col-span-4 self-stretch">
+            <BlogDetailSidebar
+              sections={sortedSections}
+              relatedBlogs={relatedBlogs}
+            />
+          </div>
+        </div>
+      </div>
     </article>
   );
 }

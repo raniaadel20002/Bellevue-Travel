@@ -128,16 +128,16 @@ export default function PrivateTransferFormDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex justify-end bg-[#013E51]/40 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#101C49]/40 backdrop-blur-xs transition-opacity"
     >
       <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#013E51]/10 flex items-center justify-center text-[#013E51]">
-              <FaCar className="w-5 h-5 text-[#E8B34A]" />
+            <div className="w-10 h-10 rounded-xl bg-[#101C49]/10 flex items-center justify-center text-[#101C49]">
+              <FaCar className="w-5 h-5 text-[#FDE61A]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#013E51]">
+              <h2 className="text-base font-bold text-[#101C49]">
                 {isEdit ? "Edit Transfer Rate" : "Add Transfer Rate"}
               </h2>
               <p className="text-xs text-[#888888]">
@@ -150,7 +150,7 @@ export default function PrivateTransferFormDrawer({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Close drawer"
-            className="p-2 rounded-xl text-gray-400 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
           >
             <FiX className="w-5 h-5" />
           </button>
@@ -160,14 +160,14 @@ export default function PrivateTransferFormDrawer({
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {/* Private Trip Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
                 Private Excursion *
               </label>
               <select
                 required
                 value={tripId || ""}
                 onChange={(e) => setTripId(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-semibold focus:outline-hidden focus:border-[#013E51] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] font-semibold focus:outline-hidden focus:border-[#101C49] cursor-pointer"
               >
                 <option value="" disabled>
                   Select Private Excursion
@@ -182,14 +182,14 @@ export default function PrivateTransferFormDrawer({
 
             {/* Vehicle Class Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
                 Vehicle Class *
               </label>
               <select
                 required
                 value={privateVehicleId || ""}
                 onChange={(e) => setPrivateVehicleId(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-semibold focus:outline-hidden focus:border-[#013E51] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#101C49] font-semibold focus:outline-hidden focus:border-[#101C49] cursor-pointer"
               >
                 <option value="" disabled>
                   Select Vehicle Class
@@ -203,9 +203,9 @@ export default function PrivateTransferFormDrawer({
             </div>
 
             {/* Passenger Count Range */}
-            <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/10">
+            <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-[#FAF7F2] border border-[#101C49]/10">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#013E51] block">
+                <label className="text-xs font-bold text-[#101C49] block">
                   Min Persons (From) *
                 </label>
                 <input
@@ -214,12 +214,12 @@ export default function PrivateTransferFormDrawer({
                   required
                   value={from}
                   onChange={(e) => setFrom(parseInt(e.target.value) || 1)}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#013E51] block">
+                <label className="text-xs font-bold text-[#101C49] block">
                   Max Persons (To) *
                 </label>
                 <input
@@ -228,14 +228,14 @@ export default function PrivateTransferFormDrawer({
                   required
                   value={to}
                   onChange={(e) => setTo(parseInt(e.target.value) || 1)}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#013E51]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white font-semibold focus:outline-hidden focus:border-[#101C49]"
                 />
               </div>
             </div>
 
             {/* Price in EUR */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
                 Transfer Rate (EUR / &euro;) *
               </label>
               <input
@@ -246,7 +246,7 @@ export default function PrivateTransferFormDrawer({
                 value={price || ""}
                 onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
                 placeholder="e.g. 35"
-                className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 bg-white text-[#013E51] font-mono font-bold focus:outline-hidden focus:border-[#013E51]"
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 bg-white text-[#101C49] font-mono font-bold focus:outline-hidden focus:border-[#101C49]"
               />
               <span className="block text-[11px] text-gray-500">
                 This vehicle transfer price will be added to selected services for private bookings of {from} to {to} passengers.
@@ -266,12 +266,12 @@ export default function PrivateTransferFormDrawer({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#013E51] text-white text-xs font-bold hover:bg-[#013E51]/90 transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#101C49] text-white text-xs font-bold hover:bg-[#101C49]/90 transition cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <FiLoader className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <FiCheck className="w-3.5 h-3.5 text-[#E8B34A]" />
+                <FiCheck className="w-3.5 h-3.5 text-[#FDE61A]" />
               )}
               <span>{isEdit ? "Update Rate" : "Save Rate"}</span>
             </button>

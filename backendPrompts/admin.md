@@ -510,7 +510,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/Auth/login' \
+  'https://belvu.runasp.net/api/Auth/login' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg2NDU5OH0.wMAeSO2LcbZgQrQ_x_NOVfgQW8_nxqNrbBulH8e1FqY' \
   -H 'Content-Type: application/json' \
@@ -519,7 +519,7 @@ curl -X 'POST' \
 "password": "12345678Ka_"
 }'
 Request URL
-https://touristy.runasp.net/api/Auth/login
+https://belvu.runasp.net/api/Auth/login
 Server response
 Code	Details
 200	

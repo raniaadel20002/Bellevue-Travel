@@ -40,8 +40,8 @@ export default function FlightBookingRouteSection({
   toCities,
 }: FlightBookingRouteSectionProps) {
   return (
-    <div className="space-y-3.5 font-[family-name:var(--font-lato)]">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+    <div className="space-y-3.5 font-sans">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
         Flight Direction & Route
       </h3>
 
@@ -55,7 +55,7 @@ export default function FlightBookingRouteSection({
             onChange={(e) =>
               onBookingTypeChange(Number(e.target.value) as FlightBookingTypeEnum)
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#101C49] bg-white cursor-pointer"
           >
             <option value={FlightBookingTypeEnum.EgyptToCountry}>
               Egypt to Country (International Outbound)
@@ -76,7 +76,7 @@ export default function FlightBookingRouteSection({
             onChange={(e) =>
               onTripTypeChange(Number(e.target.value) as FlightTripTypeEnum)
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-[#101C49] bg-white cursor-pointer"
           >
             <option value={FlightTripTypeEnum.OneWay}>One Way</option>
             <option value={FlightTripTypeEnum.RoundTrip}>Round Trip</option>
@@ -99,7 +99,7 @@ export default function FlightBookingRouteSection({
                 onToCityChange(null);
               }}
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
             >
               <option value="">Select destination country...</option>
               {countries.map((c) => (
@@ -121,7 +121,7 @@ export default function FlightBookingRouteSection({
               }
               disabled={!toCountryId}
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer disabled:opacity-50"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer disabled:opacity-50"
             >
               <option value="">
                 {toCountryId ? "Select destination city..." : "Select country first"}
@@ -150,7 +150,7 @@ export default function FlightBookingRouteSection({
                 onFromCityChange(null);
               }}
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
             >
               <option value="">Select origin country...</option>
               {countries.map((c) => (
@@ -172,7 +172,7 @@ export default function FlightBookingRouteSection({
               }
               disabled={!fromCountryId}
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer disabled:opacity-50"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer disabled:opacity-50"
             >
               <option value="">
                 {fromCountryId ? "Select origin city..." : "Select country first"}

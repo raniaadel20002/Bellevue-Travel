@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaMapMarkerAlt } from "react-icons/fa";
-import { FiShoppingCart } from "react-icons/fi";
+import { FiMapPin, FiShoppingCart } from "react-icons/fi";
 import { toast } from "sonner";
 import { TripApiItem } from "@/models/trip";
 import { useLocale } from "@/shared/providers/LocaleProvider";
@@ -24,13 +23,13 @@ const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function TripCard({ trip, index = 0 }: TripCardProps) {
   const { locale, dictionary } = useLocale();
   const t = dictionary.tripsPage?.card || {
-    perPerson: "EUR / person",
     bookNow: "Book Now",
     addToCart: "Add to Cart",
     addedToCart: '"{title}" added to cart.',
     viewCart: "View Cart",
     categoryPrivate: "Private",
     categoryGroup: "Group",
+    priceOnContact: "Price on contact",
   };
 
   const router = useRouter();
@@ -41,26 +40,35 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
     trip.destinationInfo?.imageUrl ||
-    "/Trips/heroTrips.png";
+    "/Trips/hero.jpg";
 
   const imageUrl = resolveApiImageUrl(primaryImageRaw);
 
   const destinationName =
-    trip.destination || trip.destinationInfo?.name || "Hurghada";
+    trip.destination || trip.destinationInfo?.name || "Egypt";
 
   const tripTypeName = trip.tripTypeName || "Trip";
 
   const rawCat = trip.categoryName?.trim().toLowerCase() || "";
-  const categoryLabel = rawCat.includes("private")
+  const categoryBadge = rawCat.includes("private")
     ? t.categoryPrivate
     : t.categoryGroup;
 
-  const isPriceOnContact = Number(trip.adultPrice) <= 0;
+  const isPriceOnContact = !trip.adultPrice || Number(trip.adultPrice) <= 0;
+  const priceValue = Number(trip.adultPrice);
+  const currencyCode = trip.currencyName || "USD";
+  const currencySymbol =
+    currencyCode === "USD"
+      ? "$"
+      : currencyCode === "EUR"
+        ? "€"
+        : currencyCode === "GBP"
+          ? "£"
+          : "";
 
   const detailsPath = buildTripDetailsPath(locale, trip.id, trip.name);
 
   const handleCardClick = (e: React.MouseEvent) => {
-    // Navigate unless clicking an action button directly
     const target = e.target as HTMLElement;
     if (target.closest("button") || target.closest("a")) return;
     router.push(detailsPath);
@@ -69,7 +77,7 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    const res = addTrip(trip);
+    addTrip(trip);
     const toastMessage = t.addedToCart.replace("{title}", trip.name);
     toast.success(toastMessage, {
       action: {
@@ -79,101 +87,110 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
     });
   };
 
+  const handleBookNow = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    router.push(detailsPath);
+  };
+
   return (
     <motion.div
-      initial={shouldReduce ? undefined : { opacity: 0, y: 24 }}
+      initial={shouldReduce ? undefined : { opacity: 0, y: 20 }}
       whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{
         duration: shouldReduce ? 0.15 : 0.45,
-        delay: shouldReduce ? 0 : (index % 6) * 0.08,
+        delay: shouldReduce ? 0 : (index % 6) * 0.07,
         ease: BRAND_EASE,
       }}
-      whileHover={shouldReduce ? undefined : { y: -6 }}
+      whileHover={shouldReduce ? undefined : { y: -4 }}
       onClick={handleCardClick}
-      className="group bg-white rounded-[28px] overflow-hidden shadow-[0px_12px_32px_0px_#013E511A] flex flex-col justify-between transition-shadow duration-300 hover:shadow-2xl cursor-pointer"
+      className="group bg-white rounded-[20px] overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-[0px_12px_32px_0px_#0E4A681A] hover:shadow-lg cursor-pointer font-sans"
     >
       <div>
-        {/* Clickable Image & Trip Type Ribbon */}
-        <Link href={detailsPath} className="block relative w-full h-56 sm:h-64 lg:h-72 overflow-hidden bg-slate-100">
-          <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/95 text-white text-xs font-semibold backdrop-blur-xs shadow-xs">
-            {tripTypeName}
+        {/* Clickable Image & Crisp White Category Badge matching Figma */}
+        <Link
+          href={detailsPath}
+          className="block relative w-full h-[200px] overflow-hidden bg-slate-100"
+        >
+          {/* Top-Left Crisp White Badge matching Figma Trips.png */}
+          <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#013E51] text-[#ffffff] text-xs font-bold shadow-2xs select-none">
+            {categoryBadge}
           </span>
 
           <Image
-            src={imageUrl || "/Trips/heroTrips.png"}
+            src={imageUrl || "/Trips/hero.jpg"}
             alt={trip.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             onError={(e) => {
               const target = e.currentTarget;
-              if (!target.src.includes("heroTrips")) {
-                target.src = "/Trips/heroTrips.png";
+              if (!target.src.includes("hero")) {
+                target.src = "/Trips/hero.jpg";
               }
             }}
           />
         </Link>
 
-        {/* Card Information */}
-        <div className="p-5 sm:p-6 space-y-3 sm:space-y-4">
-          {/* Location & Category Row */}
-          <div className="flex items-center justify-between gap-2 font-[family-name:var(--font-lato)]">
-            <span className="flex items-center gap-1.5 text-[#19B8A5] font-bold text-[14px] leading-none shrink-0">
-              <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#19B8A5] shrink-0" />
-              <span className="truncate max-w-[150px]">{destinationName}</span>
-            </span>
-
-            <span className="text-[#013E51] font-semibold text-xs sm:text-sm shrink-0">
-              {categoryLabel}
-            </span>
-          </div>
+        {/* Card Body */}
+        <div className="p-4 sm:p-5">
+          {/* Subtitle / Trip Type */}
+          <span className="block text-xs font-medium text-[#888888]">
+            {tripTypeName.includes("Trip") ? tripTypeName : `${tripTypeName} Trip`}
+          </span>
 
           {/* Trip Title */}
           <Link
             href={detailsPath}
-            className="block group-hover:text-[#19B8A5] transition-colors"
+            className="block mt-1 font-heading font-bold text-base sm:text-lg text-[#20283A] hover:text-[#1A3399] transition-colors line-clamp-1"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-[26px] font-bold text-[#013E51] leading-[30px] line-clamp-3 min-h-[60px]">
-              {trip.name}
-            </h3>
+            {trip.name}
           </Link>
 
-          {/* Price & Reviews Row */}
-          <div className="flex items-center justify-between gap-2 pt-1 font-[family-name:var(--font-lato)]">
-            {isPriceOnContact ? (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8B34A]/15 text-[#013E51] font-bold text-xs sm:text-[13px] border border-[#E8B34A]/30">
-                {t.priceOnContact || "Price available on contact"}
-              </span>
-            ) : (
-              <div className="flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
-                <span className="font-bold text-xl sm:text-2xl text-[#013E51] whitespace-nowrap">
-                  {Number(trip.adultPrice).toFixed(2)}&nbsp;&euro;
-                </span>
-                <span className="text-xs text-[#888888] whitespace-nowrap">{t.perPerson}</span>
-              </div>
-            )}
+          {/* Destination */}
+          <div className="flex items-center gap-1.5 text-xs text-[#5B6B73] mt-1.5">
+            <FiMapPin className="w-3.5 h-3.5 text-[#888888] shrink-0" />
+            <span className="truncate">{destinationName}</span>
+          </div>
 
+          {/* Rating & Price Row */}
+          <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-gray-100">
+            {/* Dynamic Rating */}
             <TripRatingBadge tripId={trip.id} />
+
+            {/* Dynamic Price */}
+            <div className="text-right">
+              {isPriceOnContact ? (
+                <span className="text-xs font-semibold text-[#20283A]">
+                  {t.priceOnContact}
+                </span>
+              ) : (
+                <span className="font-bold text-sm text-[#20283A]">
+                  {currencySymbol}
+                  {priceValue.toFixed(1)} {currencyCode}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Action Buttons Row */}
-      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 grid grid-cols-2 gap-2 sm:gap-3 font-[family-name:var(--font-lato)]">
-        <Link
-          href={detailsPath}
-          className="w-full py-3 sm:py-3.5 px-2.5 sm:px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center text-center shadow-xs cursor-pointer whitespace-nowrap"
+      {/* Action Buttons: Side-by-side grid matching Figma Trips.png */}
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 grid grid-cols-1 gap-2">
+        <button
+          type="button"
+          onClick={handleBookNow}
+          className="w-full h-10 sm:h-11 rounded-[30px] bg-[#1A3399] hover:bg-[#101C49] text-white font-sans font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center cursor-pointer shadow-xs"
         >
           {t.bookNow}
-        </Link>
+        </button>
 
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full py-3 sm:py-3.5 px-2 sm:px-3 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2 text-center cursor-pointer whitespace-nowrap"
+          className="w-full h-10 sm:h-11 rounded-[50px] bg-white border-[1.5px] border-[#20283A] hover:bg-[#101C49] hover:text-white text-[#20283A] font-sans font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <FiShoppingCart className="w-3.5 sm:w-4 h-3.5 sm:h-4 shrink-0" />
+          <FiShoppingCart className="w-3.5 h-3.5 shrink-0" />
           <span>{t.addToCart}</span>
         </button>
       </div>

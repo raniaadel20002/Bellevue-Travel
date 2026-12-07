@@ -97,9 +97,9 @@ export default function AdminAdminsPage() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
         >
-          <FiUserPlus className="w-4 h-4 text-[#E8B34A]" />
+          <FiUserPlus className="w-4 h-4 text-[#FDE61A]" />
           <span>New Administrator</span>
         </button>
       }
@@ -134,7 +134,7 @@ export default function AdminAdminsPage() {
         />
 
         {isLoading ? (
-          <div className="bg-white rounded-2xl p-6 border border-[#013E51]/10 space-y-4">
+          <div className="bg-white rounded-2xl p-6 border border-[#101C49]/10 space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="h-4 w-32 bg-gray-200 rounded animate-pulse" />
               <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
@@ -162,7 +162,7 @@ export default function AdminAdminsPage() {
         )}
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-between px-2 pt-1 text-xs font-semibold text-[#013E51]">
+          <div className="flex items-center justify-between px-2 pt-1 text-xs font-semibold text-[#101C49]">
             <span>
               Page {currentPage} of {totalPages} ({filteredAdmins.length} staff accounts)
             </span>

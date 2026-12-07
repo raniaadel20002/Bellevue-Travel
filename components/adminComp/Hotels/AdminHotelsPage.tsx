@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiPlus, FiSearch } from "react-icons/fi";
+import { FiHelpCircle, FiLayers, FiPlus, FiSearch } from "react-icons/fi";
 import { toast } from "sonner";
 import { HotelApiItem } from "@/models/hotel";
 import {
@@ -14,6 +14,8 @@ import HotelFormDrawer from "./HotelFormDrawer";
 import HotelFacilitiesReorderDrawer from "./HotelFacilitiesReorderDrawer";
 import HotelImagesDrawer from "./HotelImagesDrawer";
 import HotelRatePlansDrawer from "./HotelRatePlansDrawer";
+import RoomPlansDrawer from "./RoomPlansDrawer";
+import HotelFaqDrawer from "./HotelFaqDrawer";
 import HotelDeleteModal from "./HotelDeleteModal";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
@@ -40,6 +42,9 @@ export default function AdminHotelsPage() {
     isOpen: boolean;
     hotel: HotelApiItem | null;
   }>({ isOpen: false, hotel: null });
+
+  const [faqHotel, setFaqHotel] = useState<HotelApiItem | null>(null);
+  const [isRoomPlansOpen, setIsRoomPlansOpen] = useState(false);
 
   const [deleteModal, setDeleteModal] = useState<{
     isOpen: boolean;
@@ -130,31 +135,55 @@ export default function AdminHotelsPage() {
       title="Hotels & Resorts"
       subtitle="Publish and manage luxury resorts, beach hotels, and Nile cruisers with multilingual amenities."
       action={
-        <button
-          type="button"
-          onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
-        >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
-          <span>New Hotel</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setIsRoomPlansOpen(true)}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#101C49] border border-[#101C49]/15 px-4 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+          >
+            <FiLayers className="w-4 h-4 text-[#101C49]" />
+            <span>Room Plans</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (hotels.length === 0) {
+                toast.info("Create a hotel first to manage its FAQs.");
+                return;
+              }
+              setFaqHotel(hotels[0]);
+            }}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#101C49] border border-[#101C49]/15 px-4 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+          >
+            <FiHelpCircle className="w-4 h-4 text-[#101C49]" />
+            <span>Hotels FAQ</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleCreate}
+            className="inline-flex items-center gap-2 bg-[#101C49] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          >
+            <FiPlus className="w-4 h-4 text-[#FDE61A]" />
+            <span>New Hotel</span>
+          </button>
+        </div>
       }
     >
       <div className="space-y-6">
         {/* Search & Filter Bar */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="relative w-full sm:max-w-md">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search hotel name, location, or ID..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
             />
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
 
-          <div className="text-xs font-semibold text-[#013E51] bg-[#FAF7F2] px-3.5 py-2 rounded-xl border border-[#013E51]/10 self-start sm:self-auto shrink-0">
+          <div className="text-xs font-semibold text-[#101C49] bg-[#FAF7F2] px-3.5 py-2 rounded-xl border border-[#101C49]/10 self-start sm:self-auto shrink-0">
             Total Hotels: <span className="font-bold">{hotels.length}</span>
           </div>
         </div>
@@ -176,6 +205,7 @@ export default function AdminHotelsPage() {
           onEdit={handleEdit}
           onManageRatePlans={handleManageRatePlans}
           onReorderFacilities={handleReorderFacilities}
+          onManageFaqs={setFaqHotel}
           onManageImages={handleManageImages}
           onDelete={handleDeletePrompt}
         />
@@ -201,6 +231,11 @@ export default function AdminHotelsPage() {
               hotel: null,
             })
           }
+        />
+
+        <RoomPlansDrawer
+          isOpen={isRoomPlansOpen}
+          onClose={() => setIsRoomPlansOpen(false)}
         />
 
         {/* Reorder Facilities Drawer */}
@@ -232,6 +267,15 @@ export default function AdminHotelsPage() {
             })
           }
         />
+
+        {faqHotel && (
+          <HotelFaqDrawer
+            hotel={hotels.find((h) => h.id === faqHotel.id) || faqHotel}
+            hotels={hotels}
+            onSelectHotel={setFaqHotel}
+            onClose={() => setFaqHotel(null)}
+          />
+        )}
 
         {/* Delete Modal */}
         <HotelDeleteModal

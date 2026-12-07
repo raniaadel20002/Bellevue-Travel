@@ -25,7 +25,7 @@ export default function PromoCodesTable({
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-14 bg-gray-50 rounded-xl w-full" />
@@ -38,14 +38,14 @@ export default function PromoCodesTable({
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-3">
-          <FiTag className="w-6 h-6 text-[#013E51]" />
+      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 text-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-3">
+          <FiTag className="w-6 h-6 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Promo Codes Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
           No vouchers match your current filter. Click &quot;New Promo Code&quot; to generate a campaign coupon.
         </p>
       </div>
@@ -53,11 +53,11 @@ export default function PromoCodesTable({
   }
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
+    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#013E51]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/60 font-[family-name:var(--font-lato)]">
+            <tr className="border-b border-[#101C49]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#101C49]/60 font-sans">
               <th className="py-4 px-5 sm:px-6">Voucher Code</th>
               <th className="py-4 px-5 sm:px-6">Discount</th>
               <th className="py-4 px-5 sm:px-6">Applied Scope</th>
@@ -66,7 +66,7 @@ export default function PromoCodesTable({
               <th className="py-4 px-5 sm:px-6 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#013E51]/6 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-[#101C49]/6 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const isCopied = copiedCode === item.code;
               const isPercent = Number(item.discountpercent || 0) > 0;
@@ -79,7 +79,7 @@ export default function PromoCodesTable({
                 >
                   <td className="py-4 px-5 sm:px-6">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm sm:text-base font-extrabold text-[#013E51] tracking-wider bg-[#FAF7F2] px-3 py-1 rounded-xl border border-[#013E51]/10">
+                      <span className="font-mono text-sm sm:text-base font-extrabold text-[#101C49] tracking-wider bg-[#FAF7F2] px-3 py-1 rounded-xl border border-[#101C49]/10">
                         {item.code}
                       </span>
                     </div>
@@ -100,8 +100,8 @@ export default function PromoCodesTable({
                   <td className="py-4 px-5 sm:px-6">
                     {isTripSpecific ? (
                       <div className="space-y-0.5">
-                        <div className="flex items-center gap-1.5 font-bold text-[#013E51]">
-                          <FiCompass className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
+                        <div className="flex items-center gap-1.5 font-bold text-[#101C49]">
+                          <FiCompass className="w-3.5 h-3.5 text-[#FDE61A] shrink-0" />
                           <span className="truncate max-w-[220px]">
                             {item.tripName || `Trip #${item.tripId}`}
                           </span>
@@ -113,22 +113,22 @@ export default function PromoCodesTable({
                         )}
                       </div>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#013E51]/5 text-[#013E51] border border-[#013E51]/10">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#101C49]/5 text-[#101C49] border border-[#101C49]/10">
                         General Voucher (All Trips)
                       </span>
                     )}
                   </td>
 
                   <td className="py-4 px-5 sm:px-6">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#013E51]/5 text-[#013E51] border border-[#013E51]/10">
-                      <FiUsers className="w-3.5 h-3.5 text-[#E8B34A]" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#101C49]/5 text-[#101C49] border border-[#101C49]/10">
+                      <FiUsers className="w-3.5 h-3.5 text-[#FDE61A]" />
                       <span>{item.limited} Redemptions</span>
                     </span>
                   </td>
 
                   <td className="py-4 px-5 sm:px-6">
                     <div className="text-xs text-gray-600">
-                      <span className="block font-semibold text-[#013E51]">
+                      <span className="block font-semibold text-[#101C49]">
                         {item.createdBy || "System"}
                       </span>
                       {item.createdAt && (
@@ -143,7 +143,7 @@ export default function PromoCodesTable({
                     <button
                       type="button"
                       onClick={() => handleCopy(item.code)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-[#FAF7F2] text-xs font-bold text-[#013E51] transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-[#FAF7F2] text-xs font-bold text-[#101C49] transition cursor-pointer"
                     >
                       {isCopied ? (
                         <>

@@ -34,8 +34,8 @@ export default function FlightBookingScheduleSection({
   const isRoundTrip = tripType === FlightTripTypeEnum.RoundTrip;
 
   return (
-    <div className="space-y-4 font-[family-name:var(--font-lato)]">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+    <div className="space-y-4 font-sans">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
         Airports & Schedule
       </h3>
 
@@ -51,7 +51,7 @@ export default function FlightBookingScheduleSection({
             onChange={(e) => setDepartureAirport(e.target.value)}
             placeholder="e.g. Cairo (CAI)"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
 
@@ -65,7 +65,7 @@ export default function FlightBookingScheduleSection({
             onChange={(e) => setArrivalAirport(e.target.value)}
             placeholder="e.g. Zurich (ZRH)"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
 
@@ -78,7 +78,7 @@ export default function FlightBookingScheduleSection({
             value={departureDate}
             onChange={(e) => setDepartureDate(e.target.value)}
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] cursor-pointer"
           />
         </div>
       </div>
@@ -96,7 +96,7 @@ export default function FlightBookingScheduleSection({
               onChange={(e) => setReturnDepartureAirport(e.target.value)}
               placeholder="e.g. Zurich (ZRH)"
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function FlightBookingScheduleSection({
               onChange={(e) => setReturnArrivalAirport(e.target.value)}
               placeholder="e.g. Cairo (CAI)"
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white"
             />
           </div>
 
@@ -124,7 +124,7 @@ export default function FlightBookingScheduleSection({
               value={returnDate}
               onChange={(e) => setReturnDate(e.target.value)}
               required
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
             />
           </div>
         </div>

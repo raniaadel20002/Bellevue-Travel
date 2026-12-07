@@ -54,6 +54,8 @@ const VALID_ADMIN_SUBPATHS = new Set([
   "trip-types",
   "destinations",
   "blogs",
+  "hero-images",
+  "settings",
   "gallery",
   "reviews",
   "reviews-project",

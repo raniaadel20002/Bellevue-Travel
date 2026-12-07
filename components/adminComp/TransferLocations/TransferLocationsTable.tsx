@@ -32,7 +32,7 @@ export default function TransferLocationsTable({
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-14 bg-gray-50 rounded-xl w-full" />
@@ -45,14 +45,14 @@ export default function TransferLocationsTable({
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-3">
-          <FiMapPin className="w-6 h-6 text-[#013E51]" />
+      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 text-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-3">
+          <FiMapPin className="w-6 h-6 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Transfer Locations Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
           No {type === "from" ? "pick-up" : "drop-off"} locations match your
           search or filter criteria. Click &quot;Add Location&quot; to create one.
         </p>
@@ -61,18 +61,18 @@ export default function TransferLocationsTable({
   }
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
+    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#013E51]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/60 font-[family-name:var(--font-lato)]">
+            <tr className="border-b border-[#101C49]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#101C49]/60 font-sans">
               <th className="py-4 px-5 sm:px-6">Location Name</th>
               <th className="py-4 px-5 sm:px-6">Type</th>
               <th className="py-4 px-5 sm:px-6">UUID Identifier</th>
               <th className="py-4 px-5 sm:px-6 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#013E51]/6 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-[#101C49]/6 text-xs sm:text-sm font-sans">
             {items.map((item) => {
               const isCopied = copiedId === item.id;
               return (
@@ -83,10 +83,10 @@ export default function TransferLocationsTable({
                   {/* Name */}
                   <td className="py-4 px-5 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#013E51]/5 text-[#013E51] flex items-center justify-center shrink-0">
-                        <FiMapPin className="w-4 h-4 text-[#013E51]" />
+                      <div className="w-8 h-8 rounded-lg bg-[#101C49]/5 text-[#101C49] flex items-center justify-center shrink-0">
+                        <FiMapPin className="w-4 h-4 text-[#101C49]" />
                       </div>
-                      <span className="font-bold text-[#013E51] text-sm">
+                      <span className="font-bold text-[#101C49] text-sm">
                         {item.name}
                       </span>
                     </div>
@@ -95,11 +95,10 @@ export default function TransferLocationsTable({
                   {/* Type Badge */}
                   <td className="py-4 px-5 sm:px-6">
                     <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
-                        type === "from"
-                          ? "bg-amber-50 text-amber-800 border-amber-200"
-                          : "bg-teal-50 text-teal-800 border-teal-200"
-                      }`}
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${type === "from"
+                        ? "bg-amber-50 text-amber-800 border-amber-200"
+                        : "bg-teal-50 text-teal-800 border-teal-200"
+                        }`}
                     >
                       {type === "from" ? "Pick-up (From)" : "Drop-off (To)"}
                     </span>
@@ -111,7 +110,7 @@ export default function TransferLocationsTable({
                       type="button"
                       onClick={() => handleCopyId(item.id)}
                       title="Click to copy UUID"
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#888888] hover:text-[#013E51] bg-[#FAF7F2] px-2.5 py-1 rounded-md border border-[#013E51]/10 cursor-pointer transition"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#888888] hover:text-[#101C49] bg-[#FAF7F2] px-2.5 py-1 rounded-md border border-[#101C49]/10 cursor-pointer transition"
                     >
                       <span>
                         {item.id.slice(0, 8)}...{item.id.slice(-6)}
@@ -131,7 +130,7 @@ export default function TransferLocationsTable({
                         type="button"
                         onClick={() => onEdit(item)}
                         aria-label={`Edit ${item.name}`}
-                        className="p-2 rounded-xl text-[#013E51]/70 hover:text-[#013E51] hover:bg-[#FAF7F2] cursor-pointer transition"
+                        className="p-2 rounded-xl text-[#101C49]/70 hover:text-[#101C49] hover:bg-[#FAF7F2] cursor-pointer transition"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>

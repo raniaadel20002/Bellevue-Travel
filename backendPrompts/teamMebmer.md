@@ -22,11 +22,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/team-members' \
+  'https://belvu.runasp.net/api/team-members' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/team-members
+https://belvu.runasp.net/api/team-members
 Server response
 Code	Details
 200	
@@ -150,7 +150,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/team-members' \
+  'https://belvu.runasp.net/api/team-members' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: multipart/form-data' \
@@ -158,7 +158,7 @@ curl -X 'POST' \
   -F 'JobTitle=dev' \
   -F 'Image=@North Coast.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/team-members
+https://belvu.runasp.net/api/team-members
 Server response
 Code	Details
 200	
@@ -276,11 +276,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
+  'https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
+https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
 Server response
 Code	Details
 200	
@@ -411,7 +411,7 @@ Responses
 Curl
 
 curl -X 'PUT' \
-  'https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
+  'https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU' \
   -H 'Content-Type: multipart/form-data' \
@@ -419,7 +419,7 @@ curl -X 'PUT' \
   -F 'JobTitle=string' \
   -F 'Image=@image4.jpg;type=image/jpeg'
 Request URL
-https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
+https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
 Server response
 Code	Details
 200	
@@ -537,11 +537,11 @@ Responses
 Curl
 
 curl -X 'DELETE' \
-  'https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
+  'https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1MTE1NjAzfQ.5QjMVkghDVsXzICyilPAEzm19T5ta4GpYrvY8TPYeyU'
 Request URL
-https://touristy.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
+https://belvu.runasp.net/api/team-members/9deaf60a-855b-4e67-9f3e-d142f2412337
 Server response
 Code	Details
 200	

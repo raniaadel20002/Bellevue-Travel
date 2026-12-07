@@ -1,6 +1,10 @@
 "use client";
 
+import { FiTag } from "react-icons/fi";
+
 interface TripsPriceFilterFieldsProps {
+  label: string;
+  toLabel: string;
   minPrice?: number;
   maxPrice?: number;
   onMinPriceChange: (val: number | undefined) => void;
@@ -8,66 +12,42 @@ interface TripsPriceFilterFieldsProps {
 }
 
 export default function TripsPriceFilterFields({
+  label,
+  toLabel,
   minPrice,
   maxPrice,
   onMinPriceChange,
   onMaxPriceChange,
 }: TripsPriceFilterFieldsProps) {
-  const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    if (raw === "") {
-      onMinPriceChange(undefined);
-    } else {
-      const parsed = parseFloat(raw);
-      onMinPriceChange(isNaN(parsed) || parsed < 0 ? undefined : parsed);
-    }
-  };
-
-  const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    if (raw === "") {
-      onMaxPriceChange(undefined);
-    } else {
-      const parsed = parseFloat(raw);
-      onMaxPriceChange(isNaN(parsed) || parsed < 0 ? undefined : parsed);
-    }
-  };
-
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2">
-      {/* Min Price */}
-      <div className="relative flex-1 min-w-0">
-        <span className="absolute inset-y-0 left-2.5 sm:left-3 flex items-center text-xs font-semibold text-[#013E51]/60 pointer-events-none">
-          &euro;
-        </span>
+    <div>
+      <label className="flex items-center gap-2 text-sm font-bold font-sans text-[#101C49] mb-2.5">
+        <FiTag className="w-4 h-4 text-[#101C49] shrink-0" />
+        <span>{label}</span>
+      </label>
+      <div className="flex items-center justify-between gap-2.5">
         <input
           type="number"
-          min="0"
-          step="5"
-          placeholder="Min"
+          min={0}
+          placeholder="$ Min"
           value={minPrice !== undefined ? minPrice : ""}
-          onChange={handleMinChange}
-          aria-label="Minimum price in EUR"
-          className="w-full pl-6 sm:pl-7 pr-2 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden transition-colors"
+          onChange={(e) =>
+            onMinPriceChange(e.target.value ? Number(e.target.value) : undefined)
+          }
+          className="w-[100px] sm:w-[105px] h-[48px] rounded-[14px] bg-white border border-[#C9D3EC] px-3.5 text-sm font-sans text-[#182B38] placeholder:text-[#182B38] focus:outline-none focus:border-[#1A3399] transition-colors"
         />
-      </div>
-
-      <span className="text-gray-400 text-xs font-medium shrink-0">-</span>
-
-      {/* Max Price */}
-      <div className="relative flex-1 min-w-0">
-        <span className="absolute inset-y-0 left-2.5 sm:left-3 flex items-center text-xs font-semibold text-[#013E51]/60 pointer-events-none">
-          &euro;
+        <span className="text-sm font-sans font-semibold text-[#182B38] shrink-0">
+          {toLabel}
         </span>
         <input
           type="number"
-          min="0"
-          step="5"
-          placeholder="Max"
+          min={0}
+          placeholder="$ Max"
           value={maxPrice !== undefined ? maxPrice : ""}
-          onChange={handleMaxChange}
-          aria-label="Maximum price in EUR"
-          className="w-full pl-6 sm:pl-7 pr-2 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] placeholder:text-[#013E51]/40 focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden transition-colors"
+          onChange={(e) =>
+            onMaxPriceChange(e.target.value ? Number(e.target.value) : undefined)
+          }
+          className="w-[100px] sm:w-[105px] h-[48px] rounded-[14px] bg-white border border-[#C9D3EC] px-3.5 text-sm font-sans text-[#182B38] placeholder:text-[#182B38] focus:outline-none focus:border-[#1A3399] transition-colors"
         />
       </div>
     </div>

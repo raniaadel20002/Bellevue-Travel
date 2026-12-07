@@ -99,22 +99,22 @@ export default function ChangePasswordModal({
       aria-label="Change Password"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#01232e]/60 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#013E51]/10 space-y-5">
+      <div className="w-full max-w-md bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#101C49]/10 space-y-5">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8B34A] block mb-1">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FDE61A] block mb-1">
             Security Settings
           </span>
-          <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+          <h3 className="font-heading text-2xl font-bold text-[#101C49]">
             Change Password
           </h3>
-          <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888] mt-1">
+          <p className="font-sans text-xs text-[#888888] mt-1">
             Update your administrator credentials for {user?.email || "this account"}.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#013E51]">
+            <label className="block text-xs font-semibold text-[#101C49]">
               Current Password *
             </label>
             <div className="relative">
@@ -124,13 +124,13 @@ export default function ChangePasswordModal({
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
                 placeholder="Enter current password"
-                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
               <FiLock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <button
                 type="button"
                 onClick={() => setShowOld(!showOld)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#013E51] p-1 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#101C49] p-1 cursor-pointer"
               >
                 {showOld ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
               </button>
@@ -138,7 +138,7 @@ export default function ChangePasswordModal({
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#013E51]">
+            <label className="block text-xs font-semibold text-[#101C49]">
               New Password *
             </label>
             <div className="relative">
@@ -148,13 +148,13 @@ export default function ChangePasswordModal({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 8 characters"
-                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
               <FiLock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <button
                 type="button"
                 onClick={() => setShowNew(!showNew)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#013E51] p-1 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#101C49] p-1 cursor-pointer"
               >
                 {showNew ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
               </button>
@@ -162,7 +162,7 @@ export default function ChangePasswordModal({
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#013E51]">
+            <label className="block text-xs font-semibold text-[#101C49]">
               Confirm New Password *
             </label>
             <div className="relative">
@@ -172,13 +172,13 @@ export default function ChangePasswordModal({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
               />
               <FiLock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#013E51] p-1 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#101C49] p-1 cursor-pointer"
               >
                 {showConfirm ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
               </button>
@@ -186,7 +186,7 @@ export default function ChangePasswordModal({
           </div>
 
           <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-[11px] space-y-1 text-gray-600">
-            <span className="font-bold text-[#013E51] block mb-1">Password Requirements</span>
+            <span className="font-bold text-[#101C49] block mb-1">Password Requirements</span>
             <div className="grid grid-cols-2 gap-1">
               <div className={`flex items-center gap-1 ${hasMinLength ? "text-emerald-700" : "text-gray-400"}`}>
                 {hasMinLength ? <FiCheck className="w-3 h-3" /> : <FiX className="w-3 h-3" />}
@@ -211,14 +211,14 @@ export default function ChangePasswordModal({
             <button
               type="button"
               onClick={handleResetForm}
-              className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold text-[#013E51] hover:bg-gray-50 cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold text-[#101C49] hover:bg-gray-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isLoading || !isFormValid}
-              className="px-5 py-2 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
             >
               <span>{isLoading ? "Saving..." : "Update Password"}</span>
             </button>

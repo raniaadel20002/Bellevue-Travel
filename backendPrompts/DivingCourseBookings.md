@@ -33,7 +33,7 @@ Responses
 Curl
 
 curl -X 'POST' \
-  'https://touristy.runasp.net/api/DivingCourseBookings' \
+  'https://belvu.runasp.net/api/DivingCourseBookings' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg2NDU5OH0.wMAeSO2LcbZgQrQ_x_NOVfgQW8_nxqNrbBulH8e1FqY' \
   -H 'Content-Type: application/json' \
@@ -52,7 +52,7 @@ curl -X 'POST' \
   ]
 }'
 Request URL
-https://touristy.runasp.net/api/DivingCourseBookings
+https://belvu.runasp.net/api/DivingCourseBookings
 Server response
 Code	Details
 200	
@@ -228,11 +228,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/DivingCourseBookings?pageNumber=1&pageSize=10' \
+  'https://belvu.runasp.net/api/DivingCourseBookings?pageNumber=1&pageSize=10' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg2NDU5OH0.wMAeSO2LcbZgQrQ_x_NOVfgQW8_nxqNrbBulH8e1FqY'
 Request URL
-https://touristy.runasp.net/api/DivingCourseBookings?pageNumber=1&pageSize=10
+https://belvu.runasp.net/api/DivingCourseBookings?pageNumber=1&pageSize=10
 Server response
 Code	Details
 200	
@@ -374,11 +374,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/DivingCourseBookings/e126d3c4-d525-4f82-8c04-96bf1a663e60' \
+  'https://belvu.runasp.net/api/DivingCourseBookings/e126d3c4-d525-4f82-8c04-96bf1a663e60' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg2NDU5OH0.wMAeSO2LcbZgQrQ_x_NOVfgQW8_nxqNrbBulH8e1FqY'
 Request URL
-https://touristy.runasp.net/api/DivingCourseBookings/e126d3c4-d525-4f82-8c04-96bf1a663e60
+https://belvu.runasp.net/api/DivingCourseBookings/e126d3c4-d525-4f82-8c04-96bf1a663e60
 Server response
 Code	Details
 200	
@@ -545,11 +545,11 @@ Responses
 Curl
 
 curl -X 'GET' \
-  'https://touristy.runasp.net/api/DivingCourseBookings/my-bookings?pageNumber=1&pageSize=10' \
+  'https://belvu.runasp.net/api/DivingCourseBookings/my-bookings?pageNumber=1&pageSize=10' \
   -H 'accept: text/plain' \
   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg2NDU5OH0.wMAeSO2LcbZgQrQ_x_NOVfgQW8_nxqNrbBulH8e1FqY'
 Request URL
-https://touristy.runasp.net/api/DivingCourseBookings/my-bookings?pageNumber=1&pageSize=10
+https://belvu.runasp.net/api/DivingCourseBookings/my-bookings?pageNumber=1&pageSize=10
 Server response
 Code	Details
 200	

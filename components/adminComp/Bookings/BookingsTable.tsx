@@ -23,7 +23,7 @@ export default function BookingsTable({
 }: BookingsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10">
+      <div className="bg-white rounded-[24px] p-8 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10">
         <div className="animate-pulse space-y-4">
           <div className="h-10 bg-gray-100 rounded-xl w-full" />
           <div className="h-14 bg-gray-50 rounded-xl w-full" />
@@ -36,14 +36,14 @@ export default function BookingsTable({
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-3">
-          <FiCalendar className="w-6 h-6 text-[#013E51]" />
+      <div className="bg-white rounded-[24px] p-12 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 text-center">
+        <div className="w-14 h-14 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mx-auto mb-3">
+          <FiCalendar className="w-6 h-6 text-[#101C49]" />
         </div>
-        <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+        <h3 className="font-heading text-2xl font-bold text-[#101C49]">
           No Tour Bookings Found
         </h3>
-        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
+        <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-sm mx-auto mt-1">
           No bookings match the selected filters. Use &quot;New Booking&quot; to manually enter an excursion reservation.
         </p>
       </div>
@@ -51,11 +51,11 @@ export default function BookingsTable({
   }
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
+    <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#013E51]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#013E51]/60 font-[family-name:var(--font-lato)]">
+            <tr className="border-b border-[#101C49]/10 bg-[#FAF7F2]/60 text-[11px] font-bold uppercase tracking-wider text-[#101C49]/60 font-sans">
               <th className="py-4 px-4 sm:px-5 w-16">ID</th>
               <th className="py-4 px-4 sm:px-5">Customer</th>
               <th className="py-4 px-4 sm:px-5">Accommodation</th>
@@ -66,7 +66,7 @@ export default function BookingsTable({
               <th className="py-4 px-4 sm:px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#013E51]/6 text-xs sm:text-sm font-[family-name:var(--font-lato)]">
+          <tbody className="divide-y divide-[#101C49]/6 text-xs sm:text-sm font-sans">
             {items.map((booking) => {
               const primaryTrip = booking.tripsBookings?.[0];
               const extraTripsCount = (booking.tripsBookings?.length || 0) - 1;
@@ -93,7 +93,7 @@ export default function BookingsTable({
                 >
                   {/* ID */}
                   <td className="py-4 px-4 sm:px-5">
-                    <span className="font-mono text-xs font-extrabold text-[#013E51] bg-[#FAF7F2] px-2 py-1 rounded-md border border-[#013E51]/10">
+                    <span className="font-mono text-xs font-extrabold text-[#101C49] bg-[#FAF7F2] px-2 py-1 rounded-md border border-[#101C49]/10">
                       #{booking.id}
                     </span>
                   </td>
@@ -101,14 +101,14 @@ export default function BookingsTable({
                   {/* Customer */}
                   <td className="py-4 px-4 sm:px-5">
                     <div className="space-y-0.5">
-                      <div className="font-bold text-[#013E51]">
+                      <div className="font-bold text-[#101C49]">
                         {booking.firstName} {booking.lastName}
                       </div>
                       <div className="text-xs text-gray-500">{booking.email}</div>
                       <div className="text-[11px] text-[#888888] flex items-center gap-2">
                         <span>{booking.phone}</span>
                         {booking.nationality && (
-                          <span className="font-semibold text-[#013E51]/80">
+                          <span className="font-semibold text-[#101C49]">
                             &bull; {booking.nationality}
                           </span>
                         )}
@@ -119,7 +119,7 @@ export default function BookingsTable({
                   {/* Accommodation */}
                   <td className="py-4 px-4 sm:px-5">
                     <div className="space-y-0.5">
-                      <div className="font-semibold text-[#013E51]">
+                      <div className="font-semibold text-[#101C49]">
                         {booking.hotelName || "—"}
                       </div>
                       {booking.roomNo && (
@@ -134,10 +134,10 @@ export default function BookingsTable({
                   <td className="py-4 px-4 sm:px-5">
                     {primaryTrip ? (
                       <div className="space-y-0.5">
-                        <div className="font-semibold text-[#013E51] line-clamp-1">
+                        <div className="font-semibold text-[#101C49] line-clamp-1">
                           {primaryTrip.title}
                           {extraTripsCount > 0 && (
-                            <span className="ml-1.5 font-bold text-[10px] text-[#E8B34A] bg-[#013E51] px-1.5 py-0.5 rounded-sm">
+                            <span className="ml-1.5 font-bold text-[10px] text-[#FDE61A] bg-[#101C49] px-1.5 py-0.5 rounded-sm">
                               +{extraTripsCount} more
                             </span>
                           )}
@@ -153,7 +153,7 @@ export default function BookingsTable({
 
                   {/* Guests */}
                   <td className="py-4 px-4 sm:px-5">
-                    <div className="text-xs text-[#013E51] space-y-0.5">
+                    <div className="text-xs text-[#101C49] space-y-0.5">
                       <div className="font-semibold">{totalAdults} Adults</div>
                       {(totalChildren > 0 || totalInfants > 0) && (
                         <div className="text-[11px] text-gray-500">
@@ -166,7 +166,7 @@ export default function BookingsTable({
 
                   {/* Total EUR */}
                   <td className="py-4 px-4 sm:px-5">
-                    <span className="font-extrabold text-[#013E51] text-sm">
+                    <span className="font-extrabold text-[#101C49] text-sm">
                       &euro;{booking.totalPrice?.toLocaleString() ?? 0}
                     </span>
                   </td>
@@ -184,7 +184,7 @@ export default function BookingsTable({
                         type="button"
                         onClick={() => onViewDetails(booking)}
                         title="View booking details"
-                        className="p-2 rounded-xl text-[#013E51] hover:bg-[#FAF7F2] hover:text-[#E8B34A] transition cursor-pointer"
+                        className="p-2 rounded-xl text-[#101C49] hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>

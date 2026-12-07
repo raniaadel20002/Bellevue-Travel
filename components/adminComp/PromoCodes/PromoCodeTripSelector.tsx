@@ -29,14 +29,14 @@ export default function PromoCodeTripSelector({
   }, [tripsQuery.data, tripSearch]);
 
   return (
-    <div className="space-y-2 mt-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/10">
+    <div className="space-y-2 mt-3 p-3 rounded-2xl bg-[#FAF7F2] border border-[#101C49]/10">
       <div className="relative">
         <input
           type="text"
           value={tripSearch}
           onChange={(e) => setTripSearch(e.target.value)}
           placeholder="Search trip title or ID..."
-          className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+          className="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-hidden focus:border-[#101C49]"
         />
       </div>
 
@@ -57,26 +57,24 @@ export default function PromoCodeTripSelector({
                 key={trip.id}
                 type="button"
                 onClick={() => onSelectTrip(trip.id)}
-                className={`w-full p-2.5 rounded-xl border text-left text-xs transition flex items-center justify-between cursor-pointer ${
-                  isSelected
-                    ? "bg-[#013E51] text-white border-[#013E51]"
-                    : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
-                }`}
+                className={`w-full p-2.5 rounded-xl border text-left text-xs transition flex items-center justify-between cursor-pointer ${isSelected
+                  ? "bg-[#101C49] text-white border-[#101C49]"
+                  : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
+                  }`}
               >
                 <div className="min-w-0 pr-2">
                   <span className="block font-bold truncate">
                     {trip.name}
                   </span>
                   <span
-                    className={`text-[10px] ${
-                      isSelected ? "text-[#E8B34A]" : "text-gray-400"
-                    }`}
+                    className={`text-[10px] ${isSelected ? "text-[#FDE61A]" : "text-gray-400"
+                      }`}
                   >
                     ID: #{trip.id} {trip.tripTypeName && `• ${trip.tripTypeName}`}
                   </span>
                 </div>
                 {isSelected && (
-                  <FiCheck className="w-4 h-4 text-[#E8B34A] shrink-0" />
+                  <FiCheck className="w-4 h-4 text-[#FDE61A] shrink-0" />
                 )}
               </button>
             );

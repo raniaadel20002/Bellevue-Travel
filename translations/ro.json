@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Bellevue Travel",
     "home": "Acasa",
     "destinations": "Destinatii",
     "trips": "Calatorii",
@@ -14,77 +14,72 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFIL EDITORIAL",
-      "heading": "Conceput pentru Marea Rosie si Egiptul etern",
-      "description": "O casa de calatorie costiera care uneste explorarea recifelor, orizonturile desertice si coordonarea locala atenta in toata Egipt.",
-      "pills": [
-        "Cine suntem",
-        "Ce oferim",
-        "Viziune si Misiune",
-        "Concepte de calatorie"
-      ]
+      "eyebrow": "DINCOLO DE CALATORIA OBISNUITA",
+      "heading": "Fiecare Calatorie, Conectata Cu Grija",
+      "description": "Fie ca plecati pe mare, descoperiti monumente antice sau rezervati transferuri si cazare in Egipt, echipa noastra se ocupa de fiecare detaliu de la sosire pana la plecare."
     },
     "whoWeAre": {
-      "heading": "Cine suntem",
-      "para1": "Suntem o echipa de coordonatori costieri, instructori de scuba diving si planificatori de destinatii care numesc Marea Rosie casa. Fiecare calatorie pe care o organizam este fundamentata pe cunoasterea directa a apelor locale, a vanturilor sezoniere, a traseelor din desert si a partenerilor de ospitalitate de incredere din toata Egipt.",
-      "para2": "In loc sa tratam calatoria ca pe o lista rigida, ne concentram pe un ritm calm, indrumari oneste, siguranta in desert si pregatire culturala—pentru ca oaspetii sa poata urca pe o barca, intr-un canion sau intr-o suita costiera cu deplina incredere.",
-      "tags": [
-        "Operatiuni locale la Marea Rosie",
-        "Planificare axata pe siguranta",
-        "Suport personal pentru oaspeti"
+      "breadcrumbHome": "Acasa",
+      "breadcrumbAbout": "Despre Noi",
+      "mainTitle": "Despre Noi",
+      "eyebrow": "CINE SUNTEM",
+      "heading": "Partenerul Tau De Incredere In Descoperirea Egiptului Autentic",
+      "description": "Fondata pe tarmurile insorite din Hurghada, Bellevue Travel conecteaza calatorii curiosi cu sufletul viu al Egiptului, de la recifele de corali din Marsa Alam la templele atemporale de-a lungul Nilului din Luxor si Cairo. Scopul nostru este sa facem fiecare excursie placuta, transparenta si de neuitat.",
+      "bullets": [
+        "Operator Turistic Egiptean Licentiat",
+        "Ghizi Certificati Pentru Marea Rosie & Nil",
+        "Asistenta Concierge Locala 24/7"
       ]
     },
     "mission": {
-      "heading": "Misiunea noastra",
-      "statement": "Oferirea de calatorii sigure, bine structurate si transparente, de la prima solicitare pana la plecarea finala.",
-      "points": [
-        "Prioritizarea sigurantei cu instructori certificati, echipamente intretinute si briefinguri clare.",
-        "Mentinerea programelor organizate cu transferuri de incredere si coordonare locala directa.",
-        "Comunicarea transparenta a incluziunilor, optiunilor si preturilor, fara nicio ambiguitate."
-      ],
-      "footer": "Standarde concrete pe fiecare ruta terestra si maritima"
+      "heading": "Misiunea Noastra",
+      "description": "Sa ne ghidam calatorii la fiecare pas cu onestitate, siguranta si grija locala, oferind excursii marine in grupuri restranse, cursuri de scufundari acreditate PADI/SSI si transferuri fara taxe ascunse."
     },
     "whatWeOffer": {
-      "heading": "Ce oferim",
-      "description": "Sase piloni fundamentali conceputi sa acopere fiecare parte a unei calatorii in Egipt—de la excursii la recife si cursuri de scuba diving pana la cazare si transferuri.",
-      "pillars": [
+      "heading": "Ce Oferim",
+      "subtitle": "Aventuri complete la Marea Rosie, expeditii culturale si logistica de calatorie fara cusur, adaptate nevoilor tale.",
+      "items": [
         {
-          "title": "Experiente & Excursii",
-          "description": "Iesiri de snorkeling ghidate, zile pe barca la insule, safari in desert si opriri costiere iconice pentru confort si usurinta."
+          "id": "trips",
+          "icon": "/About/oi.svg",
+          "title": "Excursii Marea Rosie & Safari",
+          "description": "Snorkeling cu broaste testoase, inchirieri de barci pe insule si safari cu quad-ul la apus."
         },
         {
-          "title": "Destinatii la Marea Rosie",
-          "description": "Descopera golfuri vibrante, lagune calme si opriri costiere iconice in Hurghada, Marsa Alam si tarmurile vecine."
+          "id": "diving",
+          "icon": "/About/oi (1).svg",
+          "title": "Cursuri Scufundari PADI & SSI",
+          "description": "De la primele sesiuni Discover Scuba pana la certificari open water recunoscute international."
         },
         {
-          "title": "Cursuri de scuba diving certificate",
-          "description": "Scufundari introductive structurate si trasee de certificare recunoscute, conduse de instructori experimentati la situri neaglomerate."
+          "id": "cultural",
+          "icon": "/About/oi (2).svg",
+          "title": "Tururi Culturale & Nil",
+          "description": "Calatorii private cu egiptologi dedicati prin Luxor, Karnak, Giza si Aswan."
         },
         {
-          "title": "Cazari selectate cu grija",
-          "description": "Statiuni si hoteluri alese cu atentie, cu planuri tarifare clare si flexibilitate in ocuparea camerelor pentru calatori solo, cupluri si familii."
-        },
-        {
-          "title": "Transferuri private",
-          "description": "Transferuri de la aeroport de incredere, conexiuni hotel-marina si transport fara probleme intre destinatii."
-        },
-        {
-          "title": "Oferte & Pachete personalizate",
-          "description": "Sejururi, excursii maritime si transferuri combinate cu atentie pentru o valoare optima pe parcursul vizitei tale."
+          "id": "transfers",
+          "icon": "/About/oi (3).svg",
+          "title": "Transferuri & Asistenta Zboruri",
+          "description": "Transferuri private punctuale de la aeroport, preluari de la hotel si asistenta pentru zboruri interne."
         }
       ]
     },
     "vision": {
-      "heading": "Viziunea noastra",
-      "statement": "O Mare Rosie si un Egipt unde recifele prospere, patrimoniul viu si ospitalitatea atenta dureaza impreuna.",
-      "description": "Privim spre un viitor in care calatoria aprofundeaza respectul fata de habitatele coralifere fragile, peisajele desertice si comunitatile locale—lasand fiecare loc vizitat mai sanatos si fiecare oaspete mai conectat la Egipt.",
-      "footer": "Administrare pe termen lung & Descoperire responsabila"
+      "heading": "Viziunea Noastra",
+      "description": "Sa stabilim etalonul ospitalitatii egiptene autentice si durabile, imbinand conservarea recifelor, povestile culturale autentice si confortul modern."
+    },
+    "stats": {
+      "yearsExperience": "ANI DE EXPERIENTA",
+      "happyTravelers": "TURISTI FERICITI",
+      "curatedTrips": "EXCURSII & CURSURI",
+      "certifiedGuides": "GHIZI & INSTRUCTORI CERTIFICATI"
     }
   },
   "contact": {
     "hero": {
-      "heading": "Contactati-ne la Marea Rosie",
-      "description": "Planificati excursii la Marea Rosie, sejururi la hotel si transferuri private cu echipa noastra din Hurghada. Suport local direct in cinci limbi, in fiecare zi.",
+      "heading": "Suntem Aici Sa Te Ajutam",
+      "description": "Planificati excursii la Marea Rosie, sejururi la hotel si transferuri private cu echipa noastra din Hurghada. Asistenta locala directa in cinci limbi in fiecare zi.",
       "location": "Hurghada El Kawther, Egipt"
     },
     "cards": {
@@ -101,13 +96,13 @@
       "copiedToClipboard": "copiat in clipboard"
     },
     "form": {
-      "heading": "Trimite un mesaj",
+      "heading": "Cum Va Putem Ajuta?",
       "fullName": "Nume complet",
-      "email": "Email",
+      "email": "Adresa De Email",
       "phoneWhatsApp": "Telefon / WhatsApp",
       "subject": "Subiect",
       "message": "Mesaj",
-      "messagePlaceholder": "Spune-ne despre datele calatoriei, statiunea sau intrebarile tale...",
+      "messagePlaceholder": "Spuneti-ne despre datele calatoriei, hotelul ales sau intrebarile dumneavoastra...",
       "send": "Trimite mesaj",
       "sending": "Se trimite...",
       "sent": "Mesaj trimis",
@@ -119,17 +114,44 @@
         "Transfer privat",
         "Cursuri de scuba diving",
         "Solicitare generala"
-      ]
+      ],
+      "subtitle": "trimiteti un mesaj si va vom raspunde cat mai curand posibil",
+      "firstName": "Prenume",
+      "firstNamePlaceholder": "ex. Ahmed",
+      "lastName": "Nume",
+      "lastNamePlaceholder": "ex. Hassan",
+      "phone": "Numar De Telefon",
+      "phonePlaceholder": "+20 100 000 0000",
+      "emailPlaceholder": "nume@exemplu.com",
+      "sendInquiry": "Trimite Cererea",
+      "privacy": "Informatiile dumneavoastra sunt strict confidentiale si protejate conform termenilor nostri de confidentialitate."
     },
     "map": {
-      "heading": "Hurghada Marina",
+      "heading": "Locatiile Birourilor Noastre",
       "address": "Bulevardul Hurghada Marina, Marea Rosie, Egipt",
-      "openInMaps": "Deschide in Google Maps"
+      "openInMaps": "Deschide in Google Maps",
+      "subtitle": "Vizitati-ne in Hurghada pentru rezervari directe sau asistenta personalizata",
+      "redSeaOffice": "BIROU MAREA ROSIE",
+      "branchTitle": "Filiala Hurghada Promenade",
+      "branchAddress": "Suite 402, Sea View Plaza, Promenade Road, Hurghada, Egipt"
+    },
+    "info": {
+      "eyebrow": "CONTACT DIRECT",
+      "heading": "Informatii De Contact",
+      "description": "Aveti intrebari despre excursiile la Marea Rosie, scufundari sau transferurile private? Contactati echipa noastra prin oricare dintre canalele de mai jos.",
+      "phoneLabel": "NUMERE DE TELEFON",
+      "phoneValue": "+20 123 456 7890",
+      "emailLabel": "ADRESE DE EMAIL",
+      "emailValue": "info@bellevuetravel.com",
+      "officeLabel": "BIROURILE NOASTRE",
+      "officeValue": "Coasta Marii Rosii: Hurghada Promenade, Egipt",
+      "hoursLabel": "PROGRAM DE LUCRU",
+      "hoursValue": "Luni - Sambata: 09:00 - 21:00"
     }
   },
   "destinations": {
     "header": {
-      "title": "Explorati Destinatiile Noastre",
+      "title": "Destinațiile Noastre",
       "subtitle": "De la minuni antice la paradisuri naturale"
     },
     "banner": {
@@ -149,8 +171,10 @@
   "accommodation": {
     "hero": {
       "eyebrow": "Stai cu Noi",
-      "heading": "Hoteluri si Resorturi Selectate in Egipt",
-      "description": "De la plajele linistite ale Marii Rosii la palatele istorice de pe Nil, descoperiti confort exceptional pentru calatorii de neuitat."
+      "heading": "Sejurul Tau Perfect Incepe Aici",
+      "description": "Descoperiti hoteluri si resorturi alese, de la evadari relaxante pe plaja la destinatii de neuitat din intreaga Egipt.",
+      "breadcrumbHome": "Acasa",
+      "breadcrumbAccommodation": "Cazare"
     },
     "grid": {
       "eyebrow": "Stai cu Noi",
@@ -161,7 +185,8 @@
       "verifiedStay": "Cazare Verificata",
       "star": "Stea",
       "details": "Detalii",
-      "inquire": "Solicitare"
+      "inquire": "Cere Oferta Acum",
+      "stars": "Stele"
     },
     "states": {
       "loading": "Se incarca cazarile...",
@@ -181,6 +206,7 @@
       "selectRoomAndBook": "Selecteaza Camera si Rezerva",
       "aboutHeading": "Despre Resort",
       "facilitiesHeading": "Facilitati si Dotari Resort",
+      "facilitiesSubtitle": "Tot ce ai nevoie pentru un sejur relaxant la Marea Rosie, inclus in rezervare.",
       "otherStaysTitle": "Alte Cazari Selectate",
       "otherStaysSubtitle": "Exploreaza mai multe hoteluri de lux si resorturi pe plaja din Egipt",
       "booking": {
@@ -232,8 +258,10 @@
   "blog": {
     "hero": {
       "eyebrow": "Blog de Calatorie",
-      "heading": "Povesti, Sfaturi si Inspiratie",
-      "description": "Itinerarii de experti, ghiduri de scufundari si recomandari locale pentru a va ajuta sa planificati si sa va bucurati de calatoria dvs. prin Egipt."
+      "heading": "Povesti Care Iti Inspira Urmatoarea Calatorie",
+      "description": "Exploreaza ghiduri de calatorie, locuri ascunse, destinatii de top si sfaturi de la experti pentru a face fiecare calatorie de neuitat.",
+      "breadcrumbHome": "Acasa",
+      "breadcrumbBlogs": "Bloguri"
     },
     "grid": {
       "eyebrow": "Blog de Calatorie",
@@ -265,7 +293,26 @@
       "notFoundDesc": "Articolul pe care il cautati nu exista sau a fost eliminat.",
       "backToBlog": "Inapoi la Blog",
       "moreArticles": "Mai Multe Articole",
-      "continueExploring": "Continua sa explorezi Egiptul"
+      "continueExploring": "Continua sa explorezi Egiptul",
+      "breadcrumbHome": "Acasa",
+      "breadcrumbBlog": "Blog",
+      "share": "Distribuie",
+      "linkCopied": "Link copiat in clipboard",
+      "inThisGuide": "In Acest Ghid",
+      "leaveCommentToc": "Lasa un comentariu",
+      "relatedArticles": "Articole Similare",
+      "commentHeading": "Lasa un Comentariu sau o Intrebare",
+      "commentSubtitle": "Planifici o vizita sau ai o intrebare despre acest ghid? Scrie-ne gandurile tale mai jos.",
+      "commentFullName": "Nume complet",
+      "commentFullNamePlaceholder": "ex. Clara Hoffmann",
+      "commentEmail": "Adresa de email",
+      "commentEmailPlaceholder": "clara@example.com",
+      "commentMessage": "Mesaj / comentariu",
+      "commentMessagePlaceholder": "Scrie comentariul sau intrebarea ta...",
+      "postComment": "Trimite Comentariul",
+      "commentSent": "Comentariu Trimis",
+      "commentSuccess": "Multumim! Comentariul tau a fost inregistrat.",
+      "commentError": "Te rugam sa completezi toate campurile obligatorii."
     }
   },
   "homePage": {
@@ -352,10 +399,29 @@
       "trips": "Excursii"
     },
     "divingCourses": {
-      "eyebrow": "CURSURI DE SCUFUNDĂRI",
-      "heading": "Învață să Faci Scufundări în Marea Roșie",
-      "description": "Du-ți abilitățile la nivelul următor alături de instructori certificați, locații de top și standarde internaționale.",
-      "cta": "Explorează Cursurile de Scufundări",
+      "heading": "Cursuri de Scufundări",
+      "subtitle": "Fie că este prima ta respirație sub apă sau următoarea ta certificare, te vom ghida în adâncurile Mării Roșii.",
+      "stepsTitle": "Învață să Faci Scufundări în Patru Pași",
+      "step1Title": "Descoperă",
+      "step1Desc": "Introducere în scufundări și la ce să te aștepți",
+      "step2Title": "Antrenament în Piscină",
+      "step2Desc": "Exersează abilitățile în sesiunea noastră sigură din piscină",
+      "step3Title": "Apă Deschisă",
+      "step3Desc": "Scufundă-te în apă deschisă alături de instructorul tău",
+      "step4Title": "Obține Certificarea",
+      "step4Desc": "Obține certificarea și scufundă-te oriunde în lume",
+      "benefitsTitle": "Scufundări cu Bellevue Travel",
+      "benefit1": "Instructori experimentați certificați PADI",
+      "benefit2": "Grupuri mici pentru atenție personalizată",
+      "benefit3": "Tot echipamentul este inclus, adu doar zâmbetul",
+      "card1Title": "Discover Scuba",
+      "card1Desc": "Începător",
+      "card2Title": "Open Water",
+      "card2Desc": "Certificare",
+      "card3Title": "Aventuri Avansate",
+      "card3Desc": "Nivel superior",
+      "startAdventure": "Începe Aventura Ta",
+      "cta": "Începe Aventura Ta",
       "from": "De la"
     },
     "accommodation": {
@@ -363,6 +429,8 @@
       "heading": "Cazare în Egipt",
       "subtitle": "Hoteluri și stațiuni atent selecționate, de la Marea Roșie la Nil.",
       "viewAll": "Vezi Tot",
+      "inquireNow": "Solicită Acum",
+      "stars": "Stele",
       "errorLoading": "Nu se pot încărca opțiunile de cazare în acest moment.",
       "browseAll": "Răsfoiește Toate Hotelurile",
       "noHotels": "Nu există opțiuni de cazare disponibile momentan."
@@ -384,17 +452,10 @@
     },
     "transfers": {
       "eyebrow": "TRANSFERURI",
-      "heading": "Transferuri Private și de la Aeroport Confortabile",
-      "description": "Călătorește fără griji. Șoferi autorizați, vehicule moderne cu aer condiționat și tarife fixe – de la preluări de la aeroport până la curse interurbane.",
+      "heading": "Transferuri Premium, Oriunde Călătorești",
+      "description": "Bucură-te de transferuri sigure și confortabile cu șoferi profesioniști, vehicule moderne și călătorii fără griji de la aeroport până la destinația dorită.",
       "bookTransfer": "Rezervă un Transfer",
-      "vehicles": {
-        "car": "Mașină",
-        "carCapacity": "1–3 pasageri",
-        "minibus": "Microbuz",
-        "minibusCapacity": "4–7 pasageri",
-        "bus": "Autobuz",
-        "busCapacity": "8–18 pasageri"
-      }
+      "transfersOverview": "Prezentare Generală Transferuri"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -404,33 +465,41 @@
     },
     "reviews": {
       "eyebrow": "POVEȘTI DE CĂLĂTORI",
-      "heading": "Ce Spun Călătorii Noștri",
-      "divider": "Experiențe reale ale oaspeților care au explorat Marea Roșie, Nilul și multe altele împreună cu noi.",
+      "heading": "Recenzii",
+      "divider": "Feedback verificat de la călătorii care au participat la excursiile și cursurile noastre.",
       "averageRating": "Rating Mediu",
       "basedOn": "Bazat pe {{count}} recenzii",
       "writeReview": "Scrie o Recenzie",
       "loading": "Se încarcă recenziile călătorilor...",
       "noReviews": "Nicio Recenzie Trimisă Încă",
-      "noReviewsDesc": "Fii primul călător care îți împărtășește experiența Egypt Travel Swiss cu comunitatea.",
+      "noReviewsDesc": "Fii primul călător care îți împărtășește experiența Bellevue Travel cu comunitatea.",
       "writeFirstReview": "Scrie Prima Recenzie",
       "previousReviews": "Recenzii anterioare",
       "nextReviews": "Recenzii următoare",
-      "goToSlide": "Mergi la diapozitivul {{number}}"
+      "goToSlide": "Mergi la diapozitivul {{number}}",
+      "basedOnDefault": "Bazat pe peste 2.300 de recenzii"
     },
     "categories": {
       "heading": "Categorii",
+      "description": "De la dunele aurii la recifele de corali, alege experiența la Marea Roșie potrivită pentru călătoria ta.",
       "subtitle": "Tot ce Trebuie pentru Aventura Ta Egipteană",
       "viewAll": "Vezi Toate Categoriile",
       "exploreTrips": "Explorează Excursii",
       "emptyTitle": "Nu există categorii disponibile momentan."
     },
     "bestTrips": {
+      "heading": "Cele Mai Vândute Excursii",
       "titlePart1": "CELE MAI BUNE",
       "titlePart2": "EXCURSII",
-      "subtitle": "Experiențele noastre cele mai iubite din Egipt, de la recifele Mării Roșii la minunile atemporale ale Nilului.",
+      "subtitle": "Găsește următoarea ta aventură preferată printre alegerile noastre de top la Marea Roșie.",
       "bookNow": "Rezervă Acum",
       "addToCart": "Adaugă în Coș",
       "viewMore": "Vezi Mai Mult",
+      "private": "Privat",
+      "group": "Grup",
+      "review": "Recenzii",
+      "reviews": "Recenzii",
+      "noReviewsYet": "Nou",
       "perPerson": "/ persoană",
       "priceOnContact": "Preț disponibil la contact",
       "noTrips": "Nu există excursii disponibile momentan.",
@@ -505,9 +574,9 @@
   },
   "divingCourses": {
     "hero": {
-      "eyebrow": "Cursuri de Scufundari",
-      "title": "Invata sa te Scufunzi in Marea Rosie",
-      "subtitle": "Du-ti abilitatile la nivelul urmator cu instructori certificati, locatii de top si standarde internationale."
+      "eyebrow": "CURSURI DE SCUFUNDARI",
+      "title": "Incepe Calatoria Ta Subacvatica",
+      "subtitle": "Exploreaza recifele de corali si viata marina cu instructori calificati. De la incepatori la scafandri experimentati, gaseste aventura ideala."
     },
     "grid": {
       "eyebrow": "Exploreaza Programele Noastre de Antrenament",
@@ -520,10 +589,10 @@
       "emptyDesc": "In prezent nu avem cursuri active listate. Va rugam reveniti curand."
     },
     "card": {
-      "startingFrom": "Incepand de la",
-      "perPerson": "/ persoana",
+      "startingFrom": "Incepand De La",
+      "perPerson": "/ scafandru",
       "details": "Detalii Curs",
-      "book": "Rezerva Curs"
+      "book": "Rezerva Cursul"
     },
     "progression": {
       "eyebrow": "Ghidul Tau Subacvatic",
@@ -560,9 +629,9 @@
       ]
     },
     "bottomBanner": {
-      "eyebrow": "Nu stii de unde sa incepi?",
-      "heading": "Urmatoarea Ta Aventura Te Asteapta",
-      "cta": "Planifica-ti Calatoria"
+      "eyebrow": "Esti Pregatit Pentru Urmatoarea Evadare ?",
+      "heading": "Fa Experienta Ta La Marea Rosie De Neuitat",
+      "cta": "Planifica Calatoria"
     },
     "detail": {
       "breadcrumbHome": "Acasa",
@@ -614,7 +683,21 @@
       "reviewSuccessMessage": "Multumim! Recenzia ta a fost trimisa spre moderare.",
       "backToCourses": "Inapoi la Cursuri de Scufundari",
       "notFoundTitle": "Curs de Scufundari Negasit",
-      "notFoundDesc": "Cursul de scufundari cautat nu exista sau a fost mutat."
+      "notFoundDesc": "Cursul de scufundari cautat nu exista sau a fost mutat.",
+      "dollarGoesHeading": "Unde merge fiecare dolar (per scafandru)",
+      "dollarGoesTotalBadge": "Total: {amount} / scafandru",
+      "dollarGoesPerDiver": "per scafandru",
+      "dollarGoesTotalLabel": "Pret total curs per scafandru",
+      "dollarGoesTotalDesc": "Include toate componentele si detaliile de pret ale cursului",
+      "dollarGoesAllIn": "PER SCAFANDRU • TOTUL INCLUS",
+      "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile si cursurile noastre."
+    },
+    "tabs": {
+      "all": "Toate Cursurile",
+      "firstTime": "Incepatori",
+      "core": "Certificari De Baza",
+      "advanced": "Avansat & Salvare",
+      "specialty": "Specialitate & Pro"
     }
   },
   "bookingSuccess": {
@@ -627,7 +710,8 @@
       "title": "Rezervarea dumneavoastra este confirmata!",
       "thankYouGuest": "Va multumim, {name}.",
       "thankYou": "Va multumim!",
-      "description": "Echipa noastra de concierge de la Marea Rosie a inregistrat detaliile rezervarii si va va contacta direct pentru a finaliza sosirea."
+      "description": "Echipa noastra de concierge de la Marea Rosie a inregistrat detaliile rezervarii si va va contacta direct pentru a finaliza sosirea.",
+      "confirmedOn": "Confirmat pe"
     },
     "hotel": {
       "eyebrow": "Detalii Rezervare Verificate",
@@ -701,30 +785,30 @@
     },
     "actions": {
       "chatWhatsApp": "Discutati cu Concierge pe WhatsApp",
-      "defaultInquiry": "Buna ziua Egypt Travel Swiss, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
+      "defaultInquiry": "Buna ziua Bellevue Travel, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
     }
   },
   "transfers": {
     "hero": {
-      "eyebrow": "Servicii de Transfer",
-      "title": "Transferuri Aeroport Confortabile si Sigure in Hurghada",
-      "description": "Serviciu profesional de transfer privat cu soferi licentiati si vehicule moderne cu aer conditionat. Tarife fixe transparente, intampinare inclusa."
+      "eyebrow": "BIROU TRANSFERURI MAREA ROȘIE & NIL",
+      "title": "Solicitare Transfer Privat și Comercial",
+      "description": "Organizați preluări de la aeroport, transferuri la hotel și curse private către Hurghada, Cairo, Luxor și Marsa Alam cu șofer privat și bagaje personalizate."
     },
     "bookingForm": {
-      "heading": "Traseu si Calatori",
+      "heading": "Formular de rezervare",
       "reset": "Reseteaza",
-      "from": "Locatie de Preluare",
-      "to": "Destinatie",
+      "from": "De la",
+      "to": "Către",
       "selectFrom": "Selectati locatia de preluare",
       "selectTo": "Selectati destinatia",
       "swap": "Inverseaza preluarea si destinatia",
       "adults": "Adulti",
       "adult": "Adult",
-      "children": "Copii (sub 12 ani)",
+      "children": "Copii",
       "child": "Copil",
-      "transferType": "Tip Transfer",
+      "transferType": "Tip călătorie",
       "oneWay": "Dus",
-      "roundTrip": "Dus-Intors",
+      "roundTrip": "Dus-întors",
       "passengers": "Pasageri",
       "noRoutesFound": "Nu exista tarif configurat pentru acest traseu. Contactati concierge-ul pe WhatsApp."
     },
@@ -744,11 +828,11 @@
     },
     "schedule": {
       "heading": "Programul Cursei",
-      "tripDate": "Data Preluarii",
-      "tripTime": "Ora Preluarii",
-      "returnDate": "Data Returului",
-      "returnTime": "Ora Returului",
-      "returnSection": "Programul Cursei Retur",
+      "tripDate": "Data preluării",
+      "tripTime": "Ora preluării",
+      "returnDate": "Data întoarcerii",
+      "returnTime": "Ora întoarcerii",
+      "returnSection": "TRASEU DE ÎNTOARCERE",
       "additionalHours": "Ore Suplimentare de Asteptare / Vizite",
       "additionalHoursHelp": "Adaugati ore pentru opriri la supermarket, obiective turistice sau asteptare extinsa.",
       "hours": "{count} Ore",
@@ -756,15 +840,15 @@
       "noExtraHours": "Fara ore suplimentare"
     },
     "customer": {
-      "heading": "Informatii Client si Contact",
-      "fullName": "Nume Complet",
-      "fullNamePlaceholder": "ex. Ion Popescu",
+      "heading": "Informații client",
+      "fullName": "Nume complet",
+      "fullNamePlaceholder": "Numele dvs. complet",
       "nationality": "Prefix Țară",
       "selectNationality": "Selectează prefix",
-      "email": "Adresa de Email",
+      "email": "Adresă de email",
       "emailPlaceholder": "ion@example.com",
-      "preferredContact": "Canal Preferat de Contact",
-      "phone": "Numar de Telefon / WhatsApp",
+      "preferredContact": "Metodă de contact preferată",
+      "phone": "Telefon / WhatsApp",
       "phonePlaceholder": "+40 700 000 000",
       "luggage": "Numar Bagaje",
       "methods": {
@@ -775,26 +859,26 @@
       }
     },
     "notes": {
-      "heading": "Cerinte Speciale si Date Zbor",
+      "heading": "Note și solicitări speciale",
       "label": "Numar Zbor / Detalii Sosire / Mentiuni",
-      "placeholder": "ex. Zbor RO 345 aterizare la 14:15, calatorim cu carucior pentru bebelus."
+      "placeholder": "Număr zbor, scaun copil, numele hotelului sau asistență specială..."
     },
     "summary": {
       "heading": "Sumar Rezervare",
-      "vehicleType": "Clasa Vehicul",
+      "vehicleType": "Vehicul",
       "route": "Traseu",
-      "service": "Serviciu",
+      "service": "Tip călătorie",
       "oneWay": "Dus",
       "roundTrip": "Dus-Intors",
-      "schedule": "Program",
-      "returnSchedule": "Retur",
+      "schedule": "Preluare",
+      "returnSchedule": "Întoarcere",
       "outboundPrice": "Cursa Dus",
       "returnPrice": "Cursa Retur",
       "roundTripDiscount": "Reducere Dus-Intors ({pct}%)",
       "extraHoursCost": "Asteptare Suplimentara ({hours}h)",
-      "totalPrice": "Pret Total",
-      "allTaxesIncluded": "EUR - Toate taxele si comisioanele incluse",
-      "guarantees": "Garantia Celui Mai Bun Pret - Soferi Profesionisti - Monitorizare Zboruri",
+      "totalPrice": "Preț total",
+      "allTaxesIncluded": "Tarif fix · toate taxele incluse",
+      "guarantees": "Plată la șofer sau online · Anulare gratuită până la 24h",
       "submit": "Confirma Rezervarea Transferului",
       "submitting": "Se proceseaza rezervarea...",
       "pricingUnavailable": "Pret la Cerere - Contactati Concierge-ul",
@@ -816,18 +900,46 @@
       "title": "Aveti Nevoie de Coordonare Speciala sau Logistica de Grup?",
       "description": "Echipa noastra din Hurghada asigura convoaie VIP, calatorii inter-orase (Cairo, Luxor) si preluari urgente.",
       "button": "Discutati cu Concierge-ul pe WhatsApp"
-    }
+    },
+    "breadcrumbServices": "Servicii",
+    "breadcrumbTransfers": "Transferuri",
+    "bookingFormSubtitle": "Selectați punctul de preluare, destinația, pasagerii și tipul călătoriei.",
+    "scheduleSubtitle": "Introduceți ora programată de aterizare sau preluare de la hotel.",
+    "customerSubtitle": "Șoferul vă va aștepta la sosiri cu un panou cu acest nume.",
+    "notesSubtitle": "Orice informații importante înainte de preluare.",
+    "notesOptional": "Opțional",
+    "bookingSummaryEyebrow": "REZUMAT REZERVARE",
+    "yourTransferTitle": "Transferul Dvs.",
+    "trust1Title": "Punctual, de fiecare dată",
+    "trust1Desc": "Șoferii urmăresc zborul în timp real.",
+    "trust2Title": "Licențiat și asigurat",
+    "trust2Desc": "Șoferi profesioniști și verificați.",
+    "trust3Title": "Întâmpinare la sosiri",
+    "trust3Desc": "Panou cu nume la sosiri, ajutor la bagaje."
   },
   "categoriesPage": {
-    "title": "Găsește-ți Calea Către Miracol",
-    "subtitle": "Cinci moduri de a experimenta extraordinarul.",
+    "title": "Explorează Egiptul după Categorii",
+    "subtitle": "Alege experiența ta ideală pe Marea Roșie sau pe Nil. Salvează categoriile preferate și descoperă cele mai bune excursii.",
     "homeHeading": "Categorii",
     "homeSubtitle": "Totul pentru aventura ta egipteană",
     "viewAll": "Vezi Toate Categoriile",
     "exploreTrips": "Explorează Excursiile",
     "emptyTitle": "Nicio categorie disponibilă în acest moment.",
     "errorTitle": "Nu se pot încărca categoriile de călătorie.",
-    "retry": "Încearcă Din Nou"
+    "retry": "Încearcă Din Nou",
+    "breadcrumbHome": "Acasă",
+    "breadcrumbCategories": "Categorii",
+    "badge": "Categorii de Activități Selectate",
+    "items": {
+      "snorkeling": "Snorkeling",
+      "safari": "Safari",
+      "culture": "Cultură",
+      "spa": "Spa",
+      "flying": "Zbor",
+      "diving": "Scufundări",
+      "historical": "Istoric",
+      "waterSports": "Sporturi Nautice"
+    }
   },
   "tripTypesPage": {
     "title": "Găsește-ți Calea Către Miracol",
@@ -840,8 +952,8 @@
     "hero": {
       "breadcrumbHome": "Acasă",
       "breadcrumbTrips": "Excursii",
-      "heading": "Următoarea Ta Călătorie Începe Aici",
-      "subtitle": "Descoperă excursii de neuitat, destinații uimitoare și experiențe memorabile pe Marea Roșie și nu numai."
+      "heading": "Explorează Dincolo De Obișnuit",
+      "subtitle": "Descoperă destinații extraordinare, aventuri de neuitat și experiențe unice care te așteaptă pe Marea Roșie."
     },
     "filters": {
       "searchPlaceholder": "Caută excursii...",
@@ -853,7 +965,16 @@
       "minPrice": "Preț Min",
       "maxPrice": "Preț Max",
       "priceRange": "Interval de Preț",
-      "clearFilters": "Șterge Filtrele"
+      "clearFilters": "Șterge Filtrele",
+      "filter": "Filtru",
+      "clearAllFilter": "Șterge toate filtrele",
+      "destination": "Destinație",
+      "anyDestination": "Orice destinație",
+      "categories": "Categorii",
+      "tripTypes": "Tipuri de excursii",
+      "allTrips": "Toate excursiile",
+      "to": "La",
+      "search": "Caută"
     },
     "card": {
       "perPerson": "EUR / persoană",
@@ -960,7 +1081,24 @@
     "promoNotForTrip": "Acest cod promo nu este valabil pentru această excursie",
     "discount": "Reducere",
     "whatsappFullPriceNotice": "Vă rugăm să ne contactați pe WhatsApp pentru a afla prețul complet.",
-    "contactOnWhatsapp": "Contactează pe WhatsApp"
+    "contactOnWhatsapp": "Contactează pe WhatsApp",
+    "tripDetailsTitle": "Detalii Calatorie",
+    "expandAll": "Extinde Tot",
+    "collapseAll": "Restrange Tot",
+    "highlightsSubtitle": "Momente definitorii ale acestei excursii",
+    "tripItinerary": "Itinerariul Calatoriei",
+    "itinerarySubtitle": "De la inceput pana la sfarsit",
+    "includedExcluded": "Ce Este Inclus & Exclus",
+    "inclusionsSubtitle": "Detalierea transparenta a serviciilor acoperite de tarif",
+    "bringSubtitle": "Impacheteaza inteligent tot ce ai nevoie pentru o excursie confortabila.",
+    "adultsAge": "13+ ani",
+    "childAge": "6 - 12 ani",
+    "infantAge": "0 - 5 ani",
+    "freeCancellationShort": "Anulare gratuita disponibila",
+    "faqHeading": "Intrebari Frecvente",
+    "faqSubtitle": "Nu gasesti ce cauti? Echipa noastra raspunde in cateva ore.",
+    "noTripFaqs": "Nu sunt disponibile inca intrebari frecvente specifice acestei excursii.",
+    "reviewsSubtitle": "Recenzii verificate de la calatorii care au participat la excursiile noastre."
   },
   "whyChooseUs": {
     "eyebrow": "PROMISIUNEA NOASTRA",
@@ -974,7 +1112,16 @@
     "guidesTitle": "Ghizi Profesionisti",
     "guidesSubtitle": "Experti locali",
     "hotelsTitle": "Hoteluri Selectate",
-    "hotelsSubtitle": "Sejururi de top"
+    "hotelsSubtitle": "Sejururi de top",
+    "title": "De ce să ne alegeți",
+    "expertsTitle": "Experți locali în Marea Roșie",
+    "expertsSubtitle": "Ghizi aleși manual care cunosc fiecare recif, dună și golf ascuns.",
+    "priceTitle": "Garanția celui mai bun preț",
+    "priceSubtitle": "Prețuri transparente fără taxe ascunse și egalăm orice ofertă mai avantajoasă.",
+    "certifiedTitle": "Sigur și certificat",
+    "certifiedSubtitle": "Instructori certificați PADI, operatori autorizați și călătorii complet asigurate.",
+    "supportTitle": "Asistență 24/7",
+    "supportSubtitle": "Oameni reali pe WhatsApp înainte, în timpul și după călătorie."
   },
   "flightsPage": {
     "heroEyebrow": "BIROU AERIAN MAREA ROSIE & NIL",
@@ -1046,16 +1193,16 @@
     "clearForm": "Reseteaza",
     "submitRequest": "Trimite Cererea de Zbor",
     "submitting": "Se trimite...",
-    "sidebarTitle": "Cererea Ta",
+    "sidebarTitle": "Rezumat zbor",
     "legSingular": "SEGMENT",
     "legPlural": "SEGMENTE",
     "outboundSummary": "PLECARE DUS",
     "returnSummary": "ZBOR INTORS",
-    "manifestSummary": "LISTA PASAGERI",
+    "manifestSummary": "Tarif de bază",
     "totalLabel": "Total",
-    "totalBaggage": "GREUTATE TOTALA BAGAJE",
+    "totalBaggage": "Bagaj",
     "piecesAcrossManifest": "piese in total",
-    "sidebarNotice": "Fara plata imediata. Raspundem in 24 de ore.",
+    "sidebarNotice": "Fără plată acum · Modificări gratuite în termen de 48 de ore",
     "trust1Title": "Raspuns in 24 de ore",
     "trust1Desc": "Echipa noastra confirma rapid disponibilitatea si tarifele.",
     "trust2Title": "Experti charter privat",
@@ -1082,14 +1229,25 @@
     "validationDates": "Va rugam sa selectati date valide de plecare si intoarcere.",
     "validationPassengers": "Completati numele si numarul de pasaport pentru toti pasagerii.",
     "successToast": "Cererea de zbor a fost trimisa cu succes!",
-    "errorToast": "Nu s-a putut trimite cererea. Verificati datele."
+    "errorToast": "Nu s-a putut trimite cererea. Verificati datele.",
+    "yourEnquiry": "CEREREA TA",
+    "requestStatusTitle": "Statusul Cererii",
+    "requestStatusSubtitle": "Urmareste cererea de la trimitere pana la emiterea biletului.",
+    "statusStep1Title": "Cerere trimisa",
+    "statusStep1Sub": "Trimite detaliile",
+    "statusStep2Title": "Oferta pregatita",
+    "statusStep2Sub": "In cateva ore",
+    "statusStep3Title": "Confirma cererea",
+    "statusStep3Sub": "Aproba itinerariul",
+    "statusStep4Title": "Bilet emis",
+    "statusStep4Sub": "In 24 de ore"
   },
   "cartPage": {
     "breadcrumbHome": "Acasa",
     "breadcrumbTrips": "Excursii",
     "breadcrumbCart": "Cos",
     "title": "Cos & Rezervare Excursii",
-    "description": "Verificati excursiile selectate, alegeti datele de plecare si finalizati rezervarea multipla intr-un singur pas simplu.",
+    "description": "Analizează excursiile, alege datele de plecare și finalizează rezervarea.",
     "emptyTitle": "Cosul dumneavoastra este gol",
     "emptyDesc": "Nu ati adaugat inca excursii in cos. Explorati colectia noastra de aventuri in Egipt.",
     "exploreTrips": "Exploreaza excursiile",
@@ -1132,7 +1290,7 @@
     "tripsCount": "{count} Excursie/i",
     "noPrepayment": "Nu este necesara plata in avans. Confirmare sigura prin concierge WhatsApp.",
     "proceedToBooking": "Continuați spre Rezervare",
-    "bookingFormBreadcrumb": "Formular de rezervare",
+    "bookingFormBreadcrumb": "Finalizare",
     "bookingFormPageTitle": "Finalizați rezervarea",
     "bookingFormPageDesc": "Introduceți datele oaspetelui principal și detaliile de preluare de la hotel pentru a confirma itinerariul.",
     "backToCart": "Înapoi la coș",

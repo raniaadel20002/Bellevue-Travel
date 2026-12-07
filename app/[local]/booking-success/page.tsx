@@ -11,8 +11,8 @@ export default async function Page({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FBF8F3] flex items-center justify-center p-8">
-          <div className="w-8 h-8 border-4 border-[#013E51]/20 border-t-[#013E51] rounded-full animate-spin" />
+        <div className="min-h-screen bg-[#F7F8FC] flex items-center justify-center p-8">
+          <div className="w-8 h-8 border-4 border-[#1A3399]/20 border-t-[#1A3399] rounded-full animate-spin" />
         </div>
       }
     >

@@ -15,7 +15,7 @@ const EASING = [0.22, 1, 0.36, 1] as const;
 export default function BestTripsSection() {
   const { locale, dictionary: dict } = useLocale();
   const shouldReduceMotion = useReducedMotion();
-  const t = dict.homePage.bestTrips;
+  const t = dict?.homePage?.bestTrips;
 
   const backendLanguage = useMemo(
     () => localeToBackendLanguage(locale),
@@ -23,12 +23,12 @@ export default function BestTripsSection() {
   );
 
   const { data: trips = [], isLoading } = useTripsQuery({
-    PageSize: 3,
+    PageSize: 100,
     language: backendLanguage,
   });
 
   const bestTrips = useMemo<BestTripItemData[]>(() => {
-    return trips.slice(0, 3).map((trip) => {
+    return trips.map((trip) => {
       const primaryImage = trip.images.find((img) => img.isPrimary);
       const imageUrl = primaryImage?.imageUrl || trip.images[0]?.imageUrl;
 
@@ -40,6 +40,7 @@ export default function BestTripsSection() {
         adultPrice: trip.adultPrice,
         currencyName: trip.currencyName,
         categoryName: trip.categoryName,
+        tripTypeName: trip.tripTypeName,
         imageUrl: imageUrl ? resolveApiImageUrl(imageUrl) : null,
         durationValue: trip.durationValue,
         durationTypeName: trip.durationTypeName,
@@ -49,128 +50,86 @@ export default function BestTripsSection() {
   }, [trips]);
 
   return (
-    <section className="relative w-full bg-[#013E51] overflow-hidden py-16 sm:py-20 lg:py-24">
-      {/* Decorative Subtle Aquatic Background Icons */}
-      <motion.div
-        className="absolute top-6 left-6 w-24 h-24 sm:w-32 sm:h-32 opacity-40 pointer-events-none"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.4, x: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: EASING }}
-      >
+    <section className="relative w-full bg-[#101C49] overflow-hidden pt-12 sm:pt-14 lg:pt-16 pb-10 sm:pb-12 lg:pb-12">
+      {/* Decorative Aquatic SVG Watermarks matching reference */}
+      {/* Top-Left: Fish */}
+      <div className="absolute top-6 sm:top-10 left-4 sm:left-10 lg:left-14 w-14 h-14 sm:w-18 sm:h-18 lg:w-32 lg:h-32 pointer-events-none select-none">
         <Image
           src="/home/BestTrips/mask.svg"
           alt=""
-          width={120}
-          height={120}
+          width={88}
+          height={88}
           className="w-full h-full object-contain"
         />
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="absolute top-8 right-6 w-24 h-24 sm:w-32 sm:h-32 opacity-40 pointer-events-none scale-x-[-1]"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, x: 20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.4, x: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: EASING }}
-      >
+      {/* Top-Right: Snorkel Diving Mask */}
+      <div className="absolute top-3 sm:top-10 right-4 sm:right-10 lg:right-14 w-14 h-14 sm:w-18 sm:h-18 lg:w-52 lg:h-52 pointer-events-none select-none">
         <Image
-          src="/home/BestTrips/mask.svg"
+          src="/home/BestTrips/palm.svg"
           alt=""
-          width={120}
-          height={120}
+          width={88}
+          height={88}
           className="w-full h-full object-contain"
         />
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-20 left-1/4 w-20 h-20 sm:w-24 sm:h-24 opacity-35 pointer-events-none -rotate-12 hidden sm:block"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.35, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, delay: 0.2, ease: EASING }}
-      >
-        <Image
-          src="/home/BestTrips/fish.svg"
-          alt=""
-          width={90}
-          height={90}
-          className="w-full h-full object-contain"
-        />
-      </motion.div>
+      </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Title with Animated Golden Gradient Lines */}
-        <div className="text-center mb-2">
-          <div className="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-            <motion.span
-              aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-l-full"
-              style={{
-                background: "linear-gradient(90deg, #E8B34A 0%, #FFFFFF 100%)",
-                transformOrigin: "left",
-              }}
-              initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: EASING }}
-            />
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        {/* Section Heading & Subtitle */}
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9 lg:mb-10">
+          <motion.h2
+            className="font-heading italic text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-bold text-white tracking-tight leading-tight"
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.55, ease: EASING }}
+          >
+            {t?.heading || "Best-Selling Trips"}
+          </motion.h2>
 
-            <motion.h2
-              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none"
-              initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, ease: EASING }}
-            >
-              <span className="text-white">{t.titlePart1 || "BEST"} </span>
-              <span className="text-[#E8B34A] italic">{t.titlePart2 || "TRIPS"}</span>
-            </motion.h2>
+          <motion.p
+            className="mt-2.5 sm:mt-3 font-sans text-sm sm:text-base md:text-lg text-white/90 font-normal leading-relaxed max-w-2xl mx-auto"
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 10 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.55, delay: 0.06, ease: EASING }}
+          >
+            {t?.subtitle ||
+              "Find your next favorite adventure among our top picks on the Red Sea."}
+          </motion.p>
 
-            <motion.span
-              aria-hidden="true"
-              className="block shrink-0 w-16 sm:w-24 md:w-28 h-[3px] rounded-r-full"
-              style={{
-                background: "linear-gradient(90deg, #FFFFFF 0%, #E8B34A 100%)",
-                transformOrigin: "right",
-              }}
-              initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: EASING }}
-            />
-          </div>
+          {/* Yellow Accent Bar */}
+          <motion.div
+            className="w-16 sm:w-20 h-1 bg-[#FDE61A] rounded-full mx-auto mt-3.5 sm:mt-4"
+            initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
+            whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.45, delay: 0.12, ease: EASING }}
+          />
         </div>
-
-        {/* Section Subtitle */}
-        <motion.p
-          className="font-[family-name:var(--font-lato)] text-center text-sm sm:text-base text-white/85 max-w-2xl mx-auto mb-12 sm:mb-16"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 15 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1, ease: EASING }}
-        >
-          {t.subtitle}
-        </motion.p>
 
         {/* Loading Skeletons */}
         {isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6">
+            {[0, 1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-[28px] overflow-hidden shadow-xl animate-pulse"
+                className="bg-white rounded-[22px] sm:rounded-[26px] overflow-hidden shadow-lg animate-pulse"
               >
-                <div className="w-full h-64 sm:h-72 bg-gray-200" />
-                <div className="p-6 space-y-4">
-                  <div className="h-4 bg-gray-200 rounded w-3/4" />
-                  <div className="h-6 bg-gray-200 rounded w-full" />
-                  <div className="h-4 bg-gray-200 rounded w-1/2" />
-                </div>
-                <div className="px-6 pb-6 pt-2 grid grid-cols-2 gap-3">
-                  <div className="h-12 bg-gray-200 rounded-xl" />
-                  <div className="h-12 bg-gray-200 rounded-xl" />
+                <div className="w-full h-44 sm:h-48 lg:h-[190px] bg-slate-200" />
+                <div className="p-4 sm:p-5 space-y-3">
+                  <div className="h-3 bg-slate-200 rounded w-1/3" />
+                  <div className="h-4 bg-slate-200 rounded w-3/4" />
+                  <div className="h-3 bg-slate-200 rounded w-1/2" />
+                  <div className="flex justify-between items-center pt-1.5">
+                    <div className="h-3.5 bg-slate-200 rounded w-1/3" />
+                    <div className="h-4 bg-slate-200 rounded w-1/4" />
+                  </div>
+                  <div className="space-y-2 pt-2">
+                    <div className="h-9 bg-slate-200 rounded-full" />
+                    <div className="h-9 bg-slate-200 rounded-full" />
+                  </div>
                 </div>
               </div>
             ))}
@@ -179,49 +138,57 @@ export default function BestTripsSection() {
 
         {/* Empty State */}
         {!isLoading && bestTrips.length === 0 && (
-          <motion.div
-            className="text-center py-12"
-            initial={shouldReduceMotion ? undefined : { opacity: 0 }}
-            whileInView={shouldReduceMotion ? undefined : { opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: EASING }}
-          >
-            <p className="font-[family-name:var(--font-lato)] text-base text-white/70">
-              {t.noTrips}
+          <div className="text-center py-10">
+            <p className="font-sans text-base text-white/70">
+              {t?.noTrips || "No trips available at the moment."}
             </p>
-          </motion.div>
+          </div>
         )}
 
-        {/* 3 Trips Cards Grid */}
+        {/* Trips Cards */}
         {!isLoading && bestTrips.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            className={
+              bestTrips.length <= 4
+                ? "flex flex-wrap justify-center gap-5 xl:gap-6"
+                : "flex flex-nowrap gap-5 xl:gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            }
+          >
             {bestTrips.map((trip, index) => (
-              <BestTripCard
+              <div
                 key={trip.id}
-                trip={trip}
-                rawTrip={trips.find((t) => t.id === trip.id)}
-                index={index}
-                locale={locale}
-                dict={dict}
-                shouldReduceMotion={shouldReduceMotion}
-              />
+                className={
+                  bestTrips.length <= 4
+                    ? "w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)] xl:w-[calc((100%-72px)/4)]"
+                    : "shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-60px)/4)] xl:w-[calc((100%-72px)/4)]"
+                }
+              >
+                <BestTripCard
+                  trip={trip}
+                  rawTrip={trips.find((t) => t.id === trip.id)}
+                  index={index}
+                  locale={locale}
+                  dict={dict}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              </div>
             ))}
           </div>
         )}
 
-        {/* View More Button with Smooth Hover Motion */}
+        {/* View More Button */}
         <motion.div
-          className="text-center mt-12 sm:mt-16"
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
+          className="text-center mt-7 sm:mt-9"
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3, ease: EASING }}
+          transition={{ duration: 0.45, delay: 0.15, ease: EASING }}
         >
           <Link
             href={`/${locale}/trips`}
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-3.5 rounded-full border border-white text-white font-[family-name:var(--font-lato)] font-semibold text-sm sm:text-base hover:bg-white/10 transition-all shadow-sm active:scale-[0.98]"
+            className="group inline-flex items-center justify-center gap-2 px-8 py-2.5 sm:py-3 rounded-full border border-white/70 text-white font-sans font-semibold text-sm sm:text-base hover:bg-white/10 hover:border-white transition-all shadow-sm active:scale-[0.98]"
           >
-            <span>{t.viewMore}</span>
+            <span>{t?.viewMore || "View More"}</span>
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
               &rarr;
             </span>

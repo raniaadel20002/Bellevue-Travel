@@ -20,118 +20,79 @@ interface TripGuestStepperProps {
 export const TripGuestStepper: React.FC<TripGuestStepperProps> = ({
   noAdult,
   onAdultChange,
-  adultPrice,
   noChild,
   onChildChange,
-  childPrice,
   noInf,
   onInfChange,
-  infantPrice,
   dict,
 }) => {
+  const d = dict as unknown as Record<string, string>;
+
+  const rows = [
+    {
+      label: dict.adultsLabel,
+      age: d.adultsAge || "13+ years",
+      count: noAdult,
+      min: 1,
+      onChange: onAdultChange,
+    },
+    {
+      label: dict.childrenLabel,
+      age: d.childAge || "6-12 years",
+      count: noChild,
+      min: 0,
+      onChange: onChildChange,
+    },
+    {
+      label: dict.infantsLabel,
+      age: d.infantAge || "0-5 years",
+      count: noInf,
+      min: 0,
+      onChange: onInfChange,
+    },
+  ];
+
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <div className="text-xs font-bold text-[#013E51] uppercase tracking-wider">
+    <div className="space-y-2.5 font-sans">
+      <div className="text-[11px] font-bold text-[#101C49] uppercase tracking-wider">
         {dict.guests}
       </div>
 
-      {/* Adults */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
-        <div>
-          <div className="text-sm font-bold text-[#013E51]">
-            {dict.adultsLabel}
-          </div>
-          <div className="text-xs text-slate-500">
-            {adultPrice > 0 ? `${adultPrice} € ${dict.person}` : (dict.onContact || "On contact")}
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onAdultChange(Math.max(1, noAdult - 1))}
-            disabled={noAdult <= 1}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition-colors"
+      <div>
+        {rows.map((row) => (
+          <div
+            key={row.label}
+            className="flex items-center justify-between py-2.5 first:pt-1 last:pb-1"
           >
-            <FiMinus className="text-xs" />
-          </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
-            {noAdult}
-          </span>
-          <button
-            type="button"
-            onClick={() => onAdultChange(noAdult + 1)}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors"
-          >
-            <FiPlus className="text-xs" />
-          </button>
-        </div>
-      </div>
-
-      {/* Children */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
-        <div>
-          <div className="text-sm font-bold text-[#013E51]">
-            {dict.childrenLabel}
+            <div>
+              <div className="text-[14px] font-extrabold text-[#101C49]">
+                {row.label}
+              </div>
+              <div className="text-[12px] text-[#5B6580]">{row.age}</div>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => row.onChange(Math.max(row.min, row.count - 1))}
+                disabled={row.count <= row.min}
+                className="w-7 h-7 rounded-full border border-[#101C49] flex items-center justify-center text-[#101C49] hover:bg-slate-50 disabled:opacity-30 transition-colors cursor-pointer"
+              >
+                <FiMinus className="font-extrabold" />
+              </button>
+              <span className="w-5 text-center font-extrabold text-base text-[#101C49]">
+                {row.count}
+              </span>
+              <button
+                type="button"
+                onClick={() => row.onChange(row.count + 1)}
+                className="w-7 h-7 rounded-full border border-[#101C49] flex items-center justify-center text-[#101C49] hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                <FiPlus className="font-extrabold" />
+              </button>
+            </div>
           </div>
-          <div className="text-xs text-slate-500">
-            {childPrice > 0 ? `${childPrice} € ${dict.person}` : adultPrice > 0 ? dict.free : (dict.onContact || "On contact")}
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onChildChange(Math.max(0, noChild - 1))}
-            disabled={noChild <= 0}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition-colors"
-          >
-            <FiMinus className="text-xs" />
-          </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
-            {noChild}
-          </span>
-          <button
-            type="button"
-            onClick={() => onChildChange(noChild + 1)}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors"
-          >
-            <FiPlus className="text-xs" />
-          </button>
-        </div>
-      </div>
-
-      {/* Infants */}
-      <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7EDE1]/40 border border-[#E8B34A]/25">
-        <div>
-          <div className="text-sm font-bold text-[#013E51]">
-            {dict.infantsLabel}
-          </div>
-          <div className="text-xs text-slate-500">
-            {infantPrice > 0 ? `${infantPrice} € ${dict.person}` : dict.free}
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onInfChange(Math.max(0, noInf - 1))}
-            disabled={noInf <= 0}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition-colors"
-          >
-            <FiMinus className="text-xs" />
-          </button>
-          <span className="w-6 text-center font-bold text-sm text-[#013E51]">
-            {noInf}
-          </span>
-          <button
-            type="button"
-            onClick={() => onInfChange(noInf + 1)}
-            className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors"
-          >
-            <FiPlus className="text-xs" />
-          </button>
-        </div>
+        ))}
       </div>
     </div>
   );
 };
-
-export default TripGuestStepper;

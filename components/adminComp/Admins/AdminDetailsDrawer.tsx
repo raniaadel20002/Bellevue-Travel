@@ -51,7 +51,7 @@ export default function AdminDetailsDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-gray-50 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-gray-50 cursor-pointer"
             >
               Close
             </button>
@@ -61,9 +61,9 @@ export default function AdminDetailsDrawer({
                 onClose();
                 onEdit(admin);
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101C49] hover:bg-[#025670] text-white text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer"
             >
-              <FiEdit2 className="w-4 h-4 text-[#E8B34A]" />
+              <FiEdit2 className="w-4 h-4 text-[#FDE61A]" />
               <span>Edit Account</span>
             </button>
           </div>
@@ -72,25 +72,24 @@ export default function AdminDetailsDrawer({
     >
       <div className="space-y-6">
         {/* Profile Card */}
-        <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#013E51]/10 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#013E51] text-white flex items-center justify-center shrink-0">
+        <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#101C49]/10 flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-[#101C49] text-white flex items-center justify-center shrink-0">
             {isSuper ? (
-              <FiShield className="w-7 h-7 text-[#E8B34A]" />
+              <FiShield className="w-7 h-7 text-[#FDE61A]" />
             ) : (
-              <FiUser className="w-7 h-7 text-[#E8B34A]" />
+              <FiUser className="w-7 h-7 text-[#FDE61A]" />
             )}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] truncate">
+              <h3 className="font-heading text-2xl font-bold text-[#101C49] truncate">
                 {admin.firstName} {admin.lastName}
               </h3>
               <span
-                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                  isSuper
-                    ? "bg-[#E8B34A]/20 text-[#013E51]"
-                    : "bg-[#013E51]/10 text-[#013E51]"
-                }`}
+                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isSuper
+                  ? "bg-[#FDE61A]/20 text-[#101C49]"
+                  : "bg-[#101C49]/10 text-[#101C49]"
+                  }`}
               >
                 {admin.role}
               </span>
@@ -103,40 +102,40 @@ export default function AdminDetailsDrawer({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-white border border-gray-100 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-              <FiMail className="w-3.5 h-3.5 text-[#013E51]" />
+              <FiMail className="w-3.5 h-3.5 text-[#101C49]" />
               Email Address
             </span>
-            <p className="text-sm font-semibold text-[#013E51] break-all">
+            <p className="text-sm font-semibold text-[#101C49] break-all">
               {admin.email}
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-white border border-gray-100 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-              <FiPhone className="w-3.5 h-3.5 text-[#013E51]" />
+              <FiPhone className="w-3.5 h-3.5 text-[#101C49]" />
               Phone Number
             </span>
-            <p className="text-sm font-semibold text-[#013E51]">
+            <p className="text-sm font-semibold text-[#101C49]">
               {admin.phone || "Not provided"}
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-white border border-gray-100 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-              <FiGlobe className="w-3.5 h-3.5 text-[#013E51]" />
+              <FiGlobe className="w-3.5 h-3.5 text-[#101C49]" />
               Nationality
             </span>
-            <p className="text-sm font-semibold text-[#013E51]">
+            <p className="text-sm font-semibold text-[#101C49]">
               {admin.nationality || "Not specified"}
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-white border border-gray-100 space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-              <FiCalendar className="w-3.5 h-3.5 text-[#013E51]" />
+              <FiCalendar className="w-3.5 h-3.5 text-[#101C49]" />
               Registration Date
             </span>
-            <p className="text-sm font-semibold text-[#013E51]">
+            <p className="text-sm font-semibold text-[#101C49]">
               {formatAdminDate(admin.createdAt)}
             </p>
           </div>
@@ -145,7 +144,7 @@ export default function AdminDetailsDrawer({
         {/* Administrative Notes */}
         <div className="p-4 rounded-xl bg-white border border-gray-100 space-y-1.5">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-            <FiFileText className="w-3.5 h-3.5 text-[#013E51]" />
+            <FiFileText className="w-3.5 h-3.5 text-[#101C49]" />
             Administrative Notes
           </span>
           <p className="text-xs sm:text-sm text-gray-700 whitespace-pre-wrap">

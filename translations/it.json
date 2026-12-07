@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Egypt Travel Swiss",
+    "appName": "Bellevue Travel",
     "home": "Home",
     "destinations": "Destinazioni",
     "trips": "Viaggi",
@@ -14,77 +14,72 @@
   },
   "about": {
     "hero": {
-      "eyebrow": "PROFILO EDITORIALE",
-      "heading": "Pensato per il Mar Rosso e l'Egitto senza tempo",
-      "description": "Una casa di viaggio costiera che unisce esplorazione delle barriere coralline, orizzonti desertici e coordinamento locale attento in tutto l'Egitto.",
-      "pills": [
-        "Chi siamo",
-        "Cosa offriamo",
-        "Visione e Missione",
-        "Concetti di viaggio"
-      ]
+      "eyebrow": "OLTRE IL VIAGGIO ORDINARIO",
+      "heading": "Ogni Viaggio, Connesso Con Cura",
+      "description": "Che tu stia partendo per il mare, scoprendo siti antichi o prenotando trasferimenti e soggiorni in Egitto, il nostro team cura ogni dettaglio dall'arrivo alla partenza."
     },
     "whoWeAre": {
-      "heading": "Chi siamo",
-      "para1": "Siamo un team di coordinatori costieri, istruttori di immersioni e pianificatori di destinazioni che chiamano il Mar Rosso casa. Ogni viaggio che organizziamo e basato sulla conoscenza diretta delle acque locali, dei venti stagionali, dei sentieri nel deserto e dei partner di ospitalita di fiducia in tutto l'Egitto.",
-      "para2": "Invece di trattare il viaggio come un rigido elenco di controllo, ci concentriamo su un ritmo calmo, una guida onesta, la sicurezza nel deserto e la preparazione culturale—in modo che gli ospiti possano salire su una barca, in un canyon o in una suite costiera con piena fiducia.",
-      "tags": [
-        "Operazioni locali nel Mar Rosso",
-        "Pianificazione orientata alla sicurezza",
-        "Supporto personale agli ospiti"
+      "breadcrumbHome": "Home",
+      "breadcrumbAbout": "Chi Siamo",
+      "mainTitle": "Chi Siamo",
+      "eyebrow": "CHI SIAMO",
+      "heading": "Il Tuo Partner Di Fiducia Per Scoprire L'Egitto Autentico",
+      "description": "Fondata sulle rive soleggiate di Hurghada, Bellevue Travel connette viaggiatori curiosi con l'anima viva dell'Egitto, dai santuari corallini di Marsa Alam ai templi millenari lungo il Nilo a Luxor e Il Cairo. Il nostro obiettivo e rendere ogni escursione agevole, trasparente e memorabile.",
+      "bullets": [
+        "Tour Operator Egiziano Ufficiale",
+        "Guide Certificate Mar Rosso & Nilo",
+        "Assistenza Concierge Locale 24/7"
       ]
     },
     "mission": {
-      "heading": "La nostra Missione",
-      "statement": "Offrire viaggi sicuri, ben strutturati e trasparenti, dalla prima richiesta alla partenza finale.",
-      "points": [
-        "Dare priorita alla sicurezza con istruttori certificati, attrezzatura manutenuta e briefing chiari.",
-        "Mantenere gli orari organizzati con trasferimenti affidabili e coordinamento locale diretto.",
-        "Comunicare inclusioni, opzioni e prezzi apertamente, senza alcuna ambiguita."
-      ],
-      "footer": "Standard concreti su ogni rotta terrestre e marittima"
+      "heading": "La Nostra Missione",
+      "description": "Guidare i viaggiatori in ogni fase con onesta, sicurezza e cura locale, offrendo escursioni in mare in piccoli gruppi, corsi di immersione accreditati PADI/SSI e trasferimenti senza costi nascosti."
     },
     "whatWeOffer": {
-      "heading": "Cosa offriamo",
-      "description": "Sei pilastri fondamentali pensati per coprire ogni parte di un viaggio in Egitto—dalle uscite alle barriere coralline e ai corsi di immersione ai soggiorni e ai trasferimenti.",
-      "pillars": [
+      "heading": "Cosa Offriamo",
+      "subtitle": "Avventure complete nel Mar Rosso, spedizioni culturali e logistica di viaggio impeccabile su misura per te.",
+      "items": [
         {
-          "title": "Esperienze & Escursioni",
-          "description": "Uscite di snorkeling guidate, giornate in barca alle isole, safari nel deserto e tappe costiere iconiche per comfort e facilita."
+          "id": "trips",
+          "icon": "/About/oi.svg",
+          "title": "Escursioni Mar Rosso & Safari",
+          "description": "Snorkeling con tartarughe marine, noleggio barche private e safari in quad nel deserto al tramonto."
         },
         {
-          "title": "Destinazioni del Mar Rosso",
-          "description": "Scopri baie vivaci, lagune calme e tappe costiere iconiche ad Hurghada, Marsa Alam e le rive vicine."
+          "id": "diving",
+          "icon": "/About/oi (1).svg",
+          "title": "Corsi Sub PADI & SSI",
+          "description": "Dalle prime esperienze Discover Scuba fino ai brevetti open water riconosciuti a livello internazionale."
         },
         {
-          "title": "Corsi di immersione certificati",
-          "description": "Immersioni introduttive strutturate e percorsi di certificazione riconosciuti, condotti da istruttori esperti in siti non affollati."
+          "id": "cultural",
+          "icon": "/About/oi (2).svg",
+          "title": "Tour Culturali & Nilo",
+          "description": "Viaggi privati con egittologi esperti attraverso Luxor, Karnak, Giza e Assuan."
         },
         {
-          "title": "Sistemazioni selezionate",
-          "description": "Resort e hotel scelti con cura con piani tariffari chiari e flessibilita nell'occupazione delle camere per viaggiatori singoli, coppie e famiglie."
-        },
-        {
-          "title": "Trasferimenti privati",
-          "description": "Trasferimenti aeroportuali affidabili, collegamento hotel-marina e trasporto comodo tra le destinazioni."
-        },
-        {
-          "title": "Offerte & Pacchetti personalizzati",
-          "description": "Soggiorni, escursioni in mare e trasferimenti combinati con cura per un valore ottimale durante la vostra visita."
+          "id": "transfers",
+          "icon": "/About/oi (3).svg",
+          "title": "Trasferimenti & Voli",
+          "description": "Trasferimenti aeroportuali privati e puntuali, ritiri in hotel e supporto per voli nazionali o charter."
         }
       ]
     },
     "vision": {
-      "heading": "La nostra Visione",
-      "statement": "Un Mar Rosso e un Egitto dove barriere coralline prospere, patrimonio vivente e ospitalita premurosa perdurano insieme.",
-      "description": "Guardiamo verso un futuro in cui il viaggio approfondisce il rispetto per i fragili habitat corallini, i paesaggi desertici e le comunita locali—lasciando ogni luogo visitato piu sano e ogni ospite piu connesso all'Egitto.",
-      "footer": "Gestione a lungo termine e scoperta responsabile"
+      "heading": "La Nostra Visione",
+      "description": "Definire il punto di riferimento per un'ospitalita egiziana autentica e sostenibile, unendo la tutela delle barriere coralline, il racconto culturale autentico e il comfort moderno."
+    },
+    "stats": {
+      "yearsExperience": "ANNI DI ESPERIENZA",
+      "happyTravelers": "VIAGGIATORI FELICI",
+      "curatedTrips": "VIAGGI & CORSI",
+      "certifiedGuides": "GUIDE & ISTRUTTORI CERTIFICATI"
     }
   },
   "contact": {
     "hero": {
-      "heading": "Contattaci lungo il Mar Rosso",
-      "description": "Pianifica escursioni nel Mar Rosso, soggiorni in hotel e trasferimenti privati con il nostro team di Hurghada. Supporto locale diretto in cinque lingue ogni giorno.",
+      "heading": "Siamo Qui Per Aiutarti",
+      "description": "Pianifica escursioni nel Mar Rosso, soggiorni in hotel e trasferimenti privati con il nostro team a Hurghada. Assistenza locale diretta in cinque lingue ogni giorno.",
       "location": "Hurghada El Kawther, Egitto"
     },
     "cards": {
@@ -101,13 +96,13 @@
       "copiedToClipboard": "copiato negli appunti"
     },
     "form": {
-      "heading": "Invia un messaggio",
+      "heading": "Come Possiamo Aiutarti?",
       "fullName": "Nome completo",
-      "email": "Email",
+      "email": "Indirizzo Email",
       "phoneWhatsApp": "Telefono / WhatsApp",
       "subject": "Oggetto",
       "message": "Messaggio",
-      "messagePlaceholder": "Raccontaci delle tue date di viaggio, del resort o delle tue domande...",
+      "messagePlaceholder": "Raccontaci le date del tuo viaggio, il resort o le tue domande...",
       "send": "Invia messaggio",
       "sending": "Invio in corso...",
       "sent": "Messaggio inviato",
@@ -119,17 +114,44 @@
         "Trasferimento privato",
         "Corsi di immersione",
         "Richiesta generale"
-      ]
+      ],
+      "subtitle": "invia un messaggio e ti risponderemo il prima possibile",
+      "firstName": "Nome",
+      "firstNamePlaceholder": "es. Ahmed",
+      "lastName": "Cognome",
+      "lastNamePlaceholder": "es. Hassan",
+      "phone": "Numero Di Telefono",
+      "phonePlaceholder": "+20 100 000 0000",
+      "emailPlaceholder": "nome@esempio.com",
+      "sendInquiry": "Invia Richiesta",
+      "privacy": "Le tue informazioni sono mantenute strettamente riservate e protette dalle nostre condizioni sulla privacy."
     },
     "map": {
-      "heading": "Hurghada Marina",
+      "heading": "I Nostri Uffici",
       "address": "Viale Hurghada Marina, Mar Rosso, Egitto",
-      "openInMaps": "Apri in Google Maps"
+      "openInMaps": "Apri su Google Maps",
+      "subtitle": "Vieni a trovarci a Hurghada per prenotazioni o qualsiasi supporto di persona",
+      "redSeaOffice": "UFFICIO MAR ROSSO",
+      "branchTitle": "Filiale Hurghada Promenade",
+      "branchAddress": "Suite 402, Sea View Plaza, Promenade Road, Hurghada, Egitto"
+    },
+    "info": {
+      "eyebrow": "CONTATTO DIRETTO",
+      "heading": "I Nostri Contatti",
+      "description": "Hai domande su escursioni nel Mar Rosso, immersioni o trasferimenti privati? Contatta il nostro team dedicato attraverso i canali sottostanti.",
+      "phoneLabel": "NUMERI DI TELEFONO",
+      "phoneValue": "+20 123 456 7890",
+      "emailLabel": "INDIRIZZI EMAIL",
+      "emailValue": "info@bellevuetravel.com",
+      "officeLabel": "I NOSTRI UFFICI",
+      "officeValue": "Costa del Mar Rosso: Hurghada Promenade, Egitto",
+      "hoursLabel": "ORARIO DI LAVORO",
+      "hoursValue": "Lunedi - Sabato: 09:00 - 21:00"
     }
   },
   "destinations": {
     "header": {
-      "title": "Esplora le Nostre Destinazioni",
+      "title": "Le Nostre Destinazioni",
       "subtitle": "Dalle meraviglie antiche ai paradisi naturali"
     },
     "banner": {
@@ -149,8 +171,10 @@
   "accommodation": {
     "hero": {
       "eyebrow": "Soggiorna con Noi",
-      "heading": "Hotel e Resort Selezionati in Egitto",
-      "description": "Dalle tranquille spiagge del Mar Rosso ai palazzi storici sul Nilo, scopri un comfort eccezionale per viaggi indimenticabili."
+      "heading": "Il Tuo Soggiorno Perfetto Inizia Qui",
+      "description": "Esplora hotel e resort selezionati, dalle rilassanti fughe al mare a destinazioni indimenticabili in tutto l'Egitto.",
+      "breadcrumbHome": "Home",
+      "breadcrumbAccommodation": "Alloggi"
     },
     "grid": {
       "eyebrow": "Soggiorna con Noi",
@@ -161,7 +185,8 @@
       "verifiedStay": "Soggiorno Verificato",
       "star": "Stella",
       "details": "Dettagli",
-      "inquire": "Richiedi"
+      "inquire": "Richiedi Ora",
+      "stars": "Stelle"
     },
     "states": {
       "loading": "Caricamento alloggi...",
@@ -181,6 +206,7 @@
       "selectRoomAndBook": "Seleziona Camera e Prenota",
       "aboutHeading": "Informazioni sul Resort",
       "facilitiesHeading": "Servizi e Dotazioni del Resort",
+      "facilitiesSubtitle": "Tutto cio di cui hai bisogno per un soggiorno rilassante sul Mar Rosso, incluso nella prenotazione.",
       "otherStaysTitle": "Altri Soggiorni Selezionati",
       "otherStaysSubtitle": "Scopri altri hotel di lusso e resort sul mare in Egitto",
       "booking": {
@@ -232,8 +258,10 @@
   "blog": {
     "hero": {
       "eyebrow": "Blog di Viaggio",
-      "heading": "Storie, Consigli e Ispirazione",
-      "description": "Itinerari di esperti, guide per immersioni e raccomandazioni locali per aiutarti a pianificare e goderti il tuo viaggio in Egitto."
+      "heading": "Storie Che Ispirano Il Tuo Prossimo Viaggio",
+      "description": "Esplora guide di viaggio, gemme nascoste, luoghi imperdibili e consigli di esperti per rendere ogni viaggio indimenticabile.",
+      "breadcrumbHome": "Home",
+      "breadcrumbBlogs": "Blog"
     },
     "grid": {
       "eyebrow": "Blog di Viaggio",
@@ -265,7 +293,26 @@
       "notFoundDesc": "L'articolo che stai cercando non esiste o potrebbe essere stato rimosso.",
       "backToBlog": "Torna al Blog",
       "moreArticles": "Altri Articoli",
-      "continueExploring": "Continua ad esplorare l'Egitto"
+      "continueExploring": "Continua ad esplorare l'Egitto",
+      "breadcrumbHome": "Home",
+      "breadcrumbBlog": "Blog",
+      "share": "Condividi",
+      "linkCopied": "Link copiato negli appunti",
+      "inThisGuide": "In Questa Guida",
+      "leaveCommentToc": "Lascia un commento",
+      "relatedArticles": "Articoli Correlati",
+      "commentHeading": "Lascia un Commento o una Domanda",
+      "commentSubtitle": "Stai pianificando una visita o hai domande su questa guida? Condividi i tuoi pensieri qui sotto.",
+      "commentFullName": "Nome completo",
+      "commentFullNamePlaceholder": "es. Clara Hoffmann",
+      "commentEmail": "Indirizzo email",
+      "commentEmailPlaceholder": "clara@example.com",
+      "commentMessage": "Messaggio / commento",
+      "commentMessagePlaceholder": "Scrivi il tuo commento o domanda...",
+      "postComment": "Invia Commento",
+      "commentSent": "Commento Inviato",
+      "commentSuccess": "Grazie! Il tuo commento e stato ricevuto.",
+      "commentError": "Compila tutti i campi obbligatori."
     }
   },
   "homePage": {
@@ -352,10 +399,29 @@
       "trips": "Viaggi"
     },
     "divingCourses": {
-      "eyebrow": "CORSI DI IMMERSIONE",
-      "heading": "Impara a Immergerti nel Mar Rosso",
-      "description": "Porta le tue abilità a un livello superiore con istruttori certificati, luoghi eccellenti e standard internazionali.",
-      "cta": "Esplora i Corsi di Immersione",
+      "heading": "Corsi di Immersione",
+      "subtitle": "Che sia il tuo primo respiro sott'acqua o la tua prossima certificazione, ti porteremo a esplorare il Mar Rosso.",
+      "stepsTitle": "Impara a Immergerti in Quattro Passi",
+      "step1Title": "Scopri",
+      "step1Desc": "Introduzione alla subacquea e a cosa aspettarsi",
+      "step2Title": "Addestramento in Piscina",
+      "step2Desc": "Esercita le tue abilità nella nostra sessione sicura in piscina",
+      "step3Title": "Acque Libere",
+      "step3Desc": "Immergiti in acque libere con il tuo istruttore",
+      "step4Title": "Ottieni il Brevetto",
+      "step4Desc": "Ottieni la tua certificazione e immergiti ovunque",
+      "benefitsTitle": "Immergiti con Bellevue Travel",
+      "benefit1": "Istruttori esperti certificati PADI",
+      "benefit2": "Piccoli gruppi per un'attenzione personalizzata",
+      "benefit3": "Tutta l'attrezzatura fornita, porta solo il tuo sorriso",
+      "card1Title": "Discover Scuba",
+      "card1Desc": "Principiante",
+      "card2Title": "Open Water",
+      "card2Desc": "Certificazione",
+      "card3Title": "Avventure Avanzate",
+      "card3Desc": "Livello superiore",
+      "startAdventure": "Inizia la Tua Avventura",
+      "cta": "Inizia la Tua Avventura",
       "from": "Da"
     },
     "accommodation": {
@@ -363,6 +429,8 @@
       "heading": "Alloggio in Egitto",
       "subtitle": "Hotel e resort selezionati con cura, dal Mar Rosso al Nilo.",
       "viewAll": "Vedi Tutto",
+      "inquireNow": "Richiedi Ora",
+      "stars": "Stelle",
       "errorLoading": "Impossibile caricare gli alloggi in questo momento.",
       "browseAll": "Sfoglia Tutti gli Hotel",
       "noHotels": "Nessun alloggio disponibile al momento."
@@ -384,17 +452,10 @@
     },
     "transfers": {
       "eyebrow": "TRANSFER",
-      "heading": "Trasferimenti Aeroportuali & Privati Confortevoli",
-      "description": "Viaggia in totale relax. Autisti con licenza, veicoli moderni con aria condizionata e prezzi fissi – dai trasferimenti aeroportuali ai viaggi interurbani.",
+      "heading": "Trasferimenti Premium, Ovunque Tu Vada",
+      "description": "Goditi trasferimenti fluidi e affidabili con autisti professionisti, veicoli confortevoli e viaggi senza pensieri dall'aeroporto alla tua destinazione desiderata.",
       "bookTransfer": "Prenota un Transfer",
-      "vehicles": {
-        "car": "Auto",
-        "carCapacity": "1–3 passeggeri",
-        "minibus": "Minibus",
-        "minibusCapacity": "4–7 passeggeri",
-        "bus": "Autobus",
-        "busCapacity": "8–18 passeggeri"
-      }
+      "transfersOverview": "Panoramica Trasferimenti"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -404,33 +465,41 @@
     },
     "reviews": {
       "eyebrow": "STORIE DI VIAGGIATORI",
-      "heading": "Cosa Dicono i Nostri Viaggiatori",
-      "divider": "Esperienze reali degli ospiti che hanno esplorato il Mar Rosso, il Nilo e oltre con noi.",
+      "heading": "Recensioni",
+      "divider": "Feedback verificati dei viaggiatori che hanno partecipato ai nostri viaggi e corsi.",
       "averageRating": "Valutazione Media",
       "basedOn": "Basato su {{count}} recensioni",
       "writeReview": "Scrivi una Recensione",
       "loading": "Caricamento recensioni viaggiatori...",
       "noReviews": "Nessuna Recensione Ancora",
-      "noReviewsDesc": "Sii il primo viaggiatore a condividere la tua esperienza Egypt Travel Swiss con la comunità.",
+      "noReviewsDesc": "Sii il primo viaggiatore a condividere la tua esperienza Bellevue Travel con la comunità.",
       "writeFirstReview": "Scrivi la Prima Recensione",
       "previousReviews": "Recensioni precedenti",
       "nextReviews": "Recensioni successive",
-      "goToSlide": "Vai alla diapositiva {{number}}"
+      "goToSlide": "Vai alla diapositiva {{number}}",
+      "basedOnDefault": "Basato su oltre 2.300 recensioni"
     },
     "categories": {
       "heading": "Categorie",
+      "description": "Dalle dune dorate alle barriere coralline, scegli l'esperienza sul Mar Rosso perfetta per il tuo viaggio.",
       "subtitle": "Tutto per la Tua Avventura Egiziana",
       "viewAll": "Visualizza Tutte le Categorie",
       "exploreTrips": "Esplora i Viaggi",
       "emptyTitle": "Nessuna categoria disponibile al momento."
     },
     "bestTrips": {
+      "heading": "I Viaggi Più Venduti",
       "titlePart1": "I MIGLIORI",
       "titlePart2": "VIAGGI",
-      "subtitle": "Le nostre esperienze più amate in tutto l'Egitto, dalle barriere coralline del Mar Rosso alle meraviglie senza tempo del Nilo.",
+      "subtitle": "Trova la tua prossima avventura preferita tra le nostre migliori selezioni sul Mar Rosso.",
       "bookNow": "Prenota Ora",
       "addToCart": "Aggiungi al Carrello",
       "viewMore": "Visualizza Altri",
+      "private": "Privato",
+      "group": "Gruppo",
+      "review": "Recensioni",
+      "reviews": "Recensioni",
+      "noReviewsYet": "Nuovo",
       "perPerson": "/ persona",
       "priceOnContact": "Prezzo disponibile su contatto",
       "noTrips": "Nessun viaggio disponibile al momento.",
@@ -505,9 +574,9 @@
   },
   "divingCourses": {
     "hero": {
-      "eyebrow": "Corsi di Immersione",
-      "title": "Impara a Immergerti nel Mar Rosso",
-      "subtitle": "Porta le tue abilita al livello successivo con istruttori certificati, luoghi incredibili e standard internazionali."
+      "eyebrow": "CORSI DI IMMERSIONE",
+      "title": "Inizia La Tua Avventura Subacquea",
+      "subtitle": "Esplora le barriere coralline e la vita marina con istruttori qualificati. Dai principianti ai sub esperti, trova la tua avventura ideale."
     },
     "grid": {
       "eyebrow": "Esplora i Nostri Programmi di Addestramento",
@@ -520,8 +589,8 @@
       "emptyDesc": "Al momento non ci sono corsi attivi in elenco. Torna a trovarci presto."
     },
     "card": {
-      "startingFrom": "A partire da",
-      "perPerson": "/ persona",
+      "startingFrom": "A Partire Da",
+      "perPerson": "/ subacqueo",
       "details": "Dettagli Corso",
       "book": "Prenota Corso"
     },
@@ -560,9 +629,9 @@
       ]
     },
     "bottomBanner": {
-      "eyebrow": "Non sai da dove iniziare?",
-      "heading": "La Tua Prossima Avventura Ti Aspetta",
-      "cta": "Pianifica il Tuo Viaggio"
+      "eyebrow": "Pronto Per La Prossima Avventura ?",
+      "heading": "Rendi Indimenticabile La Tua Esperienza Nel Mar Rosso",
+      "cta": "Pianifica Il Tuo Viaggio"
     },
     "detail": {
       "breadcrumbHome": "Home",
@@ -614,7 +683,21 @@
       "reviewSuccessMessage": "Grazie! La tua recensione e stata inviata per l'approvazione.",
       "backToCourses": "Torna ai Corsi di Immersione",
       "notFoundTitle": "Corso di Immersione Non Trovato",
-      "notFoundDesc": "Il corso di immersione che stai cercando non esiste o e stato rimosso."
+      "notFoundDesc": "Il corso di immersione che stai cercando non esiste o e stato rimosso.",
+      "dollarGoesHeading": "Dove va ogni dollaro (per subacqueo)",
+      "dollarGoesTotalBadge": "Totale: {amount} / subacqueo",
+      "dollarGoesPerDiver": "per subacqueo",
+      "dollarGoesTotalLabel": "Prezzo totale del corso per subacqueo",
+      "dollarGoesTotalDesc": "Include tutti i componenti e il dettaglio del prezzo del corso",
+      "dollarGoesAllIn": "PER SUBACQUEO • TUTTO INCLUSO",
+      "reviewsSubtitle": "Feedback verificati dai viaggiatori che hanno partecipato ai nostri tour e corsi."
+    },
+    "tabs": {
+      "all": "Tutti I Corsi",
+      "firstTime": "Principianti",
+      "core": "Certificazioni Base",
+      "advanced": "Avanzato & Salvataggio",
+      "specialty": "Specialita & Pro"
     }
   },
   "bookingSuccess": {
@@ -627,7 +710,8 @@
       "title": "La tua prenotazione e confermata!",
       "thankYouGuest": "Grazie, {name}.",
       "thankYou": "Grazie!",
-      "description": "Il nostro team di concierge del Mar Rosso ha registrato i dettagli della tua prenotazione e ti contattera direttamente per finalizzare il tuo arrivo."
+      "description": "Il nostro team di concierge del Mar Rosso ha registrato i dettagli della tua prenotazione e ti contattera direttamente per finalizzare il tuo arrivo.",
+      "confirmedOn": "Confermato il"
     },
     "hotel": {
       "eyebrow": "Dettagli Prenotazione Verificati",
@@ -701,30 +785,30 @@
     },
     "actions": {
       "chatWhatsApp": "Chatta con il Concierge su WhatsApp",
-      "defaultInquiry": "Ciao Egypt Travel Swiss, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?"
+      "defaultInquiry": "Ciao Bellevue Travel, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?"
     }
   },
   "transfers": {
     "hero": {
-      "eyebrow": "Servizi di Trasferimento",
-      "title": "Trasferimenti Aeroportuali Comodi e Affidabili a Hurghada",
-      "description": "Servizio di trasferimento privato professionale con autisti con licenza e veicoli moderni con aria condizionata. Tariffe fisse trasparenti, accoglienza inclusa."
+      "eyebrow": "UFFICIO TRANSFER MAR ROSSO & NILO",
+      "title": "Richiesta Transfer Privato e Commerciale",
+      "description": "Organizza trasferimenti aeroportuali, transfer in hotel e corse private verso Hurghada, Il Cairo, Luxor e Marsa Alam con autista dedicato e gestione bagagli su misura."
     },
     "bookingForm": {
-      "heading": "Percorso e Viaggiatori",
+      "heading": "Modulo di prenotazione",
       "reset": "Reimposta",
-      "from": "Punto di Partenza",
-      "to": "Destinazione",
+      "from": "Da",
+      "to": "A",
       "selectFrom": "Seleziona punto di partenza",
       "selectTo": "Seleziona destinazione",
       "swap": "Inverti partenza e destinazione",
       "adults": "Adulti",
       "adult": "Adulto",
-      "children": "Bambini (sotto i 12 anni)",
+      "children": "Bambini",
       "child": "Bambino",
-      "transferType": "Tipo di Trasferimento",
-      "oneWay": "Solo Andata",
-      "roundTrip": "Andata e Ritorno",
+      "transferType": "Tipo di viaggio",
+      "oneWay": "Solo andata",
+      "roundTrip": "Andata e ritorno",
       "passengers": "Passeggeri",
       "noRoutesFound": "Nessuna tariffa configurata per questa tratta. Contatta il nostro concierge su WhatsApp."
     },
@@ -744,11 +828,11 @@
     },
     "schedule": {
       "heading": "Orari del Viaggio",
-      "tripDate": "Data di Ritiro",
-      "tripTime": "Ora di Ritiro",
-      "returnDate": "Data di Ritorno",
-      "returnTime": "Ora di Ritorno",
-      "returnSection": "Orario del Viaggio di Ritorno",
+      "tripDate": "Data di ritiro",
+      "tripTime": "Ora di ritiro",
+      "returnDate": "Data di ritorno",
+      "returnTime": "Ora di ritorno",
+      "returnSection": "TRATTA DI RITORNO",
       "additionalHours": "Ore di Attesa o Sosta Supplementari",
       "additionalHoursHelp": "Aggiungi ore per acquisti al supermercato, visite turistiche o disponibilita prolungata.",
       "hours": "{count} Ore",
@@ -756,15 +840,15 @@
       "noExtraHours": "Nessuna ora extra"
     },
     "customer": {
-      "heading": "Dati Cliente e Contatti",
-      "fullName": "Nome Completo",
-      "fullNamePlaceholder": "es. Mario Rossi",
+      "heading": "Informazioni cliente",
+      "fullName": "Nome completo",
+      "fullNamePlaceholder": "Il tuo nome completo",
       "nationality": "Prefisso Paese",
       "selectNationality": "Seleziona prefisso",
-      "email": "Indirizzo Email",
+      "email": "Indirizzo email",
       "emailPlaceholder": "mario@example.com",
-      "preferredContact": "Canale di Contatto Preferito",
-      "phone": "Numero di Telefono / WhatsApp",
+      "preferredContact": "Metodo di contatto preferito",
+      "phone": "Telefono / WhatsApp",
       "phonePlaceholder": "+39 300 000 0000",
       "luggage": "Numero di Bagagli",
       "methods": {
@@ -775,26 +859,26 @@
       }
     },
     "notes": {
-      "heading": "Richieste Speciali e Dati Volo",
+      "heading": "Note e richieste speciali",
       "label": "Numero di Volo / Dettagli Arrivo / Note",
-      "placeholder": "es. Volo AZ 456 arrivo ore 15:10, viaggiamo con passeggino."
+      "placeholder": "Numero volo, seggiolino per bambini, nome hotel o assistenza speciale..."
     },
     "summary": {
       "heading": "Riepilogo della Prenotazione",
-      "vehicleType": "Classe Veicolo",
+      "vehicleType": "Veicolo",
       "route": "Percorso",
-      "service": "Servizio",
+      "service": "Tipo di viaggio",
       "oneWay": "Solo Andata",
       "roundTrip": "Andata e Ritorno",
-      "schedule": "Orari",
+      "schedule": "Ritiro",
       "returnSchedule": "Ritorno",
       "outboundPrice": "Corsa di Andata",
       "returnPrice": "Corsa di Ritorno",
       "roundTripDiscount": "Sconto Andata e Ritorno ({pct}%)",
       "extraHoursCost": "Attesa Extra ({hours}h)",
-      "totalPrice": "Prezzo Totale",
-      "allTaxesIncluded": "EUR - Tutte le tasse e pedaggi inclusi",
-      "guarantees": "Miglior Tariffa Garantita - Autisti con Licenza - Monitoraggio Voli",
+      "totalPrice": "Prezzo totale",
+      "allTaxesIncluded": "Tariffa fissa · tutte le tasse incluse",
+      "guarantees": "Paga all'autista o online · Cancellazione gratuita fino a 24h",
       "submit": "Conferma Prenotazione Trasferimento",
       "submitting": "Elaborazione in corso...",
       "pricingUnavailable": "Prezzo su Richiesta - Contatta il Concierge",
@@ -816,18 +900,46 @@
       "title": "Hai Bisogno di Coordinamento Personalizzato o Logistica di Gruppo?",
       "description": "Il nostro desk di Hurghada gestisce convogli VIP, viaggi interurbani (Il Cairo, Luxor) e trasferimenti urgenti.",
       "button": "Chatta con il Concierge su WhatsApp"
-    }
+    },
+    "breadcrumbServices": "Servizi",
+    "breadcrumbTransfers": "Trasferimenti",
+    "bookingFormSubtitle": "Seleziona punto di ritiro, destinazione, passeggeri e tipo di viaggio.",
+    "scheduleSubtitle": "Indica l'orario previsto di atterraggio o ritiro in hotel.",
+    "customerSubtitle": "L'autista attenderà agli arrivi con un cartello a tuo nome.",
+    "notesSubtitle": "Qualsiasi dettaglio utile prima del ritiro.",
+    "notesOptional": "Opzionale",
+    "bookingSummaryEyebrow": "RIEPILOGO PRENOTAZIONE",
+    "yourTransferTitle": "Il Tuo Trasferimento",
+    "trust1Title": "Puntuali, sempre",
+    "trust1Desc": "Gli autisti monitorano il volo in diretta.",
+    "trust2Title": "Autorizzati e assicurati",
+    "trust2Desc": "Autisti professionisti e verificati.",
+    "trust3Title": "Accoglienza dedicata",
+    "trust3Desc": "Cartello agli arrivi, assistenza bagagli."
   },
   "categoriesPage": {
-    "title": "Trova la Tua Strada Verso la Meraviglia",
-    "subtitle": "Cinque modi per vivere lo straordinario.",
+    "title": "Esplora l'Egitto per Categoria",
+    "subtitle": "Scegli la tua esperienza ideale sul Mar Rosso o sul Nilo. Esplora le tue categorie preferite e scopri le migliori escursioni.",
     "homeHeading": "Categorie",
     "homeSubtitle": "Tutto per la tua avventura egiziana",
     "viewAll": "Visualizza Tutte le Categorie",
     "exploreTrips": "Esplora i Viaggi",
     "emptyTitle": "Nessuna categoria disponibile al momento.",
     "errorTitle": "Impossibile caricare le categorie.",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "breadcrumbHome": "Home",
+    "breadcrumbCategories": "Categorie",
+    "badge": "Categorie di Attività Selezionate",
+    "items": {
+      "snorkeling": "Snorkeling",
+      "safari": "Safari",
+      "culture": "Cultura",
+      "spa": "Spa",
+      "flying": "Volo",
+      "diving": "Immersioni",
+      "historical": "Storico",
+      "waterSports": "Sport Acquatici"
+    }
   },
   "tripTypesPage": {
     "title": "Trova la Tua Strada Verso la Meraviglia",
@@ -840,8 +952,8 @@
     "hero": {
       "breadcrumbHome": "Home",
       "breadcrumbTrips": "Viaggi",
-      "heading": "Il Tuo Prossimo Viaggio Inizia Qui",
-      "subtitle": "Scopri escursioni indimenticabili, destinazioni mozzafiato ed esperienze memorabili sul Mar Rosso e oltre."
+      "heading": "Esplora Oltre L'Ordinario",
+      "subtitle": "Scopri destinazioni straordinarie, avventure indimenticabili ed esperienze uniche che ti aspettano sul Mar Rosso."
     },
     "filters": {
       "searchPlaceholder": "Cerca viaggi...",
@@ -853,7 +965,16 @@
       "minPrice": "Prezzo Min",
       "maxPrice": "Prezzo Max",
       "priceRange": "Fascia di Prezzo",
-      "clearFilters": "Cancella Filtri"
+      "clearFilters": "Cancella Filtri",
+      "filter": "Filtro",
+      "clearAllFilter": "Cancella tutti i filtri",
+      "destination": "Destinazione",
+      "anyDestination": "Qualsiasi destinazione",
+      "categories": "Categorie",
+      "tripTypes": "Tipi di viaggio",
+      "allTrips": "Tutti i viaggi",
+      "to": "A",
+      "search": "Cerca"
     },
     "card": {
       "perPerson": "EUR / persona",
@@ -960,7 +1081,24 @@
     "promoNotForTrip": "Questo codice promo non è applicabile a questo viaggio",
     "discount": "Sconto",
     "whatsappFullPriceNotice": "Contattaci su WhatsApp per conoscere il prezzo completo.",
-    "contactOnWhatsapp": "Contatta su WhatsApp"
+    "contactOnWhatsapp": "Contatta su WhatsApp",
+    "tripDetailsTitle": "Dettagli Del Viaggio",
+    "expandAll": "Espandi Tutto",
+    "collapseAll": "Comprimi Tutto",
+    "highlightsSubtitle": "Momenti salienti di questa esperienza",
+    "tripItinerary": "Itinerario Del Viaggio",
+    "itinerarySubtitle": "Dall'inizio alla fine",
+    "includedExcluded": "Cosa e Incluso & Escluso",
+    "inclusionsSubtitle": "Dettaglio trasparente di cio che comprende la tariffa",
+    "bringSubtitle": "Prepara lo zaino con tutto il necessario per un viaggio confortevole.",
+    "adultsAge": "13+ anni",
+    "childAge": "6 - 12 anni",
+    "infantAge": "0 - 5 anni",
+    "freeCancellationShort": "Cancellazione gratuita disponibile",
+    "faqHeading": "Domande Frequenti",
+    "faqSubtitle": "Non trovi quello che cerchi? Il nostro team risponde entro poche ore.",
+    "noTripFaqs": "Non sono ancora disponibili domande frequenti specifiche per questo viaggio.",
+    "reviewsSubtitle": "Feedback verificati dai viaggiatori che hanno partecipato ai nostri tour."
   },
   "whyChooseUs": {
     "eyebrow": "LA NOSTRA PROMESSA",
@@ -974,7 +1112,16 @@
     "guidesTitle": "Guide Professionali",
     "guidesSubtitle": "Esperti locali",
     "hotelsTitle": "Hotel Selezionati",
-    "hotelsSubtitle": "Soggiorni di qualita"
+    "hotelsSubtitle": "Soggiorni di qualita",
+    "title": "Perché scegliere noi",
+    "expertsTitle": "Esperti locali del Mar Rosso",
+    "expertsSubtitle": "Guide selezionate che conoscono ogni barriera corallina, duna e baia nascosta.",
+    "priceTitle": "Miglior prezzo garantito",
+    "priceSubtitle": "Prezzi trasparenti senza costi nascosti e pareggiamo qualsiasi offerta migliore.",
+    "certifiedTitle": "Sicuro e certificato",
+    "certifiedSubtitle": "Istruttori certificati PADI, operatori autorizzati e viaggi completamente assicurati.",
+    "supportTitle": "Assistenza 24/7",
+    "supportSubtitle": "Persone reali su WhatsApp prima, durante e dopo il viaggio."
   },
   "flightsPage": {
     "heroEyebrow": "BANCO VOLI MAR ROSSO & NILO",
@@ -1046,16 +1193,16 @@
     "clearForm": "Pulisci",
     "submitRequest": "Invia Richiesta Volo",
     "submitting": "Invio in corso...",
-    "sidebarTitle": "La Tua Richiesta",
+    "sidebarTitle": "Riepilogo volo",
     "legSingular": "TRATTA",
     "legPlural": "TRATTE",
     "outboundSummary": "PARTENZA ANDATA",
     "returnSummary": "VOLO DI RITORNO",
-    "manifestSummary": "PASSEGGERI",
+    "manifestSummary": "Tariffa base",
     "totalLabel": "Totale",
-    "totalBaggage": "FRANCHIGIA BAGAGLIO TOTALE",
+    "totalBaggage": "Bagaglio",
     "piecesAcrossManifest": "colli totali",
-    "sidebarNotice": "Nessun pagamento richiesto ora. Risposta entro 24 ore.",
+    "sidebarNotice": "Nessun pagamento immediato · Modifiche gratuite entro 48 ore",
     "trust1Title": "Risposta entro 24 ore",
     "trust1Desc": "Il nostro team conferma rapidamente disponibilita e tariffe.",
     "trust2Title": "Esperti charter privati",
@@ -1082,14 +1229,25 @@
     "validationDates": "Seleziona date di partenza e ritorno valide.",
     "validationPassengers": "Inserisci nome completo e passaporto per tutti i passeggeri.",
     "successToast": "La tua richiesta di volo e stata inviata con successo!",
-    "errorToast": "Impossibile inviare la richiesta. Controlla i dati."
+    "errorToast": "Impossibile inviare la richiesta. Controlla i dati.",
+    "yourEnquiry": "LA TUA RICHIESTA",
+    "requestStatusTitle": "Stato Della Richiesta",
+    "requestStatusSubtitle": "Segui la tua richiesta dall invio al biglietto elettronico.",
+    "statusStep1Title": "Richiesta inviata",
+    "statusStep1Sub": "Invia i dettagli",
+    "statusStep2Title": "Preventivo pronto",
+    "statusStep2Sub": "Entro poche ore",
+    "statusStep3Title": "Conferma richiesta",
+    "statusStep3Sub": "Approva itinerario",
+    "statusStep4Title": "Biglietto emesso",
+    "statusStep4Sub": "Entro 24 ore"
   },
   "cartPage": {
     "breadcrumbHome": "Home",
     "breadcrumbTrips": "Escursioni",
     "breadcrumbCart": "Carrello",
     "title": "Carrello & Prenotazione",
-    "description": "Rivedi le escursioni selezionate, scegli le date di partenza e prenota tutti i tour in un unico passaggio.",
+    "description": "Esamina le tue escursioni, scegli le date di partenza e completa la prenotazione.",
     "emptyTitle": "Il carrello e vuoto",
     "emptyDesc": "Non hai ancora aggiunto escursioni al tuo carrello. Esplora le nostre meravigliose avventure in Egitto.",
     "exploreTrips": "Esplora le escursioni",
@@ -1132,7 +1290,7 @@
     "tripsCount": "{count} Escursione/i",
     "noPrepayment": "Nessun pagamento anticipato richiesto. Conferma sicura tramite concierge WhatsApp.",
     "proceedToBooking": "Procedi alla Prenotazione",
-    "bookingFormBreadcrumb": "Modulo di prenotazione",
+    "bookingFormBreadcrumb": "Checkout",
     "bookingFormPageTitle": "Completa la prenotazione",
     "bookingFormPageDesc": "Inserisci i dati dell'ospite principale e del ritiro in hotel per confermare l'itinerario.",
     "backToCart": "Torna al carrello",

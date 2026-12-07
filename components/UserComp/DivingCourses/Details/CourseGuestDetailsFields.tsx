@@ -32,13 +32,13 @@ export default function CourseGuestDetailsFields({
 }: CourseGuestDetailsFieldsProps) {
   return (
     <div className="border-t border-slate-100 pt-4 space-y-3">
-      <span className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
+      <span className="text-xs font-bold uppercase tracking-wider text-[#101C49] block">
         Lead Diver Information
       </span>
 
       {/* Full Name */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#013E51]/40">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#101C49]/40">
           <FiUser className="w-4 h-4" />
         </div>
         <input
@@ -47,13 +47,13 @@ export default function CourseGuestDetailsFields({
           value={fullName}
           onChange={(e) => onFullNameChange(e.target.value)}
           required
-          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#013E51] placeholder:text-[#013E51]/40 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#101C49] placeholder:text-[#101C49]/40 focus:outline-hidden focus:ring-2 focus:ring-[#FDE61A]"
         />
       </div>
 
       {/* Email */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#013E51]/40">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#101C49]/40">
           <FiMail className="w-4 h-4" />
         </div>
         <input
@@ -62,13 +62,13 @@ export default function CourseGuestDetailsFields({
           value={email}
           onChange={(e) => onEmailChange(e.target.value)}
           required
-          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#013E51] placeholder:text-[#013E51]/40 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#101C49] placeholder:text-[#101C49]/40 focus:outline-hidden focus:ring-2 focus:ring-[#FDE61A]"
         />
       </div>
 
       {/* Phone */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#013E51]/40">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#101C49]/40">
           <FiPhone className="w-4 h-4" />
         </div>
         <input
@@ -77,14 +77,14 @@ export default function CourseGuestDetailsFields({
           value={phone}
           onChange={(e) => onPhoneChange(e.target.value)}
           required
-          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#013E51] placeholder:text-[#013E51]/40 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+          className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-xs font-medium text-[#101C49] placeholder:text-[#101C49]/40 focus:outline-hidden focus:ring-2 focus:ring-[#FDE61A]"
         />
       </div>
 
       {/* Hotel Name & Room Number (2 columns) */}
       <div className="grid grid-cols-2 gap-2.5">
         <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#013E51]/40">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#101C49]/40">
             <FiHome className="w-3.5 h-3.5" />
           </div>
           <input
@@ -92,7 +92,7 @@ export default function CourseGuestDetailsFields({
             placeholder={labels.hotel}
             value={hotelName}
             onChange={(e) => onHotelNameChange(e.target.value)}
-            className="w-full pl-8 pr-2.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-[11px] font-medium text-[#013E51] placeholder:text-[#013E51]/40 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+            className="w-full pl-8 pr-2.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-[11px] font-medium text-[#101C49] placeholder:text-[#101C49]/40 focus:outline-hidden focus:ring-2 focus:ring-[#FDE61A]"
           />
         </div>
         <input
@@ -100,7 +100,7 @@ export default function CourseGuestDetailsFields({
           placeholder={labels.room}
           value={roomNo}
           onChange={(e) => onRoomNoChange(e.target.value)}
-          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-[11px] font-medium text-[#013E51] placeholder:text-[#013E51]/40 focus:outline-hidden focus:ring-2 focus:ring-[#E8B34A]"
+          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#FAF7F2] text-[11px] font-medium text-[#101C49] placeholder:text-[#101C49]/40 focus:outline-hidden focus:ring-2 focus:ring-[#FDE61A]"
         />
       </div>
     </div>

@@ -69,8 +69,8 @@ export default function TransferBookingCustomerFields({
   };
 
   return (
-    <div className="space-y-3 font-[family-name:var(--font-lato)]">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
+    <div className="space-y-3 font-sans">
+      <h3 className="text-xs font-bold uppercase tracking-wider text-[#101C49]">
         Customer Information
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -82,7 +82,7 @@ export default function TransferBookingCustomerFields({
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Customer full name"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
 
@@ -94,7 +94,7 @@ export default function TransferBookingCustomerFields({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="customer@example.com"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
 
@@ -107,7 +107,7 @@ export default function TransferBookingCustomerFields({
                 Number(e.target.value) as TransferCommunicationMethodEnum
               )
             }
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value={TransferCommunicationMethodEnum.WhatsApp}>WhatsApp</option>
             <option value={TransferCommunicationMethodEnum.Email}>Email</option>
@@ -121,7 +121,7 @@ export default function TransferBookingCustomerFields({
           <select
             value={countryTransferId}
             onChange={(e) => handleCountryChange(Number(e.target.value))}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51] bg-white cursor-pointer"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49] bg-white cursor-pointer"
           >
             <option value={0}>Select Country / Dial Code...</option>
             {countryTransfers.map((ct) => {
@@ -149,7 +149,7 @@ export default function TransferBookingCustomerFields({
             }}
             placeholder="+20123456789"
             required
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
 
@@ -160,7 +160,7 @@ export default function TransferBookingCustomerFields({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Optional notes or flight number..."
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#013E51]"
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#101C49]"
           />
         </div>
       </div>

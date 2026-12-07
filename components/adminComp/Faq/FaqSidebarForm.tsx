@@ -22,12 +22,12 @@ export const FAQ_LANG_CONFIG: {
   nativeLabel: string;
   isRequired?: boolean;
 }[] = [
-  { key: "en", label: "English", nativeLabel: "English", isRequired: true },
-  { key: "fr", label: "French", nativeLabel: "Français" },
-  { key: "ru", label: "Russian", nativeLabel: "Русский" },
-  { key: "ro", label: "Romanian", nativeLabel: "Română" },
-  { key: "it", label: "Italian", nativeLabel: "Italiano" },
-];
+    { key: "en", label: "English", nativeLabel: "English", isRequired: true },
+    { key: "fr", label: "French", nativeLabel: "Français" },
+    { key: "ru", label: "Russian", nativeLabel: "Русский" },
+    { key: "ro", label: "Romanian", nativeLabel: "Română" },
+    { key: "it", label: "Italian", nativeLabel: "Italiano" },
+  ];
 
 interface FaqSidebarFormProps {
   isOpen: boolean;
@@ -186,32 +186,32 @@ export default function FaqSidebarForm({
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       <div
-        className="fixed inset-0 bg-[#013E51]/30 backdrop-blur-xs transition-opacity duration-300"
+        className="fixed inset-0 bg-[#101C49]/30 backdrop-blur-xs transition-opacity duration-300"
         aria-hidden="true"
       />
 
-      <aside className="fixed inset-y-0 right-0 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white shadow-2xl flex flex-col h-full border-l border-[#013E51]/10 z-10 animate-in slide-in-from-right duration-300">
-        <div className="p-5 sm:p-6 border-b border-[#013E51]/10 bg-[#FAF7F2]/60 shrink-0">
+      <aside className="fixed inset-y-0 right-0 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white shadow-2xl flex flex-col h-full border-l border-[#101C49]/10 z-10 animate-in slide-in-from-right duration-300">
+        <div className="p-5 sm:p-6 border-b border-[#101C49]/10 bg-[#FAF7F2]/60 shrink-0">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#013E51] text-[#E8B34A] flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#101C49] text-[#FDE61A] flex items-center justify-center shrink-0 shadow-xs">
                 {isEdit ? <FiEdit2 className="w-5 h-5" /> : <FiPlus className="w-5 h-5" />}
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] leading-tight">
+                  <h2 className="font-heading text-2xl font-bold text-[#101C49] leading-tight">
                     {isEdit ? "Edit Question" : "Add FAQ Question"}
                   </h2>
                   {translationsQuery.isFetching && (
-                    <FiLoader className="w-3.5 h-3.5 text-[#E8B34A] animate-spin" />
+                    <FiLoader className="w-3.5 h-3.5 text-[#FDE61A] animate-spin" />
                   )}
                 </div>
-                <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888] mt-0.5">
+                <p className="font-sans text-xs text-[#888888] mt-0.5">
                   {translationsQuery.isFetching
                     ? "Loading all saved translations from server..."
                     : isEdit
-                    ? `Modifying question #${editTarget?.id} (all translations loaded)`
-                    : "Enter content for each language independently"}
+                      ? `Modifying question #${editTarget?.id} (all translations loaded)`
+                      : "Enter content for each language independently"}
                 </p>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function FaqSidebarForm({
               type="button"
               onClick={onClose}
               aria-label="Close sidebar"
-              className="p-2 rounded-xl text-[#888888] hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
+              className="p-2 rounded-xl text-[#888888] hover:text-[#101C49] hover:bg-gray-100 transition cursor-pointer"
             >
               <FiX className="w-5 h-5" />
             </button>
@@ -246,12 +246,12 @@ export default function FaqSidebarForm({
             ))}
           </div>
 
-          <div className="p-5 sm:p-6 border-t border-[#013E51]/10 bg-white flex items-center justify-between gap-3 shrink-0">
+          <div className="p-5 sm:p-6 border-t border-[#101C49]/10 bg-white flex items-center justify-between gap-3 shrink-0">
             <button
               type="button"
               onClick={handleReset}
               disabled={isPending}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#013E51] hover:bg-[#FAF7F2] border border-[#013E51]/15 transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#101C49] hover:bg-[#FAF7F2] border border-[#101C49]/15 transition cursor-pointer disabled:opacity-50"
             >
               <FiRotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -260,14 +260,14 @@ export default function FaqSidebarForm({
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center justify-center gap-2 flex-1 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#013E51] hover:bg-[#025670] text-white transition cursor-pointer disabled:opacity-60 shadow-xs"
+              className="inline-flex items-center justify-center gap-2 flex-1 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#101C49] hover:bg-[#025670] text-white transition cursor-pointer disabled:opacity-60 shadow-xs"
             >
               {isPending ? (
                 <FiLoader className="w-4 h-4 animate-spin" />
               ) : isEdit ? (
-                <FiEdit2 className="w-4 h-4 text-[#E8B34A]" />
+                <FiEdit2 className="w-4 h-4 text-[#FDE61A]" />
               ) : (
-                <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+                <FiPlus className="w-4 h-4 text-[#FDE61A]" />
               )}
               <span>{isEdit ? "Save Changes" : "Save Question"}</span>
             </button>

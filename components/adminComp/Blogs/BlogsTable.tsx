@@ -20,7 +20,7 @@ export default function BlogsTable({
 }: BlogsTableProps) {
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-6 space-y-4 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="h-16 bg-gray-100 rounded-xl animate-pulse" />
         ))}
@@ -30,7 +30,7 @@ export default function BlogsTable({
 
   if (blogs.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-[#013E51]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+      <div className="bg-white rounded-2xl border border-[#101C49]/10 p-12 text-center shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
         <p className="text-gray-500 font-semibold text-sm">
           No articles or travel blogs found matching your criteria.
         </p>
@@ -39,10 +39,10 @@ export default function BlogsTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#013E51]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-[family-name:var(--font-lato)]">
+    <div className="bg-white rounded-2xl border border-[#101C49]/10 overflow-hidden shadow-[0px_4px_20px_0px_rgba(0,0,0,0.03)] font-sans">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#013E51] font-bold uppercase text-[11px] tracking-wider">
+          <thead className="bg-[#F8F9FA] border-b border-gray-200 text-[#101C49] font-bold uppercase text-[11px] tracking-wider">
             <tr>
               <th className="py-3.5 px-4">Article</th>
               <th className="py-3.5 px-4">Content Excerpt</th>
@@ -80,7 +80,7 @@ export default function BlogsTable({
                         <span className="font-mono text-[10px] text-gray-400 font-bold block">
                           #{blog.id}
                         </span>
-                        <h4 className="font-bold text-[#013E51] text-xs sm:text-sm line-clamp-1">
+                        <h4 className="font-bold text-[#101C49] text-xs sm:text-sm line-clamp-1">
                           {blog.title}
                         </h4>
                       </div>
@@ -109,7 +109,7 @@ export default function BlogsTable({
                         type="button"
                         onClick={() => onViewDetails(blog)}
                         title="View Details"
-                        className="p-1.5 rounded-lg border border-gray-200 text-[#013E51] hover:bg-[#013E51] hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg border border-gray-200 text-[#101C49] hover:bg-[#101C49] hover:text-white transition-colors cursor-pointer"
                       >
                         <FiEye className="w-4 h-4" />
                       </button>

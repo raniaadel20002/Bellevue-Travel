@@ -96,7 +96,7 @@ export default function AdminReviewsPage() {
       >
         <div className="space-y-6">
           {/* Controls: Search, Trip Filter, Rating Tabs */}
-          <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col gap-4">
+          <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 flex flex-col gap-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="relative w-full lg:w-80">
                 <input
@@ -104,14 +104,14 @@ export default function AdminReviewsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search reviewer, excursion, or comment..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm text-[#101C49] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#101C49]/20 focus:border-[#101C49]"
                 />
                 <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
 
               {/* Trip Selector */}
               <div className="flex items-center gap-2 w-full lg:w-auto">
-                <FiFilter className="w-4 h-4 text-[#013E51]/60 shrink-0" />
+                <FiFilter className="w-4 h-4 text-[#101C49]/60 shrink-0" />
                 <select
                   value={selectedTripId}
                   onChange={(e) => {
@@ -119,7 +119,7 @@ export default function AdminReviewsPage() {
                     setSelectedTripId(val === "all" ? "all" : Number(val));
                     setPage(1);
                   }}
-                  className="w-full lg:w-64 px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm font-semibold text-[#013E51] focus:outline-none focus:ring-2 focus:ring-[#013E51]/20"
+                  className="w-full lg:w-64 px-3 py-2 rounded-xl border border-gray-200 bg-[#FAF7F2]/50 text-xs sm:text-sm font-semibold text-[#101C49] focus:outline-none focus:ring-2 focus:ring-[#101C49]/20"
                 >
                   <option value="all">All Trips & Excursions</option>
                   {trips.map((trip) => (
@@ -137,11 +137,10 @@ export default function AdminReviewsPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setRatingFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      ratingFilter === tab.id
-                        ? "bg-[#013E51] text-white"
-                        : "text-[#013E51]/70 hover:bg-[#FAF7F2]"
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${ratingFilter === tab.id
+                      ? "bg-[#101C49] text-white"
+                      : "text-[#101C49]/70 hover:bg-[#FAF7F2]"
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -151,9 +150,9 @@ export default function AdminReviewsPage() {
 
             {/* Trip Average Banner (Active when specific trip selected) */}
             {activeTripId && averageQuery.data?.data && (
-              <div className="bg-[#FAF7F2] rounded-xl p-3.5 border border-[#013E51]/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2 text-[#013E51] font-semibold">
-                  <FiStar className="w-4 h-4 fill-[#E8B34A] text-[#E8B34A]" />
+              <div className="bg-[#FAF7F2] rounded-xl p-3.5 border border-[#101C49]/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2 text-[#101C49] font-semibold">
+                  <FiStar className="w-4 h-4 fill-[#FDE61A] text-[#FDE61A]" />
                   <span>
                     Average Rating:{" "}
                     <strong className="font-bold">
@@ -170,9 +169,9 @@ export default function AdminReviewsPage() {
 
           {/* Loading State */}
           {reviewsQuery.isLoading && (
-            <div className="bg-white rounded-[24px] p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col items-center justify-center gap-3">
-              <FiLoader className="w-8 h-8 text-[#013E51] animate-spin" />
-              <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
+            <div className="bg-white rounded-[24px] p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 flex flex-col items-center justify-center gap-3">
+              <FiLoader className="w-8 h-8 text-[#101C49] animate-spin" />
+              <p className="font-sans text-sm text-[#888888]">
                 Loading trip reviews...
               </p>
             </div>
@@ -182,7 +181,7 @@ export default function AdminReviewsPage() {
           {reviewsQuery.isError && !reviewsQuery.isLoading && (
             <div className="bg-white rounded-[24px] p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-red-100 flex flex-col items-center justify-center gap-3">
               <FiAlertCircle className="w-8 h-8 text-red-400" />
-              <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
+              <p className="font-sans text-sm text-[#888888]">
                 Failed to load trip reviews from API.
               </p>
             </div>
@@ -190,16 +189,16 @@ export default function AdminReviewsPage() {
 
           {/* Empty State */}
           {!reviewsQuery.isLoading && !reviewsQuery.isError && filtered.length === 0 && (
-            <div className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 text-center flex flex-col items-center justify-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mb-4">
-                <FiMessageSquare className="w-8 h-8 text-[#013E51]" />
+            <div className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-16 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 text-center flex flex-col items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-[#101C49]/5 text-[#101C49] flex items-center justify-center mb-4">
+                <FiMessageSquare className="w-8 h-8 text-[#101C49]" />
               </div>
-              <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#101C49]">
                 {searchQuery || ratingFilter !== "all" || selectedTripId !== "all"
                   ? "No Matching Trip Reviews"
                   : "No Trip Reviews Found"}
               </h2>
-              <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] max-w-md mt-2">
+              <p className="font-sans text-xs sm:text-sm text-[#888888] max-w-md mt-2">
                 {searchQuery || ratingFilter !== "all" || selectedTripId !== "all"
                   ? "Try adjusting your search criteria, excursion filter, or rating level."
                   : "Traveler ratings and feedback submitted on excursion pages will appear here."}
@@ -209,17 +208,17 @@ export default function AdminReviewsPage() {
 
           {/* Reviews List */}
           {!reviewsQuery.isLoading && !reviewsQuery.isError && filtered.length > 0 && (
-            <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 overflow-hidden">
-              <div className="p-5 border-b border-[#013E51]/10 flex items-center justify-between">
-                <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51]">
+            <div className="bg-white rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#101C49]/10 overflow-hidden">
+              <div className="p-5 border-b border-[#101C49]/10 flex items-center justify-between">
+                <h2 className="font-heading text-xl font-bold text-[#101C49]">
                   Verified Trip Reviews
                 </h2>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#013E51] border border-[#013E51]/10">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#101C49] border border-[#101C49]/10">
                   {filtered.length} Reviews
                 </span>
               </div>
 
-              <div className="divide-y divide-[#013E51]/6">
+              <div className="divide-y divide-[#101C49]/6">
                 {filtered.map((item) => (
                   <TripReviewCard
                     key={item.id}
@@ -231,8 +230,8 @@ export default function AdminReviewsPage() {
               </div>
 
               {/* Pagination */}
-              <div className="px-5 py-4 border-t border-[#013E51]/10 flex items-center justify-between gap-3">
-                <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888]">
+              <div className="px-5 py-4 border-t border-[#101C49]/10 flex items-center justify-between gap-3">
+                <p className="font-sans text-xs text-[#888888]">
                   Page {page}
                 </p>
                 <div className="flex items-center gap-2">
@@ -240,7 +239,7 @@ export default function AdminReviewsPage() {
                     type="button"
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="p-2 rounded-lg text-[#013E51] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-lg text-[#101C49] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     <FiChevronLeft className="w-4 h-4" />
                   </button>
@@ -248,7 +247,7 @@ export default function AdminReviewsPage() {
                     type="button"
                     onClick={() => setPage((p) => p + 1)}
                     disabled={reviews.length < PAGE_SIZE}
-                    className="p-2 rounded-lg text-[#013E51] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-lg text-[#101C49] hover:bg-[#FAF7F2] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     <FiChevronRight className="w-4 h-4" />
                   </button>

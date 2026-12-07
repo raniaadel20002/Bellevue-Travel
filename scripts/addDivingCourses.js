@@ -1,6 +1,6 @@
 const https = require('https');
 
-const API_BASE_URL = 'https://touristy.runasp.net';
+const API_BASE_URL = 'https://belvu.runasp.net';
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTk1MDkxMn0.tlSlVDTYaFJlltjqX4_GLNUtYc0E6BBfu9q87NHldBY';
 
 function makeRequest(method, endpoint, data = null) {
@@ -429,7 +429,7 @@ const divingCourses = [
 
 async function createDivingCourse(courseData) {
   console.log(`\n=== Creating Diving Course: ${courseData.name.en} ===`);
-  
+
   try {
     const response = await makeRequest('POST', '/api/DivingCourses', courseData);
     const courseId = response.data?.id || response.id;
@@ -447,12 +447,12 @@ async function main() {
   console.log('========================================');
   console.log(`API Base URL: ${API_BASE_URL}`);
   console.log(`Courses to create: ${divingCourses.length}`);
-  
+
   for (const courseData of divingCourses) {
     await createDivingCourse(courseData);
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
-  
+
   console.log('\n========================================');
   console.log('Diving Courses Creation Complete!');
   console.log('========================================');

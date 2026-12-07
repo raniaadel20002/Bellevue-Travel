@@ -9,20 +9,21 @@ import FlightPassengersStep from "./FlightPassengersStep";
 import FlightContactStep from "./FlightContactStep";
 import FlightInquirySidebar from "./FlightInquirySidebar";
 import FlightsTrustAndTransfer from "./FlightsTrustAndTransfer";
+import FlightsFaqSection from "./FlightsFaqSection";
 
 export default function FlightsPage() {
   const form = useFlightsInquiryForm();
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#013E51] font-[family-name:var(--font-lato)] pb-16">
+    <div className="min-h-screen bg-[#F7F8FC] text-[#101C49] font-sans pb-16">
       <FlightsHeroBanner />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 space-y-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-10">
         <form
           onSubmit={form.handleSubmit}
           className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start"
         >
-          {/* Left Column: 4 Steps */}
+          {/* Left Column: 4 Steps + Status */}
           <div className="lg:col-span-8 space-y-6">
             <FlightTripConfigStep
               bookingType={form.bookingType}
@@ -92,7 +93,7 @@ export default function FlightsPage() {
           </div>
 
           {/* Right Column: Sticky Inquiry Summary */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
             <FlightInquirySidebar
               bookingType={form.bookingType}
               tripType={form.tripType}
@@ -111,6 +112,8 @@ export default function FlightsPage() {
         </form>
 
         <FlightsTrustAndTransfer />
+
+        <FlightsFaqSection />
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export default function DivingCourseBookingDetailsDrawer({
   const b = freshDetail || booking;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden font-[family-name:var(--font-lato)]">
+    <div className="fixed inset-0 z-50 overflow-hidden font-sans">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
@@ -36,9 +36,9 @@ export default function DivingCourseBookingDetailsDrawer({
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
+          <div className="px-6 py-5 bg-[#101C49] text-white flex items-center justify-between">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#FDE61A] font-bold block">
                 Diving Course Reservation
               </span>
               <h2 className="text-lg font-bold font-mono">#{b.id.slice(0, 8)}</h2>
@@ -79,40 +79,40 @@ export default function DivingCourseBookingDetailsDrawer({
 
             {/* Customer & Stay Info */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                <FiUser className="w-4 h-4 text-[#E8B34A]" />
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#101C49] flex items-center gap-2">
+                <FiUser className="w-4 h-4 text-[#FDE61A]" />
                 <span>Customer & Hotel Information</span>
               </h3>
               <div className="grid grid-cols-2 gap-3 bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs">
                 <div>
                   <span className="text-gray-400 block">Full Name</span>
-                  <span className="font-bold text-[#013E51]">{b.fullName}</span>
+                  <span className="font-bold text-[#101C49]">{b.fullName}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Email Address</span>
-                  <span className="font-bold text-[#013E51] break-all">
+                  <span className="font-bold text-[#101C49] break-all">
                     {b.email}
                   </span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Phone Number</span>
-                  <span className="font-bold text-[#013E51]">{b.phone}</span>
+                  <span className="font-bold text-[#101C49]">{b.phone}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Created At</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#101C49]">
                     {b.createdAt ? new Date(b.createdAt).toLocaleString() : "-"}
                   </span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Hotel Name</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#101C49]">
                     {b.hotelName || "-"}
                   </span>
                 </div>
                 <div>
                   <span className="text-gray-400 block">Room Number</span>
-                  <span className="font-bold text-[#013E51]">
+                  <span className="font-bold text-[#101C49]">
                     {b.roomNo || "-"}
                   </span>
                 </div>
@@ -121,8 +121,8 @@ export default function DivingCourseBookingDetailsDrawer({
 
             {/* Course Items List */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                <FiCalendar className="w-4 h-4 text-[#E8B34A]" />
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#101C49] flex items-center gap-2">
+                <FiCalendar className="w-4 h-4 text-[#FDE61A]" />
                 <span>Booked Courses ({b.items?.length || 0})</span>
               </h3>
               <div className="space-y-2.5">
@@ -131,7 +131,7 @@ export default function DivingCourseBookingDetailsDrawer({
                     key={item.id || idx}
                     className="p-3.5 rounded-xl border border-gray-200 bg-white shadow-xs space-y-1.5 text-xs"
                   >
-                    <div className="flex items-center justify-between font-bold text-[#013E51]">
+                    <div className="flex items-center justify-between font-bold text-[#101C49]">
                       <span>{item.courseName || "Diving Course"}</span>
                       <span>{formatPriceEur(item.totalPrice)}</span>
                     </div>
@@ -154,8 +154,8 @@ export default function DivingCourseBookingDetailsDrawer({
 
             {/* Financial Breakdown (EUR) */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#013E51] flex items-center gap-2">
-                <span className="font-bold text-[#E8B34A] text-sm">&euro;</span>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#101C49] flex items-center gap-2">
+                <span className="font-bold text-[#FDE61A] text-sm">&euro;</span>
                 <span>Financial Breakdown (EUR)</span>
               </h3>
               <div className="bg-gray-50/70 p-4 rounded-xl border border-gray-100 text-xs space-y-2">

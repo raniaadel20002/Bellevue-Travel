@@ -40,11 +40,10 @@ export default function HotelImageCard({
 
   return (
     <div
-      className={`rounded-2xl border overflow-hidden bg-white shadow-xs transition-all flex flex-col justify-between ${
-        isPrimary
-          ? "border-[#E8B34A] ring-2 ring-[#E8B34A]/40"
-          : "border-gray-200 hover:border-gray-300"
-      }`}
+      className={`rounded-2xl border overflow-hidden bg-white shadow-xs transition-all flex flex-col justify-between ${isPrimary
+        ? "border-[#FDE61A] ring-2 ring-[#FDE61A]/40"
+        : "border-gray-200 hover:border-gray-300"
+        }`}
     >
       {/* Photo Thumbnail */}
       <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
@@ -58,8 +57,8 @@ export default function HotelImageCard({
 
         {/* Primary Badge */}
         {isPrimary && (
-          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#013E51] text-[#E8B34A] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">
-            <FiCheck className="w-3 h-3 text-[#E8B34A]" />
+          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#101C49] text-[#FDE61A] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">
+            <FiCheck className="w-3 h-3 text-[#FDE61A]" />
             <span>Primary</span>
           </span>
         )}
@@ -79,7 +78,7 @@ export default function HotelImageCard({
             onClick={() => onShiftOrder(index, "prev")}
             disabled={index === 0 || isReordering}
             title="Move left"
-            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <FiArrowLeft className="w-3 h-3" />
           </button>
@@ -88,7 +87,7 @@ export default function HotelImageCard({
             onClick={() => onShiftOrder(index, "next")}
             disabled={index === total - 1 || isReordering}
             title="Move right"
-            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <FiArrowRight className="w-3 h-3" />
           </button>
@@ -102,7 +101,7 @@ export default function HotelImageCard({
               onClick={() => onSetPrimary(img)}
               disabled={isSettingPrimary}
               title="Set as Primary cover photo"
-              className="px-2 py-1 rounded-lg border border-[#013E51]/20 bg-white text-[10px] font-bold text-[#013E51] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+              className="px-2 py-1 rounded-lg border border-[#101C49]/20 bg-white text-[10px] font-bold text-[#101C49] hover:bg-[#101C49] hover:text-white transition cursor-pointer flex items-center gap-1"
             >
               <FiCheckCircle className="w-3 h-3" />
               <span className="hidden sm:inline">Set Primary</span>

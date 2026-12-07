@@ -2,7 +2,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const API_BASE_URL = 'https://touristy.runasp.net';
+const API_BASE_URL = 'https://belvu.runasp.net';
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJTdXBlckFkbWluIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoia2E0NzY2MzExQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL21vYmlsZXBob25lIjoiMDEwNjMwODQ1OTQiLCJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTk1MDkxMn0.tlSlVDTYaFJlltjqX4_GLNUtYc0E6BBfu9q87NHldBY';
 
 // IMAGE CONFIGURATION
@@ -26,7 +26,7 @@ const courseImages = {
 function uploadImage(courseId, imagePath) {
   return new Promise((resolve, reject) => {
     const absolutePath = path.resolve(__dirname, imagePath);
-    
+
     if (!fs.existsSync(absolutePath)) {
       return reject(new Error(`Image file not found: ${absolutePath}`));
     }
@@ -34,11 +34,11 @@ function uploadImage(courseId, imagePath) {
     const fileStream = fs.createReadStream(absolutePath);
     const fileName = path.basename(imagePath);
     const stats = fs.statSync(absolutePath);
-    
+
     const boundary = `----WebKitFormBoundary${Math.random().toString(36).substring(2)}`;
-    
+
     const url = new URL(`/api/DivingCourses/${courseId}/images`, API_BASE_URL);
-    
+
     const options = {
       method: 'POST',
       headers: {
@@ -87,7 +87,7 @@ function uploadImage(courseId, imagePath) {
 
 async function uploadImagesForCourse(courseId, imagePaths) {
   console.log(`\n=== Uploading images for course: ${courseId} ===`);
-  
+
   for (let i = 0; i < imagePaths.length; i++) {
     const imagePath = imagePaths[i];
     try {
@@ -98,7 +98,7 @@ async function uploadImagesForCourse(courseId, imagePaths) {
     } catch (error) {
       console.error(`  ✗ Failed to upload image: ${error.message}`);
     }
-    
+
     // Wait between uploads
     await new Promise(resolve => setTimeout(resolve, 500));
   }
@@ -109,11 +109,11 @@ async function main() {
   console.log('Diving Course Image Upload Process');
   console.log('========================================');
   console.log(`API Base URL: ${API_BASE_URL}`);
-  
+
   // Check if course IDs have been updated
   const courseIds = Object.keys(courseImages);
   const hasPlaceholders = courseIds.some(id => id.startsWith('COURSE_ID_'));
-  
+
   if (hasPlaceholders) {
     console.log('\n⚠️  WARNING: You need to update the course IDs!');
     console.log('\nSteps:');
@@ -127,17 +127,17 @@ async function main() {
     console.log('  To:     "abc123-def456-ghi789": [...]\n');
     return;
   }
-  
+
   console.log(`\nCourses to process: ${courseIds.length}\n`);
-  
+
   for (const courseId of courseIds) {
     const imagePaths = courseImages[courseId];
     await uploadImagesForCourse(courseId, imagePaths);
-    
+
     // Wait between courses
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
-  
+
   console.log('\n========================================');
   console.log('Image Upload Process Complete!');
   console.log('========================================');

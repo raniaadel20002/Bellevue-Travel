@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiPlus, FiSearch } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiHelpCircle, FiPlus, FiSearch } from "react-icons/fi";
+import { toast } from "sonner";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
 import { DivingCourseApiItem } from "@/models/divingCourse";
 import {
@@ -13,6 +14,7 @@ import DivingCourseFormDrawer from "./DivingCourseFormDrawer";
 import DivingCourseImagesDrawer from "./DivingCourseImagesDrawer";
 import DivingCourseFacilitiesReorderDrawer from "./DivingCourseFacilitiesReorderDrawer";
 import DivingCourseReviewsDrawer from "./DivingCourseReviewsDrawer";
+import DivingCourseFaqDrawer from "./DivingCourseFaqDrawer";
 import DivingCourseDeleteModal from "./DivingCourseDeleteModal";
 
 export default function AdminDivingCoursesPage() {
@@ -28,6 +30,8 @@ export default function AdminDivingCoursesPage() {
   const [selectedCourseForFacilities, setSelectedCourseForFacilities] =
     useState<DivingCourseApiItem | null>(null);
   const [selectedCourseForReviews, setSelectedCourseForReviews] =
+    useState<DivingCourseApiItem | null>(null);
+  const [selectedCourseForFaqs, setSelectedCourseForFaqs] =
     useState<DivingCourseApiItem | null>(null);
   const [deletingCourse, setDeletingCourse] =
     useState<DivingCourseApiItem | null>(null);
@@ -76,14 +80,30 @@ export default function AdminDivingCoursesPage() {
       title="Diving Courses"
       subtitle="Manage scuba diving certifications, features, gallery photos, and reviews"
       action={
-        <button
-          type="button"
-          onClick={handleCreateNew}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#013E51] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#013E51]/90 transition cursor-pointer"
-        >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
-          <span>New Course</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (allCourses.length === 0) {
+                toast.info("Create a diving course first to manage its FAQs.");
+                return;
+              }
+              setSelectedCourseForFaqs(allCourses[0]);
+            }}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#101C49] border border-[#101C49]/15 px-4 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+          >
+            <FiHelpCircle className="w-4 h-4 text-[#101C49]" />
+            <span>Diving Courses FAQ</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleCreateNew}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#101C49] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#101C49]/90 transition cursor-pointer"
+          >
+            <FiPlus className="w-4 h-4 text-[#FDE61A]" />
+            <span>New Course</span>
+          </button>
+        </div>
       }
     >
       <div className="space-y-4">
@@ -95,13 +115,13 @@ export default function AdminDivingCoursesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search courses..."
-              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51]"
+              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#101C49]"
             />
           </div>
 
           <div className="text-xs text-gray-500 font-medium">
-            Showing <span className="font-bold text-[#013E51]">{filteredCourses.length}</span> of{" "}
-            <span className="font-bold text-[#013E51]">{totalCount}</span> courses
+            Showing <span className="font-bold text-[#101C49]">{filteredCourses.length}</span> of{" "}
+            <span className="font-bold text-[#101C49]">{totalCount}</span> courses
           </div>
         </div>
 
@@ -113,6 +133,7 @@ export default function AdminDivingCoursesPage() {
           onOpenImages={setSelectedCourseForImages}
           onOpenFacilities={setSelectedCourseForFacilities}
           onOpenReviews={setSelectedCourseForReviews}
+          onOpenFaqs={setSelectedCourseForFaqs}
         />
 
         {totalPages > 1 && (
@@ -121,18 +142,18 @@ export default function AdminDivingCoursesPage() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <FiChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs font-semibold text-[#013E51] px-2">
+            <span className="text-xs font-semibold text-[#101C49] px-2">
               Page {page} of {totalPages}
             </span>
             <button
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
-              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              className="p-2 rounded-xl border border-gray-200 bg-white text-gray-600 hover:text-[#101C49] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <FiChevronRight className="w-4 h-4" />
             </button>
@@ -172,6 +193,15 @@ export default function AdminDivingCoursesPage() {
           course={selectedCourseForReviews}
           isOpen={true}
           onClose={() => setSelectedCourseForReviews(null)}
+        />
+      )}
+
+      {selectedCourseForFaqs && (
+        <DivingCourseFaqDrawer
+          course={selectedCourseForFaqs}
+          courses={allCourses}
+          onSelectCourse={setSelectedCourseForFaqs}
+          onClose={() => setSelectedCourseForFaqs(null)}
         />
       )}
 

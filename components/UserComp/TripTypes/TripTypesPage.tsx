@@ -38,7 +38,7 @@ export default function TripTypesPage() {
             initial={shouldReduce ? undefined : { opacity: 0, y: 22 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-6xl md:text-7xl lg:text-[80px] xl:text-[88px] font-semibold text-[#013E51] tracking-[-0.01em] leading-[1.05]"
+            className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-[80px] xl:text-[88px] font-semibold text-[#101C49] tracking-[-0.01em] leading-[1.05]"
           >
             {dict.tripTypesPage.title}
           </motion.h1>
@@ -47,7 +47,7 @@ export default function TripTypesPage() {
             initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}
             animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: BRAND_EASE }}
-            className="font-[family-name:var(--font-lato)] text-base sm:text-xl lg:text-[23px] text-[#013E51] font-normal mt-3 sm:mt-4"
+            className="font-sans text-base sm:text-xl lg:text-[23px] text-[#101C49] font-normal mt-3 sm:mt-4"
           >
             {dict.tripTypesPage.subtitle}
           </motion.p>
@@ -59,7 +59,7 @@ export default function TripTypesPage() {
               initial={shouldReduce ? undefined : { scaleX: 0 }}
               animate={shouldReduce ? undefined : { scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.12, ease: BRAND_EASE }}
-              className="origin-right w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#E8B34A]"
+              className="origin-right w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#FDE61A]"
             />
             <motion.div
               initial={shouldReduce ? undefined : { opacity: 0, scale: 0.85 }}
@@ -81,7 +81,7 @@ export default function TripTypesPage() {
               initial={shouldReduce ? undefined : { scaleX: 0 }}
               animate={shouldReduce ? undefined : { scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.12, ease: BRAND_EASE }}
-              className="origin-left w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#E8B34A]"
+              className="origin-left w-20 sm:w-36 md:w-48 lg:w-56 h-[1.5px] sm:h-[2px] bg-[#FDE61A]"
             />
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function TripTypesPage() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] bg-[#013E51]/10 border-[2.5px] border-[#E8B34A]/30 animate-pulse shadow-sm"
+                className="w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] bg-[#101C49]/10 border-[2.5px] border-[#FDE61A]/30 animate-pulse shadow-sm"
               />
             ))}
           </div>
@@ -101,13 +101,13 @@ export default function TripTypesPage() {
         {/* Error State */}
         {isError && !isLoading && (
           <div className="text-center py-16 bg-white/60 rounded-3xl border border-rose-200/80 p-8 space-y-4 max-w-md mx-auto">
-            <p className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">
+            <p className="font-heading text-2xl font-bold text-[#101C49]">
               {dict.tripTypesPage.errorTitle}
             </p>
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-6 py-3 rounded-full bg-[#013E51] text-white text-xs sm:text-sm font-bold hover:bg-[#024f67] transition-colors cursor-pointer"
+              className="px-6 py-3 rounded-full bg-[#101C49] text-white text-xs sm:text-sm font-bold hover:bg-[#024f67] transition-colors cursor-pointer"
             >
               {dict.tripTypesPage.retry}
             </button>
@@ -116,8 +116,8 @@ export default function TripTypesPage() {
 
         {/* Empty State */}
         {!isLoading && !isError && tripTypes.length === 0 && (
-          <div className="text-center py-16 bg-white/50 rounded-3xl border border-[#013E51]/10 p-8 max-w-md mx-auto">
-            <p className="font-[family-name:var(--font-lato)] text-base text-[#013E51]/75">
+          <div className="text-center py-16 bg-white/50 rounded-3xl border border-[#101C49]/10 p-8 max-w-md mx-auto">
+            <p className="font-sans text-base text-[#101C49]/75">
               {dict.tripTypesPage.emptyTitle}
             </p>
           </div>

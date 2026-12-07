@@ -36,7 +36,7 @@ export default function DestinationsBanner() {
   return (
     <motion.div
       {...bannerVariants}
-      className="relative w-full rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden shadow-2xl min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-[#013E51]"
+      className="relative w-full rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden shadow-2xl min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-[#101C49]"
     >
       {/* Yacht Wake Background Image */}
       <Image
@@ -54,19 +54,19 @@ export default function DestinationsBanner() {
           {...contentVariants(0.15)}
           className="inline-flex items-center gap-3"
         >
-          <span className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold tracking-[0.2em] text-[#E8B34A] uppercase">
+          <span className="font-sans text-xs sm:text-sm font-bold tracking-[0.2em] text-[#FDE61A] uppercase">
             {dict.destinations.banner.eyebrow}
           </span>
           <span
             aria-hidden="true"
-            className="block w-10 sm:w-14 h-[1.5px] bg-[#E8B34A]"
+            className="block w-10 sm:w-14 h-[1.5px] bg-[#FDE61A]"
           />
         </motion.div>
 
         {/* Heading */}
         <motion.h2
           {...contentVariants(0.3)}
-          className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[46px] font-bold text-white tracking-wide leading-tight"
+          className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-white tracking-wide leading-tight"
         >
           {dict.destinations.banner.heading}
         </motion.h2>
@@ -75,7 +75,7 @@ export default function DestinationsBanner() {
         <motion.div {...contentVariants(0.45)} className="pt-2 sm:pt-3">
           <Link
             href={`/${locale}/trips`}
-            className="inline-flex items-center gap-2 px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#E8B34A] hover:bg-[#d99f33] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base shadow-md transition-all duration-300 hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#FDE61A] hover:bg-[#d99f33] text-[#101C49] font-sans font-bold text-sm sm:text-base shadow-md transition-all duration-300 hover:scale-[1.02]"
           >
             <span>{dict.destinations.banner.cta}</span>
             <FiArrowRight className="w-4 h-4" />

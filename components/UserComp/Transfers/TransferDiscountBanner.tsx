@@ -29,17 +29,17 @@ export default function TransferDiscountBanner({
       initial={shouldReduce ? undefined : { opacity: 0, y: 12 }}
       animate={shouldReduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.38, ease: BRAND_EASE }}
-      className="w-full bg-[#013E51] text-white rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 shadow-md border border-[#E8B34A]/30 flex flex-col sm:flex-row items-center justify-between gap-4"
+      className="w-full bg-[#101C49] text-white rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 shadow-md border border-[#FDE61A]/30 flex flex-col sm:flex-row items-center justify-between gap-4"
     >
       <div className="flex items-center gap-3.5 text-center sm:text-left">
-        <div className="w-11 h-11 rounded-full bg-[#E8B34A]/20 flex items-center justify-center shrink-0 text-[#E8B34A]">
+        <div className="w-11 h-11 rounded-full bg-[#FDE61A]/20 flex items-center justify-center shrink-0 text-[#FDE61A]">
           <FiAward className="w-6 h-6" />
         </div>
         <div>
-          <h4 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#E8B34A]">
+          <h4 className="font-heading text-lg sm:text-xl font-bold text-[#FDE61A]">
             {titleText}
           </h4>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-white/80">
+          <p className="font-sans text-xs sm:text-sm text-white/80">
             {t.description}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function TransferDiscountBanner({
         <button
           type="button"
           onClick={onActivateRoundTrip}
-          className="shrink-0 bg-[#E8B34A] hover:bg-[#d69f37] text-[#013E51] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors cursor-pointer"
+          className="shrink-0 bg-[#FDE61A] hover:bg-[#d69f37] text-[#101C49] font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors cursor-pointer"
         >
           {t.button}
         </button>

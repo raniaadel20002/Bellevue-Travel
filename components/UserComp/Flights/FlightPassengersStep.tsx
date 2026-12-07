@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { FiPlus, FiUser } from "react-icons/fi";
+import { FiPlus } from "react-icons/fi";
 import {
   BaggageTypeEnum,
   CreateFlightPassengerPayload,
@@ -51,26 +51,26 @@ export default function FlightPassengersStep({
   };
 
   return (
-    <section className="bg-white rounded-[24px] p-6 sm:p-8 shadow-sm border border-[#E5DDD0] space-y-5">
+    <section className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#101C49]/[0.08] shadow-[0px_10px_28px_0px_#013E5114] space-y-5">
       {/* Step Header */}
       <div className="flex items-start gap-3.5">
-        <span className="w-7 h-7 rounded-full bg-[#013E51] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-          3
+        <span className="w-7 h-7 rounded-full bg-[#1A3399] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+          2
         </span>
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-tight">
+          <h2 className="font-heading text-2xl sm:text-[26px] font-bold text-[#101C49] leading-tight">
             {t.step3Title}
           </h2>
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/65 mt-0.5">
+          <p className="font-sans text-xs sm:text-sm text-[#5B6580] mt-0.5">
             {t.step3Subtitle}
           </p>
         </div>
       </div>
 
       {/* Passenger Counter + Add Button */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#E5DDD0] text-xs font-bold text-[#013E51]">
-          <FiUser className="w-3.5 h-3.5" />
+      <div className="flex flex-wrap items-center  gap-2.5">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F7F8FC] border border-slate-200/80 text-xs font-bold text-[#101C49]">
+          <img src="/Flights/user.svg" alt="" width={16} height={16} className="w-4 h-4" />
           <span>
             {passengers.length}{" "}
             {passengers.length === 1
@@ -82,7 +82,7 @@ export default function FlightPassengersStep({
         <button
           type="button"
           onClick={handleAddPassenger}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#013E51] hover:bg-[#022c3a] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A3399] hover:bg-[#101C49] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           <FiPlus className="w-3.5 h-3.5" />
           <span>{t.addPassenger}</span>
