@@ -173,7 +173,7 @@ export default function CategoriesSection() {
                   ? "lg:justify-center lg:overflow-x-visible"
                   : "cursor-grab active:cursor-grabbing"
               }`}
-              style={{ touchAction: "pan-x" }}
+              style={{ touchAction: "pan-y pan-x pinch-zoom" }}
             >
               {tripTypes.map((type, index) => (
                 <div key={type.id} className="shrink-0">
