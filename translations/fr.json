@@ -690,6 +690,8 @@
   "nav": {
     "home": "Accueil",
     "trips": "Voyages",
+    "privateTrips": "Voyages Prives",
+    "groupTrips": "Voyages de Groupe",
     "destinations": "Destinations",
     "divingCourses": "Cours de Plongee",
     "accommodation": "Hebergement",

@@ -56,7 +56,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const { locale, dictionary: dict } = useLocale();
   const { items: cartItems, hasHydrated } = useCartStore();
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isTripsOpen, setIsTripsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldReduce = useReducedMotion();
 
@@ -80,7 +80,16 @@ export default function Navbar() {
 
   const navLinks = [
     { key: "home", label: dict.nav.home || "Home", href: `/${locale}` },
-    { key: "trips", label: dict.nav.trips || "Trips", href: `/${locale}/trips` },
+    { 
+      key: "trips", 
+      label: dict.nav.trips || "Trips", 
+      href: `/${locale}/trips`,
+      hasDropdown: true,
+      dropdownItems: [
+        { label: dict.nav.groupTrips || "Group Trips", href: `/${locale}/trips?isPrivate=false` },
+        { label: dict.nav.privateTrips || "Private Trips", href: `/${locale}/trips?isPrivate=true` },
+      ]
+    },
     { key: "destinations", label: dict.nav.destinations || "Destinations", href: `/${locale}/destinations` },
     { key: "divingCourses", label: dict.nav.divingCourses || "Diving Courses", href: `/${locale}/diving-courses` },
     { key: "accommodation", label: dict.nav.accommodation || "Accommodation", href: `/${locale}/accommodation` },
@@ -130,6 +139,54 @@ export default function Navbar() {
               link.key === "home"
                 ? isHomeActive
                 : pathname.startsWith(link.href);
+
+            if (link.hasDropdown && link.dropdownItems) {
+              return (
+                <motion.div
+                  key={link.key}
+                  custom={i}
+                  variants={shouldReduce ? undefined : navLinkVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="relative"
+                  onMouseEnter={() => setIsTripsOpen(true)}
+                  onMouseLeave={() => setIsTripsOpen(false)}
+                >
+                  <button
+                    className={`flex items-center gap-1 transition-colors whitespace-nowrap ${
+                      isActive
+                        ? "text-[#FDE61A] font-bold"
+                        : "text-[#101C49] font-semibold hover:text-[#FDE61A]"
+                    }`}
+                  >
+                    {link.label}
+                    <FiChevronDown className={`w-4 h-4 transition-transform ${isTripsOpen ? "rotate-180" : ""}`} />
+                  </button>
+
+                  <AnimatePresence>
+                    {isTripsOpen && (
+                      <motion.div
+                        variants={shouldReduce ? undefined : dropdownVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="exit"
+                        className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50"
+                      >
+                        {link.dropdownItems.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="block px-4 py-2.5 text-sm text-[#101C49] font-semibold hover:bg-[#FAF7F2] hover:text-[#FDE61A] transition-colors"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            }
 
             return (
               <motion.div

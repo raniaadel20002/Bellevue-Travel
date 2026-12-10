@@ -1,11 +1,11 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getTrips } from "@/clientApi/tripsApi";
-import { TripApiItem, TripsQueryParams } from "@/models/trip";
+import { TripApiItem, TripCategoryEnum, TripsQueryParams } from "@/models/trip";
 
 export interface PublicTripsFilters {
   typeId?: number;
   destinationId?: number;
-  category?: number;
+  isPrivate?: boolean;
   minPrice?: number;
   maxPrice?: number;
   search?: string;
@@ -21,7 +21,12 @@ export function usePublicTripsQuery(filters: PublicTripsFilters) {
     includeInactive: false,
     TypeId: filters.typeId,
     DestinationId: filters.destinationId,
-    Category: filters.category,
+    Category:
+      filters.isPrivate !== undefined
+        ? filters.isPrivate
+          ? TripCategoryEnum.Private
+          : TripCategoryEnum.Normal
+        : undefined,
     MinPrice: filters.minPrice,
     MaxPrice: filters.maxPrice,
     SearchItem: filters.search?.trim() ? filters.search.trim() : undefined,

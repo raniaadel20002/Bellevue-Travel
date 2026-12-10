@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { FiX, FiChevronRight } from "react-icons/fi";
+import { FiX, FiChevronRight, FiChevronDown } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useSettingsMap } from "@/features/settings/useSettings";
@@ -14,6 +14,8 @@ interface NavLinkItem {
   key: string;
   label: string;
   href: string;
+  hasDropdown?: boolean;
+  dropdownItems?: { label: string; href: string }[];
 }
 
 interface AboutItem {
@@ -68,6 +70,7 @@ export default function NavMobileMenu({
 }: NavMobileMenuProps) {
   const shouldReduce = useReducedMotion();
   const isHomeActive = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -162,6 +165,61 @@ export default function NavMobileMenu({
                     link.key === "home"
                       ? isHomeActive
                       : pathname.startsWith(link.href);
+                  
+                  const isExpanded = expandedKey === link.key;
+
+                  if (link.hasDropdown && link.dropdownItems) {
+                    return (
+                      <motion.div
+                        key={link.key}
+                        custom={i}
+                        variants={shouldReduce ? undefined : itemVariants}
+                        initial="hidden"
+                        animate="visible"
+                      >
+                        <button
+                          onClick={() => setExpandedKey(isExpanded ? null : link.key)}
+                          className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] transition-all ${
+                            isActive
+                              ? "bg-[#101C49] text-[#FDE61A] font-bold shadow-xs"
+                              : "text-[#101C49] font-semibold hover:bg-[#FAF7F2] hover:text-[#FDE61A]"
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <FiChevronDown
+                            className={`w-4 h-4 transition-transform ${
+                              isExpanded ? "rotate-180" : ""
+                            } ${isActive ? "text-[#FDE61A]" : "text-gray-400"}`}
+                          />
+                        </button>
+                        
+                        <AnimatePresence>
+                          {isExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pl-4 pr-2 py-1 space-y-1">
+                                {link.dropdownItems.map((item) => (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={onClose}
+                                    className="block px-4 py-2.5 rounded-xl text-sm text-[#101C49] font-medium hover:bg-[#EAF0FC] transition-colors"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    );
+                  }
 
                   return (
                     <motion.div

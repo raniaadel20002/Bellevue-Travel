@@ -48,6 +48,7 @@ export interface TripTypeItem {
   id: number;
   name: string;
   imageUrl: string;
+  isPrivate?: boolean;
 }
 
 export interface TripTypeLocalizedNames {
@@ -66,6 +67,7 @@ export interface TripTypeMultiLangDetails {
 export interface TripTypesQueryParams {
   PageNumber?: number;
   PageSize?: number;
+  isPrivate?: boolean;
   language?: BackendLanguageCode;
 }
 

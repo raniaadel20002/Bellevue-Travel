@@ -18,10 +18,11 @@ export async function getTripTypes(
     params?.language ||
     (getActiveLanguage() as BackendLanguageCode) ||
     "EN";
-  const queryParams: Record<string, number> = {};
+  const queryParams: Record<string, number | boolean> = {};
 
   if (params?.PageNumber) queryParams.PageNumber = params.PageNumber;
   if (params?.PageSize) queryParams.PageSize = params.PageSize;
+  if (params?.isPrivate !== undefined) queryParams.isPrivate = params.isPrivate;
 
   const response = await apiClient.get<ApiResponse<TripTypeItem[]>>(
     "/api/TripTypes",

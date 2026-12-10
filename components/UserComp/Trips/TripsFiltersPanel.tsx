@@ -13,7 +13,7 @@ import TripsTypesFilter from "./TripsTypesFilter";
 export interface TripsFilterValues {
   typeId?: number;
   destinationId?: number;
-  category?: number;
+  isPrivate?: boolean;
   minPrice?: number;
   maxPrice?: number;
   search: string;
@@ -83,7 +83,7 @@ export default function TripsFiltersPanel({
   const hasActiveFilters = Boolean(
     filters.typeId !== undefined ||
       filters.destinationId !== undefined ||
-      filters.category !== undefined ||
+      filters.isPrivate !== undefined ||
       filters.minPrice !== undefined ||
       filters.maxPrice !== undefined
   );
@@ -182,8 +182,8 @@ export default function TripsFiltersPanel({
 
         {/* Categories Section */}
         <TripsCategoryFilter
-          category={filters.category}
-          onChange={(cat) => onChange({ ...filters, category: cat })}
+          isPrivate={filters.isPrivate}
+          onChange={(isPrivate) => onChange({ ...filters, isPrivate })}
           title={t.categories}
           allCategoriesLabel={t.allCategories}
           privateLabel={t.categoryPrivate}

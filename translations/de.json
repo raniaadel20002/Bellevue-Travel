@@ -689,6 +689,8 @@
   "nav": {
     "home": "Startseite",
     "trips": "Ausflüge",
+    "privateTrips": "Private Ausflüge",
+    "groupTrips": "Gruppenausflüge",
     "destinations": "Reiseziele",
     "divingCourses": "Tauchkurse",
     "accommodation": "Unterkünfte",

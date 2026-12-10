@@ -23,8 +23,8 @@ export default function TripsPage() {
   const initialDestId = searchParams.get("dest")
     ? Number(searchParams.get("dest"))
     : undefined;
-  const initialCategory = searchParams.get("cat")
-    ? Number(searchParams.get("cat"))
+  const initialIsPrivate = searchParams.get("isPrivate")
+    ? searchParams.get("isPrivate") === "true"
     : undefined;
   const initialMinPrice = searchParams.get("minPrice")
     ? Number(searchParams.get("minPrice"))
@@ -40,7 +40,7 @@ export default function TripsPage() {
   const [filters, setFilters] = useState<TripsFilterValues>({
     typeId: initialTypeId,
     destinationId: initialDestId,
-    category: initialCategory,
+    isPrivate: initialIsPrivate,
     minPrice: initialMinPrice,
     maxPrice: initialMaxPrice,
     search: initialSearch,
@@ -51,6 +51,7 @@ export default function TripsPage() {
 
   useEffect(() => {
     const qSearch = searchParams.get("q") || "";
+    const isPrivateParam = searchParams.get("isPrivate");
     setFilters({
       typeId: searchParams.get("type")
         ? Number(searchParams.get("type"))
@@ -58,9 +59,7 @@ export default function TripsPage() {
       destinationId: searchParams.get("dest")
         ? Number(searchParams.get("dest"))
         : undefined,
-      category: searchParams.get("cat")
-        ? Number(searchParams.get("cat"))
-        : undefined,
+      isPrivate: isPrivateParam !== null ? isPrivateParam === "true" : undefined,
       minPrice: searchParams.get("minPrice")
         ? Number(searchParams.get("minPrice"))
         : undefined,
@@ -87,7 +86,7 @@ export default function TripsPage() {
   const { data: allTrips = [], isLoading } = usePublicTripsQuery({
     typeId: filters.typeId,
     destinationId: filters.destinationId,
-    category: filters.category,
+    isPrivate: filters.isPrivate,
     minPrice: filters.minPrice,
     maxPrice: filters.maxPrice,
     search: debouncedSearch,
@@ -110,7 +109,7 @@ export default function TripsPage() {
     setFilters({
       typeId: undefined,
       destinationId: undefined,
-      category: undefined,
+      isPrivate: undefined,
       minPrice: undefined,
       maxPrice: undefined,
       search: "",

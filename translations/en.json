@@ -689,6 +689,8 @@
   "nav": {
     "home": "Home",
     "trips": "Trips",
+    "privateTrips": "Private Trips",
+    "groupTrips": "Group Trips",
     "destinations": "Destinations",
     "divingCourses": "Diving Courses",
     "accommodation": "Accommodation",

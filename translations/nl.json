@@ -689,6 +689,8 @@
   "nav": {
     "home": "Home",
     "trips": "Excursies",
+    "privateTrips": "Prive Excursies",
+    "groupTrips": "Groepsexcursies",
     "destinations": "Bestemmingen",
     "divingCourses": "Duikcursussen",
     "accommodation": "Accommodatie",

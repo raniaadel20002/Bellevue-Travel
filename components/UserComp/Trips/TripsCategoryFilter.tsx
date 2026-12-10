@@ -1,10 +1,8 @@
 "use client";
 
-import { TripCategoryEnum } from "@/models/trip";
-
 interface TripsCategoryFilterProps {
-  category?: number;
-  onChange: (category?: number) => void;
+  isPrivate?: boolean;
+  onChange: (isPrivate?: boolean) => void;
   title: string;
   allCategoriesLabel: string;
   privateLabel: string;
@@ -12,7 +10,7 @@ interface TripsCategoryFilterProps {
 }
 
 export default function TripsCategoryFilter({
-  category,
+  isPrivate,
   onChange,
   title,
   allCategoriesLabel,
@@ -21,8 +19,8 @@ export default function TripsCategoryFilter({
 }: TripsCategoryFilterProps) {
   const options = [
     { label: allCategoriesLabel, val: undefined },
-    { label: privateLabel, val: TripCategoryEnum.Private },
-    { label: groupLabel, val: TripCategoryEnum.Normal },
+    { label: privateLabel, val: true },
+    { label: groupLabel, val: false },
   ];
 
   return (
@@ -32,7 +30,7 @@ export default function TripsCategoryFilter({
       </h3>
       <div className="space-y-3">
         {options.map((item, idx) => {
-          const isSelected = category === item.val;
+          const isSelected = isPrivate === item.val;
           return (
             <label
               key={idx}
