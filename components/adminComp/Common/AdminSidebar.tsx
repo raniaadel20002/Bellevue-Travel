@@ -127,7 +127,7 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
       >
         <div className="p-5 border-b border-[#DCE5F9] bg-white shrink-0">
           <div className="flex items-center justify-between">
-            <Link href="/admin/dashboard" className="flex items-center gap-3 group">
+            <Link href="/" className="flex items-center gap-3 group">
               <Image
                 src="/home/hero/logo.svg"
                 alt=""
