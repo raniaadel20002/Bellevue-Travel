@@ -98,51 +98,6 @@ export default function TransferScheduleForm({
         </div>
       </div>
 
-      {/* Return Schedule (Round Trip) */}
-      {isRoundTrip && (
-        <div className="rounded-2xl bg-[#F7F8FC] border border-slate-200/80 p-4 sm:p-5 space-y-3.5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FDE61A] text-[#101C49] text-[10px] font-bold uppercase tracking-wider">
-              {t.returnSection}
-            </span>
-            <span className="text-xs text-[#5B6580]">
-              {t.returnDate} &amp; {t.returnTime}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#101C49]">
-                {t.returnDate} *
-              </label>
-              <input
-                type="date"
-                min={tripDate || tomorrowStr}
-                value={returnDate}
-                onChange={(e) => onReturnDateChange(e.target.value)}
-                onClick={(e) => e.currentTarget.showPicker?.()}
-                required={isRoundTrip}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:border-[#1A3399] cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#101C49]">
-                {t.returnTime} *
-              </label>
-              <input
-                type="time"
-                value={returnTime}
-                onChange={(e) => onReturnTimeChange(e.target.value)}
-                onClick={(e) => e.currentTarget.showPicker?.()}
-                required={isRoundTrip}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-[#101C49] font-medium focus:outline-hidden focus:border-[#1A3399] cursor-pointer"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Additional Waiting / Excursion Hours Stepper */}
       {isRoundTrip && (
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
